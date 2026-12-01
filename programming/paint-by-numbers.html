@@ -101,7 +101,6 @@ main{flex:1;min-height:0;display:flex;gap:12px}
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
     <span class="lab">Home</span>
   </a>
-  <div class="holdtip" id="holdtip">Press and hold to go home</div>
   <h1>Paint by Numbers</h1>
   <span class="choose" id="chooseLbl">Choose your level</span>
   <div class="dd">
@@ -313,13 +312,6 @@ $('again').onclick=()=>{$('win').classList.remove('show');prog=[];reset()};
 $('next').onclick=()=>{const k=SORTED.indexOf(LVL);choose(SORTED[(k+1)%SORTED.length])};
 window.addEventListener('resize',()=>{sizeGrid();render()});
 
-/* ---------- long Home button: press and hold ---------- */
-(function(){const h=$('home'),tip=$('holdtip');let t=null,done=false;
-  const start=e=>{e.preventDefault();done=false;h.classList.add('holding');t=setTimeout(()=>{done=true;location.href=h.href},800)};
-  const cancel=()=>{clearTimeout(t);h.classList.remove('holding')};
-  h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,cancel));
-  h.addEventListener('click',e=>{if(e.detail===0)return;e.preventDefault();if(!done){tip.style.display='block';clearTimeout(tip._t);tip._t=setTimeout(()=>tip.style.display='none',1600)}});
-  h.addEventListener('contextmenu',e=>e.preventDefault())})();
 
 buildDD();setup();
 </script>
