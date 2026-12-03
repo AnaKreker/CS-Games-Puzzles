@@ -147,7 +147,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
 <body>
 <header>
   <div class="brand">
-    <a class="home" id="home" href="../index.html" aria-label="Hold to go back to all games" title="Press and hold to go Home">
+    <a class="home" id="home" href="../index.html" aaria-label="Back to all games" title="Back to all games">
       <span class="fill"></span>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
       <span>Home</span>
@@ -509,12 +509,6 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Enter'&&!e.target.closest('button,a')){e.preventDefault();$('run').click()}
 });
 
-{const h=$('home');let t=null,ok=false;
- const start=e=>{if(e.button>0)return;h.classList.add('hold');t=setTimeout(()=>{ok=true;location.href=h.href},900)};
- const stop=()=>{if(t&&!ok){clearTimeout(t);t=null;if(h.classList.contains('hold'))setMsg('Press and HOLD the Home button to leave the game.')}h.classList.remove('hold')};
- h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,stop));
- h.addEventListener('contextmenu',e=>e.preventDefault());
- h.addEventListener('click',e=>{if(e.detail===0)return;if(!ok)e.preventDefault()});}
 
 applyKid();
 loadLevel(0);
