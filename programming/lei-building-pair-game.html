@@ -334,7 +334,8 @@ let ac;
 function tone(f,ms,type='sine',vol=.12,slide){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+ms/1000);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+ms/1000+.02)}catch(_){}}
-function say(t){if(!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.25;speechSynthesis.speak(u)}catch(_){}}
+function say(t){} /* voice-over turned off; sound effects still play */
+
 function setMsg(t,kind='',speak=false){$('msg').className='msg '+kind;$('msgicon').innerHTML=kind==='bug'?ICON.bug:ICON.robo;$('msgtext').textContent=t;if(speak)say(t)}
 
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
