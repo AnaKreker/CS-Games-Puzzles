@@ -116,7 +116,7 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .kidpop label{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;font-size:16px;padding:6px 0;cursor:pointer}
 .kidpop input{width:22px;height:22px;accent-color:#FF9F1C}
 .kidpop p{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft)}
-.tool.snd:disabled{opacity:.4}
+.kidwrap,#modebox{display:none!important} /* little kids mode turned off */
 .pair{margin-top:4px!important;font-family:var(--display);font-weight:500;font-size:14px}
 .pair b{font-weight:700}
 .nrow{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid #2B2D42;border-radius:16px;padding:8px 12px;margin:10px 0}
@@ -322,7 +322,6 @@ $('addloop').innerHTML=ICON.loop+'Repeat';
 /* ---------- state ---------- */
 let lvl=0, prog=[], openId=null, nid=1, sim, running=false, runId=0, exec=null, sound=true;
 let names={drv:'',nav:''}, kid={noSound:false,noNames:false};
-try{Object.assign(kid,JSON.parse(localStorage.getItem('leiKidMode')||'{}'))}catch(_){}
 let solved=[];try{solved=JSON.parse(localStorage.getItem('alohaLeiSolved')||'[]')}catch(_){}
 const saveSolved=()=>{try{localStorage.setItem('alohaLeiSolved',JSON.stringify(solved))}catch(_){}};
 const L=()=>LV[lvl];
