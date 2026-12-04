@@ -93,6 +93,8 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .loop.open{border-style:dashed;border-color:var(--orange)}
 .lh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 2px}
 .cnt{padding:1px 7px;font-size:15px;border-radius:9px;border-width:2px;box-shadow:0 2px 0 var(--ink);min-width:44px}
+select.cnt{font-family:var(--display);font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--ink);cursor:pointer;padding:2px 2px 2px 6px;height:30px}
+select.cnt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .lx{padding:0;width:22px;height:22px;font-size:12px;border-width:2px;box-shadow:none;line-height:1}
 .lb{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:48px;min-width:40px;padding:2px}
 .caret{flex:none;width:4px;height:40px;border-radius:2px;background:var(--orange);animation:blink 1s steps(2) infinite}
@@ -187,7 +189,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
 </div>
 <div class="over" id="names" role="dialog" aria-modal="true" aria-labelledby="ntitle"><div class="wcard namecard">
   <h3 id="ntitle">Who is playing?</h3>
-    <p class="sub">Take turns! The <b>Driver</b> uses the mouse and keyboard. The <b>Navigator</b> counts the squares and helps find bugs. The Driver starts with levels 1–6, then you switch roles for levels 7–12.</p>
+  <p class="sub">Take turns! The <b>Driver</b> uses the mouse and keyboard. The <b>Navigator</b> counts the squares and helps find bugs. The Driver starts with levels 1–6, then you switch roles for levels 7–12.</p>
   <label class="nrow"><span class="badge b1">1</span><span class="nl">Driver<input id="n1" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
   <label class="nrow"><span class="badge b2">2</span><span class="nl">Navigator<input id="n2" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
   <div class="wrow"><button type="button" id="nGo">Start</button></div>
@@ -297,9 +299,9 @@ function buildBoard(){const v=L(),C=v.cols,R=v.rows,W=C*SQ,BP=v.asset?62:0,H=HB(
   let s=`<defs><clipPath id="bclip"><rect width="${W}" height="${H}" rx="${H*.02}"/></clipPath></defs>
    <g transform="translate(${BX} 0)"><g clip-path="url(#bclip)"><rect width="${W}" height="${HB()}" fill="#EFE5D2"/>`;
   for(let y=0;y<R;y++)for(let x=0;x<C;x++)s+=`<rect x="${x*SQ}" y="${HB()+y*SQ}" width="${SQ}" height="${SQ}" fill="${(x+y)%2?'#F0F0F0':'#FFFFFF'}"/>`;
-   /* step numbers in the top row, from the Small levels up (and Build Your Own) */
-  if(v.free||v.tier>=3)for(let x=0;x<C;x++)s+=`<text x="${x*SQ+SQ/2}" y="${HB()+SQ*.66}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SQ*.46}" fill="#2B2D42" opacity=".5">${x}</text>`;
-                    
+  /* step numbers in the top row, from the Small levels up (and Build Your Own) */
+  if(v.free||v.tier>=3)for(let x=0;x<C;x++)s+=`<text x="${x*SQ+SQ/2}" y="${HB()+SQ*.66}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SQ*.46}" fill="#2B2D42" opacity=".2">${x}</text>`;
+  s+=`<path d="M0 ${HB()}H${W}" stroke="#D9C9AA" stroke-width="${sw*.8}"/>`;
   if(v.asset)s+=`<g transform="translate(0 ${HB()+R*SQ})">${assetBrick(C,'base')}</g>`;
   s+=`<g id="ghosts"></g><g id="placed"></g><g id="marks"></g><g id="hold"></g></g>
     <rect width="${W}" height="${H}" rx="${H*.02}" fill="none" stroke="#2B2D42" stroke-width="${sw}"/></g>`;
@@ -364,7 +366,7 @@ const drops=n=>n.t==='drop'?1:n.t==='loop'?n.n*n.body.reduce((s,m)=>s+drops(m),0
 const CARET='<span class="caret" id="caret"></span>';
 function nodeHTML(n){
   if(n.t==='loop'){const open=openId===n.id,at=cur==null?n.body.length:cur;
-    return `<div class="loop${open?' open':''}"><div class="lh">${ICON.loop}<button type="button" class="cnt" data-cnt="${n.id}" title="Tap to change how many times">${n.n}×</button><button type="button" class="lx" data-del="${n.id}" aria-label="Remove this repeat">✕</button></div><div class="lb" data-open="${n.id}">${n.body.map((m,k)=>(open&&k===at?CARET:'')+nodeHTML(m)).join('')}${open&&at>=n.body.length?CARET:''}</div></div>`}
+    return `<div class="loop${open?' open':''}"><div class="lh">${ICON.loop}<select class="cnt" data-cnt="${n.id}" title="How many times" aria-label="How many times to repeat">${[2,3,4,5,6,7,8,9,10,11,12].map(k=>`<option value="${k}"${k===n.n?' selected':''}>${k}×</option>`).join('')}</select><button type="button" class="lx" data-del="${n.id}" aria-label="Remove this repeat">✕</button></div><div class="lb" data-open="${n.id}">${n.body.map((m,k)=>(open&&k===at?CARET:'')+nodeHTML(m)).join('')}${open&&at>=n.body.length?CARET:''}</div></div>`}
   return `<button type="button" class="tok t-${n.t}" data-del="${n.id}" data-tid="${n.id}" title="${LABEL[n.t]} (click to remove)" aria-label="${LABEL[n.t]}">${ICON[n.t]}</button>`}
 function badge(i){const v=L(),n=v.t.length;
   if(i>n)return `<span class="bb bad">${ICON.bug}Too many drops!</span>`;
@@ -395,7 +397,7 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addCmd(b.datase
 function leaveLoop(){if(openId==null)return;const r=findNode(openId);openId=r.owner;cur=r.list.indexOf(r.n)+1;if(openId==null&&cur>=prog.length)cur=null}
 $('endloop').onclick=()=>{leaveLoop();renderProg()};
 $('prog').onclick=e=>{if(running)return;
-  const c=e.target.closest('[data-cnt]');if(c){const r=findNode(+c.dataset.cnt);r.n.n=r.n.n>=12?2:r.n.n+1;edited();return}
+  if(e.target.closest('[data-cnt]'))return;
   const d=e.target.closest('[data-del]');if(d){const r=findNode(+d.dataset.del);if(r){const k=r.list.indexOf(r.n);r.list.splice(k,1);
       if(openId!=null&&!findNode(openId)){openId=null;cur=null}else{openId=r.owner;cur=k}}   /* stay on this spot so you can fix the line */
     tone(300,60,'triangle',.05);edited();return}
@@ -406,6 +408,7 @@ $('prog').onclick=e=>{if(running)return;
     else cur=(en>s&&prog[en-1].t==='drop')?en-1:en;                            /* line: just before its Drop */
     if(cur>=prog.length)cur=null;renderProg();return}
   openId=null;cur=null;renderProg()};
+$('prog').onchange=e=>{const s=e.target.closest('select[data-cnt]');if(!s||running)return;const r=findNode(+s.dataset.cnt);if(r){r.n.n=+s.value;edited()}};
 $('back1').onclick=()=>{if(running)return;const l=curList(),at=cur==null?l.length:cur;
   if(at>0){const n=l[at-1];if(n.t==='loop'&&n.body.length){openId=n.id;cur=null}else{l.splice(at-1,1);if(cur!=null)cur--}}
   else if(openId!=null){const r=findNode(openId);if(!r.n.body.length){const k=r.list.indexOf(r.n);r.list.splice(k,1);openId=r.owner;cur=k}else{openId=r.owner;cur=r.list.indexOf(r.n)}}
@@ -414,9 +417,9 @@ $('clear').onclick=()=>{if(running)return;prog=[];openId=null;cur=null;edited()}
 
 /* ---------- running ---------- */
 function flatten(list,loops=[],out=[]){for(const n of list){if(out.length>2000)break;if(n.t==='loop'){for(let i=0;i<n.n;i++)flatten(n.body,[...loops,{id:n.id,i,n:n.n}],out)}else out.push({t:n.t,id:n.id,loops})}return out}
-function clearHi(){document.querySelectorAll('.tok.now,.tok.err').forEach(t=>t.classList.remove('now','err'));document.querySelectorAll('[data-cnt]').forEach(b=>{const r=findNode(+b.dataset.cnt);if(r)b.textContent=r.n.n+'×'})}
+function clearHi(){document.querySelectorAll('.tok.now,.tok.err').forEach(t=>t.classList.remove('now','err'));document.querySelectorAll('select[data-cnt]').forEach(b=>{const r=findNode(+b.dataset.cnt),o=b.options[b.selectedIndex];if(r&&o)o.textContent=r.n.n+'×'})}
 function hi(s,cls='now'){clearHi();const t=document.querySelector(`[data-tid="${s.id}"]`);if(t){t.classList.add(cls);t.scrollIntoView({block:'nearest',inline:'nearest'})}
-  for(const q of s.loops){const b=document.querySelector(`[data-cnt="${q.id}"]`);if(b)b.textContent=`${q.i+1} of ${q.n}`}}
+  for(const q of s.loops){const b=document.querySelector(`select[data-cnt="${q.id}"]`),o=b&&b.options[b.selectedIndex];if(o)o.textContent=`${q.i+1} of ${q.n}`}}
 async function stepOnce(id){const s=exec.list[exec.i];hi(s);const err=await doCmd(s.t,id);if(id!==runId)return 'stop';
   if(err){hi(s,'err');setMsg(err+' Find the bug and fix it!','bug');exec=null;running=false;lockEdit(false);return 'bug'}
   exec.i++;await wait(STEP_MS*.2);return exec.i>=exec.list.length?'end':'ok'}
