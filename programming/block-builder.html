@@ -297,7 +297,9 @@ function buildBoard(){const v=L(),C=v.cols,R=v.rows,W=C*SQ,BP=v.asset?62:0,H=HB(
   let s=`<defs><clipPath id="bclip"><rect width="${W}" height="${H}" rx="${H*.02}"/></clipPath></defs>
    <g transform="translate(${BX} 0)"><g clip-path="url(#bclip)"><rect width="${W}" height="${HB()}" fill="#EFE5D2"/>`;
   for(let y=0;y<R;y++)for(let x=0;x<C;x++)s+=`<rect x="${x*SQ}" y="${HB()+y*SQ}" width="${SQ}" height="${SQ}" fill="${(x+y)%2?'#F0F0F0':'#FFFFFF'}"/>`;
-  s+=`<path d="M0 ${HB()}H${W}" stroke="#D9C9AA" stroke-width="${sw*.8}"/>`;
+   /* step numbers in the top row, from the Small levels up (and Build Your Own) */
+  if(v.free||v.tier>=3)for(let x=0;x<C;x++)s+=`<text x="${x*SQ+SQ/2}" y="${HB()+SQ*.66}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SQ*.46}" fill="#2B2D42" opacity=".5">${x}</text>`;
+                    
   if(v.asset)s+=`<g transform="translate(0 ${HB()+R*SQ})">${assetBrick(C,'base')}</g>`;
   s+=`<g id="ghosts"></g><g id="placed"></g><g id="marks"></g><g id="hold"></g></g>
     <rect width="${W}" height="${H}" rx="${H*.02}" fill="none" stroke="#2B2D42" stroke-width="${sw}"/></g>`;
