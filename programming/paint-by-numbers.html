@@ -96,9 +96,9 @@ main{flex:1;min-height:0;display:flex;gap:12px}
 #goin:focus{outline:3px solid #FF9F1C;outline-offset:1px}
 .gobtn{background:#36CEDC;padding:4px 14px;font-size:18px}
 .tiny{font-size:12.5px;line-height:1.3;margin:6px 0 0;color:#2B2D42}
-.top{margin-bottom:12px}
-.top .painthead{margin-top:0}
-.painthead{display:flex;align-items:center;justify-content:space-between;margin-top:12px;margin-bottom:6px}
+.painthead{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.left>.modes{margin-bottom:0}
+#paintbox,#arrowbox,#chessbox{margin-top:16px}
 .painthead .boxtitle{margin:0}
 .blk{position:relative}
 .key{position:absolute;top:1px;right:5px;font-size:11px;font-weight:600;opacity:.9}
@@ -181,6 +181,8 @@ main{flex:1;min-height:0;display:flex;gap:12px}
       <button type="button" class="mode" data-mode="arrows" aria-pressed="true">Arrows</button>
       <button type="button" class="mode" data-mode="chess" aria-pressed="false">Chess</button>
     </div>
+    <div id="paintbox"><div class="painthead"><p class="boxtitle">Paint color</p><span id="lbucket"></span></div>
+    <div class="colors" id="cols"></div></div>
     <div id="arrowbox">
     <p class="boxtitle">Move</p>
     <div class="moves">
@@ -194,8 +196,6 @@ main{flex:1;min-height:0;display:flex;gap:12px}
       <p class="boxtitle">Go to square</p>
       <div class="gorow"><input id="goin" maxlength="3" placeholder="B1" autocomplete="off" aria-label="Square to go to, like B1"><button type="button" class="btn gobtn" id="gobtn">Go</button></div>
     </div>
-    <div id="paintbox"><div class="painthead"><p class="boxtitle">Paint color</p><span id="lbucket"></span></div>
-    <div class="colors" id="cols"></div></div>
   </section>
 
   <section class="board" aria-label="Painting board">
@@ -370,10 +370,7 @@ $('players').onclick=askNames;
 function relabel(){const chess=mode==='chess',count=!chess&&(LVL.free||LVL.stars>=4);
   G.querySelectorAll('.coord.col').forEach((d,k)=>{const c=k%n;d.textContent=chess?colName(c):count?c+1:''});
   G.querySelectorAll('.coord.row').forEach((d,k)=>{d.textContent=chess||count?Math.floor(k/2)+1:''})}
-function setMode(m){mode=m;relabel();
-  /* chess mode: colors come first, so they sit at the top of the left panel */
-  const left=$('paintbox').parentNode;if(m==='chess'){left.insertBefore($('paintbox'),left.firstChild);$('paintbox').classList.add('top')}else{left.appendChild($('paintbox'));$('paintbox').classList.remove('top')}
- document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+function setMode(m){mode=m;relabel();document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('arrowbox').hidden=m!=='arrows';$('chessbox').hidden=m!=='chess';G.classList.toggle('chess',m==='chess');if(m==='chess')$('goin').focus()}
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 function goTyped(){const v=$('goin').value.trim().toUpperCase(),m=v.match(/^([A-Z])\s*(\d{1,2})$/);
