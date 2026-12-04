@@ -36,7 +36,8 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 button[aria-pressed="true"]{background:var(--sun);color:var(--ink)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
 .levels{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tier{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--cream-dk)}
+.tier{display:flex;align-items:center;gap:4px;padding:3px 4px 3px 3px;border-radius:12px;background:var(--cream-dk)}
+.tier .badge{width:28px;height:28px;font-size:15px;border-width:2px;margin-right:2px}
 .levels button{width:32px;height:32px;padding:0;font-size:15px;border-width:2.5px;position:relative}
 .levels button.free{width:auto;padding:0 12px;background:var(--lime)}
 .levels button.free[aria-pressed="true"]{background:var(--sun)}
@@ -105,6 +106,26 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .wcard h3{font-family:var(--display);font-weight:700;font-size:34px;margin:0 0 6px}.wcard p{font-size:17px;line-height:1.4;margin:6px 0}
 #wfig{width:200px;height:130px;display:block;margin:4px auto}
 .wrow{display:flex;gap:10px;justify-content:center;margin-top:12px}
+/* pair programming (like the squirrel game) */
+.pairrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.pairrow[hidden]{display:none}
+.role{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--ink);border-radius:999px;padding:2px 9px 2px 3px;background:#fff;font-family:var(--display);font-weight:500;font-size:14px}
+.role b{font-weight:700}
+.role .badge{width:22px;height:22px;font-size:13px;border-width:2px}
+.players{font-size:13px;padding:3px 10px;border-width:2px;box-shadow:0 2px 0 var(--ink);border-radius:10px}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink)}
+.b1{background:var(--sun)}.b2{background:var(--peri)}
+.namecard{max-width:460px}
+.namecard .sub{font-size:16px;line-height:1.4;margin:4px 0 8px}
+.nrow{display:flex;align-items:center;gap:12px;text-align:left;background:var(--cream);border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px;margin:10px 0}
+.nl{flex:1;display:flex;flex-direction:column;gap:3px;font-family:var(--display);font-weight:700;font-size:19px}
+.nl input{font:600 20px var(--display);color:var(--ink);border:0;border-bottom:3px dashed var(--peri);padding:3px 2px;background:transparent;width:100%}
+.nl input:focus{outline:none;border-bottom-color:var(--orange)}
+#nGo{background:var(--lime);font-size:22px;padding:10px 0;width:240px;border-radius:14px}
+.freelink{display:block;margin:14px auto 0;background:none;border:0;box-shadow:none;padding:2px 6px;font-size:15px;font-weight:500;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.freelink:hover{color:var(--ink)}
+.swapnote{background:#FFF1CC;border:2.5px dashed var(--sun);border-radius:14px;padding:8px 10px;margin:8px 0 4px;font-family:var(--display);font-weight:600;font-size:18px}
+.swapnote:empty{display:none}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.caret{animation:none}}
 </style>
@@ -123,11 +144,11 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
   </div>
 </header>
 <main>
-  <div class="boardwrap" id="bw"><svg id="board" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Building board with the block slide on the right"></svg></div>
+  <div class="boardwrap" id="bw"><svg id="board" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Building board with the block slide on the left"></svg></div>
   <section class="panel">
     <div class="goal" id="goal">
       <svg id="mini" role="img" aria-label="Picture of the figure to build"></svg>
-      <div style="flex:1"><h2 id="goallabel">Level 1</h2><div class="name" id="goalname"></div><p id="hint"></p><div class="picker" id="picker" hidden></div></div>
+      <div style="flex:1"><h2 id="goallabel">Level 1</h2><div class="name" id="goalname"></div><p id="hint"></p><div class="pairrow" id="pairrow"><span id="pairline" style="display:contents"></span><button type="button" class="players" id="players" title="Change players">Players</button></div><div class="picker" id="picker" hidden></div></div>
     </div>
     <div class="msg" id="msg" aria-live="polite"><span id="msgicon"></span><span id="msgtext"></span></div>
     <div class="controls">
@@ -160,9 +181,18 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
     <h3 id="wtitle">You did it!</h3>
     <svg id="wfig" aria-hidden="true"></svg>
     <p id="wtext"></p>
+    <div class="swapnote" id="wswap"></div>
     <div class="wrow"><button type="button" id="again">Play again</button><button type="button" id="next" aria-pressed="true">Next level</button></div>
   </div>
 </div>
+<div class="over" id="names" role="dialog" aria-modal="true" aria-labelledby="ntitle"><div class="wcard namecard">
+  <h3 id="ntitle">Who is playing?</h3>
+  <p class="sub">Take turns! The <b>Driver</b> uses the mouse and keyboard. The <b>Navigator</b> counts the squares and helps find bugs. Player 1 drives levels 1–6, then you switch roles and Player 2 drives levels 7–12.</p>
+  <label class="nrow"><span class="badge b1">1</span><span class="nl">Player 1<input id="n1" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
+  <label class="nrow"><span class="badge b2">2</span><span class="nl">Player 2<input id="n2" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
+  <div class="wrow"><button type="button" id="nGo">Start</button></div>
+  <button type="button" class="freelink" id="nFree">or just build your own</button>
+</div></div>
 <canvas id="conf"></canvas>
 <script>
 {
@@ -204,16 +234,19 @@ const LV=[
  {name:"House",b:[[0,1,"y"],[5,1,"y"],[0,1,"y"],[5,1,"y"],[0,6,"p"],[1,4,"p"],[2,2,"p"]],hint:"Walls on the left and right, then the roof on top."},
  {name:"Robot",b:[[1,1,"b"],[4,1,"b"],[1,4,"v"],[0,6,"v"],[2,2,"g"],[2,1,"o"]],hint:"Legs, body, arms, head and antenna. Watch the numbers!"},
  {name:"Fence",b:[[0,1,"b"],[2,1,"b"],[4,1,"b"],[6,1,"b"],[0,7,"g"],[0,1,"b"],[2,1,"b"],[4,1,"b"],[6,1,"b"]],hint:"New: Repeat! Put “move right” inside a Repeat instead of clicking it many times."},
- {name:"Castle",b:[[0,4,"v"],[4,4,"v"],[0,2,"b"],[2,4,"p"],[6,2,"b"],[0,2,"b"],[6,2,"b"],[0,1,"y"],[7,1,"y"]],hint:"Use a Repeat for long moves across the board."},
+ {name:"Castle",b:[[0,4,"v"],[4,4,"v"],[0,2,"b"],[2,4,"p"],[6,2,"b"],[0,2,"b"],[6,2,"b"],[0,1,"y"],[7,1,"y"]],hint:"New: Repeat! Use it for long moves across the board."},
  {name:"Heart",b:[[4,2,"p"],[3,4,"v"],[2,6,"p"],[1,8,"v"],[1,3,"p"],[6,3,"p"],[2,1,"v"],[7,1,"v"]],hint:"Start at the point at the bottom and build up."},
  {name:"Turtle",b:[[1,1,"g"],[6,1,"g"],[8,1,"y"],[0,8,"g"],[8,2,"y"],[1,6,"b"],[2,4,"b"]],hint:"Legs and neck first, then the shell."},
  {name:"Race Car",b:[[1,2,"v"],[8,2,"v"],[0,6,"p"],[6,6,"p"],[0,4,"p"],[4,4,"y"],[8,4,"p"],[2,4,"b"],[6,3,"b"]],hint:"Wheels, the car body, then the windows."},
  {name:"Big House",b:[[1,4,"y"],[7,4,"y"],[1,4,"o"],[7,4,"o"],[1,10,"b"],[0,12,"p"],[1,10,"p"],[2,8,"p"],[3,6,"p"],[4,4,"p"],[5,2,"v"]],hint:"The final build! Leave a space for the door."}
 ];
-LV.forEach((v,i)=>{v.tier=Math.floor(i/2);const T=TIERS[v.tier];v.cols=T.cols;v.rows=T.rows;
+LV.forEach((v,i)=>{v.tier=Math.floor(i/2);v.player=i%2===0?1:2;const T=TIERS[v.tier];v.cols=T.cols;v.rows=T.rows;
   const lo=Math.min(...v.b.map(b=>b[0])),hi=Math.max(...v.b.map(b=>b[0]+b[1])),dx=Math.floor((T.cols-(hi-lo))/2)-lo;
   const h=Array(T.cols).fill(0);v.t=v.b.map(([x,w,c])=>{x+=dx;let y=0;for(let k=x;k<x+w;k++)y=Math.max(y,h[k]);for(let k=x;k<x+w;k++)h[k]=y+1;return{x,y,w,c}});
   v.asset=true;v.allow=v.tier>=3?["left","right","drop","loop"]:["left","right","drop"]});
+/* split the levels between the two players: one level from each brick size each.
+   Player 1 drives levels 1-6, then Player 2 drives levels 7-12 */
+LV.sort((a,b)=>a.player-b.player||a.tier-b.tier);
 const FREE={free:true,asset:true,name:"Build Your Own",cols:24,rows:18,t:[],tier:-1,allow:["left","right","drop","loop"],
   hint:"Pick blocks for the slide, then write a program to build anything you like!"};
 LV.push(FREE);
@@ -232,6 +265,11 @@ document.querySelectorAll('[data-add]').forEach(b=>{const t=b.dataset.add;b.inne
 /* ---------- state ---------- */
 let lvl=0,prog=[],openId=null,cur=null,nid=1,sim,running=false,runId=0,exec=null,sound=true;
 let pick={w:2,c:"p"};
+/* pair programming: Player 1 drives levels 1-6, Player 2 drives levels 7-12 */
+let names={1:'',2:''},asked=false;
+const driver=i=>LV[i].player;
+const pname=p=>names[p]||('Player '+p);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let solved=[];try{solved=JSON.parse(localStorage.getItem('blockBuilder12Solved')||'[]')}catch(_){}
 const saveSolved=()=>{try{localStorage.setItem('blockBuilder12Solved',JSON.stringify(solved))}catch(_){}};
 const L=()=>LV[lvl];
@@ -404,6 +442,7 @@ function win(){if(!solved.includes(lvl)){solved.push(lvl);saveSolved()}renderLev
   setMsg(`You built the ${L().name}!`);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,180,'triangle',.12),i*120));
   fitBox($('wfig'),L(),200,130);$('wtext').textContent=`You built the ${L().name} with ${n} symbols.`+(L().tier>=3?' Can you make the program shorter with Repeat?':'');
   $('next').textContent=lvl<NLV-1?'Next level':'Build Your Own';
+  $('wswap').textContent=lvl<NLV-1&&driver(lvl+1)!==driver(lvl)?`Switch roles! Next: ${pname(driver(lvl+1))} drives, ${pname(driver(lvl))} navigates.`:'';
   setTimeout(()=>{$('over').classList.add('show');$('next').focus();confetti()},300)}
 $('next').onclick=()=>{$('over').classList.remove('show');loadLevel(lvl+1)};
 $('again').onclick=()=>{$('over').classList.remove('show');prog=[];openId=null;cur=null;resetStage();renderProg();intro()};
@@ -426,19 +465,27 @@ $('picker').onclick=e=>{if(running)return;const b=e.target.closest('button');if(
   resetStage();renderProg();setMsg(`${FREE.t.length} ${FREE.t.length===1?'block':'blocks'} on the slide.`)};
 
 /* ---------- levels ---------- */
-function renderLevels(){$('levels').innerHTML=TIERS.map((T,ti)=>`<div class="tier" title="${T.name} blocks">${[0,1].map(k=>{const i=ti*2+k;return `<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="${T.name} blocks: ${LV[i].name}">${i+1}</button>`}).join('')}</div>`).join('')
+function renderLevels(){$('levels').innerHTML=[1,2].map(p=>`<div class="tier" title="${esc(pname(p))} drives"><span class="badge b${p}" aria-hidden="true">${p}</span>${LV.slice(0,NLV).map((v,i)=>v.player!==p?'':`<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="${TIERS[v.tier].name} blocks: ${v.name} (${esc(pname(p))} drives)">${i+1}</button>`).join('')}</div>`).join('')
   +`<button type="button" class="free" data-l="${NLV}" aria-pressed="${lvl===NLV}" title="Build Your Own">Build Your Own</button>`;lockEdit(running)}
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!running)loadLevel(+b.dataset.l)};
+function showPair(){const v=L();$('pairrow').hidden=!!v.free;if(v.free)return;
+  const d=driver(lvl),n=3-d;
+  $('pairline').innerHTML=`<span class="role" title="Driver: uses the mouse and keyboard"><span class="badge b${d}">${d}</span>Driver: <b>${esc(pname(d))}</b></span><span class="role" title="Navigator: counts the squares and helps find bugs"><span class="badge b${n}">${n}</span>Navigator: <b>${esc(pname(n))}</b></span>`}
+function askNames(){$('n1').value=names[1];$('n2').value=names[2];$('names').classList.add('show');setTimeout(()=>$('n1').focus(),50)}
+$('nGo').onclick=()=>{asked=true;names[1]=$('n1').value.trim();names[2]=$('n2').value.trim();$('names').classList.remove('show');renderLevels();showPair();intro()};
+$('nFree').onclick=()=>{$('names').classList.remove('show');loadLevel(NLV)};
+[$('n1'),$('n2')].forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(inp.id==='n1')$('n2').focus();else $('nGo').click()}}));
+$('players').onclick=askNames;
 function intro(){const v=L();if(v.free){setMsg(v.t.length?`${v.t.length} blocks on the slide. Write a program to build!`:'Pick a size and color, then click “Add to slide”.');return}
-  setMsg(`Build the ${v.name} with ${v.t.length} blocks. Fill the outlines in order: 1, 2, 3…`)}
+  setMsg(`Build the ${v.name} with ${v.t.length} blocks. ${pname(driver(lvl))} drives, ${pname(3-driver(lvl))} navigates!`)}
 function loadLevel(i){lvl=i;prog=[];openId=null;cur=null;const v=L();
   $('goallabel').textContent=v.free?'Build Your Own · 24 × 18 board':`Level ${i+1} of ${NLV} · ${TIERS[v.tier].name} blocks`;$('goalname').textContent=v.name;$('hint').textContent=v.hint;
   $('mini').style.display=v.free?'none':'';$('picker').hidden=!v.free;if(v.free)renderPicker();
   document.querySelectorAll('[data-add]').forEach(b=>b.hidden=!v.allow.includes(b.dataset.add));
-  $('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();if(!v.free)fitBox($('mini'),v,120,80);intro()}
+  $('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();if(!v.free)fitBox($('mini'),v,120,80);showPair();intro();if(!v.free&&!asked)askNames()}
 $('restart').onclick=()=>{if(running)return;prog=[];openId=null;cur=null;resetStage();renderProg();intro()};
 $('sound').onclick=()=>{sound=!sound;const b=$('sound');b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}};
-document.addEventListener('keydown',e=>{if($('over').classList.contains('show'))return;
+document.addEventListener('keydown',e=>{if($('over').classList.contains('show')||$('names').classList.contains('show')||e.target.tagName==='INPUT')return;
   const k={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'drop',r:'loop',R:'loop'}[e.key];
   if(k){e.preventDefault();addCmd(k)}else if(e.key==='Backspace'){e.preventDefault();$('back1').click()}
   else if(e.key==='Enter'&&!e.target.closest('button,a')){e.preventDefault();$('run').click()}});
