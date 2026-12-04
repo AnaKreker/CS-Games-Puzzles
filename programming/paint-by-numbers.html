@@ -88,8 +88,9 @@ main{flex:1;min-height:0;display:flex;gap:12px}
 .count{color:var(--ink-soft);font-weight:500}
 
 /* modes, chess input, paint bucket, keys */
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.mode{border:3px solid #2B2D42;border-radius:12px;padding:5px 4px;font-size:15px;background:#fff;box-shadow:0 3px 0 #2B2D42}
+.modes{display:flex;align-items:center;gap:6px;margin-left:auto}
+.modelbl{font-family:var(--display);font-weight:600;font-size:15px;white-space:nowrap}
+.mode{border:3px solid #2B2D42;border-radius:12px;padding:6px 14px;font-size:16px;background:#fff;box-shadow:0 3px 0 #2B2D42}
 .mode[aria-pressed="true"]{background:#FF9F1C}
 .gorow{display:flex;gap:6px}
 #goin{width:100%;font:600 22px var(--display);color:#2B2D42;text-transform:uppercase;text-align:center;border:3px solid #2B2D42;border-radius:12px;padding:4px;background:#fff}
@@ -97,8 +98,7 @@ main{flex:1;min-height:0;display:flex;gap:12px}
 .gobtn{background:#36CEDC;padding:4px 14px;font-size:18px}
 .tiny{font-size:12.5px;line-height:1.3;margin:6px 0 0;color:#2B2D42}
 .painthead{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-.left>.modes{margin-bottom:0}
-#paintbox,#arrowbox,#chessbox{margin-top:16px}
+#arrowbox,#chessbox{margin-top:16px}
 .painthead .boxtitle{margin:0}
 .blk{position:relative}
 .key{position:absolute;top:1px;right:5px;font-size:11px;font-weight:600;opacity:.9}
@@ -170,6 +170,9 @@ main{flex:1;min-height:0;display:flex;gap:12px}
     <div class="ddlist" id="ddl" role="listbox" aria-labelledby="chooseLbl"></div>
   </div>
   <button type="button" class="freeb" id="freeb"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 3.5l6 6-8.2 8.2-6-6z" fill="currentColor"/><path d="M5.6 12.8l5.6 5.6c-1 2.6-3.6 3.6-7.6 3.1.4-1.3 1.4-2.2 1.2-4-.2-1.9-.2-3.6.8-4.7z" fill="currentColor"/></svg>Free drawing</button>
+  <div class="modes" role="group" aria-label="Move with"><span class="modelbl">Move with</span><button type="button" class="mode" data-mode="arrows" aria-pressed="true">Arrows</button>
+      <button type="button" class="mode" data-mode="chess" aria-pressed="false">Chess</button>
+    </div>
 </header>
 
 <div class="howto"><span></span><span class="howtext"><span id="hticon"></span> Pick a color, then step to paint.</span>
@@ -177,10 +180,6 @@ main{flex:1;min-height:0;display:flex;gap:12px}
 
 <main>
   <section class="box left" aria-label="Blocks">
-    <div class="modes" role="group" aria-label="Move with">
-      <button type="button" class="mode" data-mode="arrows" aria-pressed="true">Arrows</button>
-      <button type="button" class="mode" data-mode="chess" aria-pressed="false">Chess</button>
-    </div>
     <div id="paintbox"><div class="painthead"><p class="boxtitle">Paint color</p><span id="lbucket"></span></div>
     <div class="colors" id="cols"></div></div>
     <div id="arrowbox">
@@ -227,9 +226,9 @@ main{flex:1;min-height:0;display:flex;gap:12px}
 
 <div class="over" id="names" role="dialog" aria-modal="true" aria-labelledby="ntitle"><div class="card namecard">
   <h2 id="ntitle">Who is playing?</h2>
-  <p class="sub">Take turns! The <b>Driver</b> uses the mouse and keyboard. The <b>Navigator</b> reads the numbers and helps find bugs. Player 1 drives the first five pictures, then you switch roles.</p>
-  <label class="nrow"><span class="badge b1">1</span><span class="nl">Player 1<input id="n1" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
-  <label class="nrow"><span class="badge b2">2</span><span class="nl">Player 2<input id="n2" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
+  <p class="sub">Take turns! The <b>Driver</b> uses the mouse and keyboard. The <b>Navigator</b> counts the squares and helps find bugs. The Driver starts with levels 1–6, then you switch roles for levels 7–12.</p>
+  <label class="nrow"><span class="badge b1">1</span><span class="nl">Driver<input id="n1" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
+  <label class="nrow"><span class="badge b2">2</span><span class="nl">Navigator<input id="n2" maxlength="16" autocomplete="off" placeholder="Type a name"></span></label>
   <div class="nbtns"><button type="button" class="btn" id="nGo" style="background:#8FE968;font-size:22px;padding:10px 0;width:240px">Start</button></div>
   <button type="button" class="freelink" id="nFree">or just do free drawing</button>
 </div></div>
@@ -449,7 +448,7 @@ function compile(){const ops=[];flat(prog,null,[],ops,{marked:false});
 const LOOPICON='<svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path d="M8 13a8 8 0 0 1 14-4" fill="none" stroke="#2B2D42" stroke-width="3.4" stroke-linecap="round"/><path d="M23.5 4v6.2h-6.2" fill="none" stroke="#2B2D42" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 19a8 8 0 0 1-14 4" fill="none" stroke="#2B2D42" stroke-width="3.4" stroke-linecap="round"/><path d="M8.5 28v-6.2h6.2" fill="none" stroke="#2B2D42" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function showProg(){
   const cur=si>0&&steps[si-1]?steps[si-1]:null,nowId=cur?cur.blk:-1,loopNow={};if(cur)(cur.loops||[]).forEach(q=>loopNow[q.id]=q);
-  const st={col:'W'},showCaret=!running();
+  const st={col:'W'},showCaret=timer===null;
   const caretHTML='<span class="caret" aria-hidden="true"></span>';
   function chip(nd){const cls=['chip'];if(nd.id===sel)cls.push('sel');if(nd.id===nowId)cls.push('now');
     if(nd.t==='col'){st.col=nd.c;cls.push('pick');if(nd.c=='W')cls.push('white');
@@ -473,7 +472,13 @@ function showProg(){
   $('endloop').disabled=caret.cid==null;
   const focus=P.querySelector('.chip.now')||P.querySelector('.caret');if(focus)focus.scrollIntoView({block:'nearest'})}
 /* any edit puts the squirrel back at Start, so the board always matches the program */
-function edited(){if(si>0||timer){const keep=prog;reset();prog=keep}render();showProg()}
+function edited(){
+  if(timer){const keep=prog;reset();prog=keep}
+  else if(si>0){const nw=compile().out,sig=l=>l.map(x=>[x.dx,x.dy,x.col,!!x.bump,!!x.hop,x.bug||'',x.blk].join()).join('|');
+    /* blocks added after the squirrel's spot: keep her there so Step can go on */
+    if(sig(nw.slice(0,si))===sig(steps.slice(0,si)))steps=nw;
+    else{const keep=prog;reset();prog=keep;M.textContent='You changed a block the squirrel already did, so she went back to Start.'}}
+  render();showProg()}
 function toNode(c){if(typeof c==='object')return c.t?{...c}:{t:'go',go:c.go};if(MV[c])return{t:'mv',d:c};return{t:'col',c}}
 function add(c){
   const nd=toNode(c);
@@ -503,7 +508,7 @@ function delBlock(){
     if(!r.nd.body.length){r.list.splice(r.i,1);caret={cid:r.parent,idx:r.i};SFX.add();edited()}
     else{caret={cid:r.parent,idx:r.i};showProg()}}}
 function endLoop(){if(caret.cid==null)return;const r=find(caret.cid);caret={cid:r.parent,idx:r.i+1};sel=null;showProg()}
-P.addEventListener('click',e=>{if(running())return;
+P.addEventListener('click',e=>{if(timer)return;
   const mi=e.target.closest('[data-minus]'),pl=e.target.closest('[data-plus]');
   if(mi||pl){const r=find(+(mi||pl).dataset[mi?'minus':'plus']);r.nd.n=Math.max(2,Math.min(20,r.nd.n+(mi?-1:1)));SFX.add();edited();return}
   const dl=e.target.closest('[data-dell]');if(dl){sel=+dl.dataset.dell;delBlock();return}
@@ -537,7 +542,10 @@ function startRun(){const keep=prog;reset();prog=keep;steps=compile().out;
   if(!prog.length){M.textContent='Add some blocks first!';showProg();return false}showProg();return true}
 document.querySelectorAll('.blk[data-c]').forEach(b=>b.onclick=()=>add(b.dataset.c));
 $('run').onclick=()=>{if(!startRun())return;if(steps.length)timer=setInterval(one,n>10?160:450);else check()};
-$('step').onclick=()=>{stop();if(si===0||si>=steps.length){if(!startRun())return}if(steps.length)one();else check()};
+$('step').onclick=()=>{stop();
+  if(si===0){if(!startRun())return}
+  else if(si>=steps.length){M.textContent='That was the last block. Add more blocks, or press Run to start over.';return}
+  if(steps.length)one();else check()};
 $('undo').onclick=delBlock;
 $('reset').onclick=()=>{prog=[];caret={cid:null,idx:0};sel=null;reset()};
 $('again').onclick=()=>{$('win').classList.remove('show');prog=[];caret={cid:null,idx:0};sel=null;reset()};
