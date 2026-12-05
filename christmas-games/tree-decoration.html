@@ -28,15 +28,10 @@ header{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap
 h1{font-family:var(--display);font-weight:700;font-size:28px;margin:0;letter-spacing:.06em;white-space:nowrap}
 .home{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1;
   text-decoration:none;color:#2B2D42;background:#36CEDC;border:3px solid #2B2D42;border-radius:999px;padding:9px 18px 9px 14px;
-  box-shadow:0 4px 0 #2B2D42;touch-action:none;cursor:pointer}
-.home::before{content:"";position:absolute;inset:0;background:#1FA3B0;transform:scaleX(0);transform-origin:left;transition:transform .15s}
-.home.holding::before{transform:scaleX(1);transition:transform .9s linear}
+  box-shadow:0 4px 0 #2B2D42;touch-action:manipulation;cursor:pointer}
 .home>*{position:relative}
 .home:active{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
 .home:focus-visible{outline:3px solid #FF9F1C;outline-offset:3px}
-.hint{position:absolute;top:62px;left:16px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:15px;
-  padding:6px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-.hint.show{opacity:1}
 button{font-family:var(--display);font-weight:600;font-size:16px;border:3px solid var(--ink);border-radius:999px;
   padding:7px 15px;background:var(--chip);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink);touch-action:manipulation}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
@@ -58,35 +53,36 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .tool.snd[aria-pressed="false"] .mute{display:inline}
 
 /* ---------- main layout ---------- */
-main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:14px;padding:0 16px 10px}
-.tray{background:var(--tray);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;justify-items:center;padding:8px;transition:opacity .2s}
+main{flex:1;min-height:0;display:grid;grid-template-columns:300px 1fr;gap:18px;padding:0 16px 10px}
+.tray{background:var(--tray);border-radius:20px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:2px;padding:6px;transition:opacity .2s}
 .tray.off{opacity:.35;pointer-events:none}
-.supply{width:min(90px,14vh);height:min(90px,14vh);display:flex;align-items:center;justify-content:center;border-radius:20px;cursor:grab;touch-action:none;transition:transform .12s}
+.supply{width:min(78px,11.5vh);height:min(78px,11.5vh);display:flex;align-items:center;justify-content:center;border-radius:20px;cursor:grab;touch-action:none;transition:transform .12s}
 .supply:hover{transform:scale(1.07)}
 .supply svg{width:88%;height:88%;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(43,45,66,.28))}
 
-.side{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;min-height:0}
-.card{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);text-align:center;padding:8px 10px 14px}
+.side{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;min-height:0}
+.card{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);text-align:center;padding:4px 10px 8px}
 .card .tag{font-family:var(--display);font-weight:600;font-size:18px;color:var(--ink-soft);margin-top:4px}
-.card .num{font-family:var(--display);font-weight:700;font-size:min(140px,23vh);line-height:1;color:#8E44AD;white-space:nowrap}
-.card .num.eq{font-size:min(76px,13vh);line-height:1.1}
+.card .num{font-family:var(--display);font-weight:700;font-size:min(120px,18vh);line-height:1;color:#8E44AD;white-space:nowrap}
+.card .num.eq{font-size:min(68px,11vh);line-height:1.1}
 .card .num .b{color:#D35400}
-.ans{font-family:var(--display);font-weight:700;font-size:min(54px,9vh);line-height:1.05;color:#2B2D42;display:none}
+.ans{font-family:var(--display);font-weight:700;font-size:min(46px,7.5vh);line-height:1.05;color:#2B2D42;display:none}
 .ans.show{display:block}
 .ans .q{color:#2EC4B6}
 .choices{display:none;justify-content:center;gap:10px}
 .choices.show{display:flex}
-.choices button{font-size:34px;font-weight:700;width:64px;height:64px;padding:0;border-radius:18px;background:#FFEA56}
+.choices button{font-size:32px;font-weight:700;width:60px;height:56px;padding:0;border-radius:18px;background:#FFEA56}
 .choices button[disabled]{opacity:.3}
 .dots i.b{background:#FF9F1C}
 .dots i.x{background:#fff;position:relative}
 .dots i.x::after{content:"";position:absolute;left:-3px;right:-3px;top:7px;height:3px;background:#2B2D42;transform:rotate(-45deg)}
 .card .num.pop{animation:pop .45s ease}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:22px;max-width:170px;margin:4px auto 0}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:170px;margin:4px auto 0}
+.dots:empty{display:none}
 .dots i{width:18px;height:20px;border-radius:50%;background:#2EC4B6;border:2px solid #2B2D42}
-.done{width:100%;font-size:26px;font-weight:700;padding:9px 16px;background:#8FE968;display:flex;align-items:center;justify-content:center;gap:10px}
+.done{width:100%;font-size:24px;font-weight:700;padding:7px 16px;background:#8FE968;display:flex;align-items:center;justify-content:center;gap:10px}
 .done[disabled]{opacity:.5;cursor:default}
-.msg{min-height:50px;margin-top:10px;font-family:var(--display);font-weight:700;font-size:22px;text-align:center;border-radius:18px;padding:8px;
+.msg{min-height:44px;margin-top:8px;font-family:var(--display);font-weight:700;font-size:22px;text-align:center;border-radius:18px;padding:8px;
   display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.1}
 .msg:empty{display:none}
 .msg.good{background:#2B2D42;color:#FFEA56}
@@ -195,24 +191,23 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:
 
 <header>
   <div class="brand">
-    <a class="home" id="home" href="../index.html" aria-label="Back to all games (press and hold)">
+    <a class="home" id="home" href="../index.html" aria-label="Back to all games">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
       <span>Home</span>
     </a>
     <h1>Christmas Tree Decoration</h1>
   </div>
   <div class="levels" role="group" aria-label="Level">
-    <button type="button" data-mode="c5" aria-pressed="true">Level 1</button>
-    <button type="button" data-mode="c10" aria-pressed="false">Level 2</button>
-    <button type="button" data-mode="add" aria-pressed="false">Level 3</button>
-    <button type="button" data-mode="sub" aria-pressed="false">Level 4</button>
+    <button type="button" data-mode="count" aria-pressed="true">Level 1</button>
+    <button type="button" data-mode="add" aria-pressed="false">Level 2</button>
+    <button type="button" data-mode="sub" aria-pressed="false">Level 3</button>
+    <button type="button" data-mode="mul" aria-pressed="false">Level 4</button>
   </div>
   <div class="tools">
     <span class="count" id="count" aria-live="polite"></span>
     <button type="button" class="tool restart" id="restart"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Start over</button>
     <button type="button" class="tool snd" id="sound" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
-  <div class="hint" id="hint">Hold to go Home</div>
 </header>
 
 <main>
@@ -224,6 +219,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:
       <div class="ans" id="ans"></div>
       <div class="dots" id="dots"></div>
     </div>
+    <div class="tray" id="tray"></div>
     <div>
       <button type="button" class="done" id="done"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done!</button>
       <div class="choices" id="choices"></div>
@@ -251,7 +247,6 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:
     </svg>
   </div>
 
-  <div class="tray" id="tray"></div>
 </main>
 
 <div class="overlay" id="nextPop">
@@ -264,7 +259,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:
 <div class="overlay" id="win">
   <div class="win">
     <h2>You did it! 🎄</h2>
-    <p>5 trees decorated!</p>
+    <p>6 trees decorated!</p>
     <button type="button" id="again">Play again</button>
   </div>
 </div>
@@ -273,11 +268,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:230px 1fr 210px;gap:
 {
 const HOOKS=[[200,105],[168,152],[232,152],[200,212],[140,262],[260,262],[200,295],[110,375],[165,345],[235,345],[290,375],[200,385]];
 const KINDS=['ball','star','bell','cane','snow','gift'];
-const ROUNDS=5, R=25;
+const ROUNDS=6, R=25;
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const tree=$('tree'), hooksG=$('hooks'), ornsG=$('orns'), badgesG=$('badges');
-let mode='c5', round=0, rounds=[], cur=null, placed={}, busy=false, phase='place', sound=true;
+let popTimer=null;
+let mode='count', round=0, rounds=[], cur=null, placed={}, busy=false, phase='place', sound=true;
 // placed[hook] = {g, pre:bool, ghost:bool}
 
 /* ---------- sound ---------- */
@@ -319,9 +315,9 @@ function toTree(cx,cy){const p=tree.createSVGPoint();p.x=cx;p.y=cy;return p.matr
 function addOrn(i,kind,pre){
   const [x,y]=HOOKS[i];
   const g=document.createElementNS(NS,'g');g.setAttribute('class','orn'+(pre?'':' in'));
-  g.innerHTML=`<use href="#o-${kind}" x="${x-R-4}" y="${y-R-4}" width="${2*R+8}" height="${2*R+8}"/>`+
+  g.innerHTML=`<circle cx="${x}" cy="${y}" r="${R+4}" fill="#fff" fill-opacity="0"/><use href="#o-${kind}" x="${x-R-4}" y="${y-R-4}" width="${2*R+8}" height="${2*R+8}"/>`+
     `<path class="xx" d="M${x-18} ${y-18}L${x+18} ${y+18}M${x+18} ${y-18}L${x-18} ${y+18}"/>`;
-  ornsG.appendChild(g);placed[i]={g,pre,ghost:false};
+  ornsG.appendChild(g);placed[i]={g,pre,ghost:false,kind};
   g.addEventListener('click',()=>tapOrn(i));
 }
 function placeAt(i,kind){
@@ -367,24 +363,31 @@ function startDrag(e){
 
 /* ---------- rounds ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function makeRound(){
-  if(mode==='c5') return {t:rnd(1,5)};
-  if(mode==='c10') return {t:rnd(3,10)};
-  if(mode==='add'){const a=rnd(1,5),b=rnd(1,Math.min(5,10-a));return {a,b,t:a+b}}
-  const a=rnd(3,9),b=rnd(1,Math.min(4,a-1));return {a,b,t:a-b};
+// 6 trees per level, each one a little harder than the last
+const pick=l=>l[Math.floor(Math.random()*l.length)];
+function makeRound(r){
+  if(mode==='count'){const lo=[3,4,5,6,8,10][r],hi=[4,5,7,9,11,12][r];return {t:rnd(lo,hi)}}
+  if(mode==='add'){const lo=[2,3,4,5,6,7][r],hi=[3,4,5,6,8,10][r],t=rnd(lo,hi),b=rnd(1,Math.min(r<2?1:r<4?3:5,t-1));return {a:t-b,b,t}}
+  if(mode==='sub'){const a=rnd([2,3,4,5,6,7][r],[3,4,5,6,8,9][r]);const b=rnd(r<2?1:r<4?1:2,Math.min([1,1,2,3,3,4][r],a-1));return {a,b,t:a-b}}
+  const [a,b]=pick([[[2,1],[1,2]],[[2,2]],[[2,3],[3,2]],[[2,4],[4,2]],[[3,3]],[[2,5],[5,2],[3,4],[4,3]]][r]);
+  return {a,b,t:a*b};
 }
 function newGame(){
   rounds=[];let guard=0;
-  while(rounds.length<ROUNDS&&guard++<200){const r=makeRound(),l=rounds[rounds.length-1];
+  while(rounds.length<ROUNDS&&guard++<200){const r=makeRound(rounds.length),l=rounds[rounds.length-1];
     if(l&&l.t===r.t&&l.a===r.a)continue;rounds.push(r)}
   round=0;$('win').classList.remove('show');$('nextPop').classList.remove('show');startRound();
 }
 function startRound(){
+  clearTimeout(popTimer);$('nextPop').classList.remove('show');
   busy=false;phase='place';placed={};ornsG.innerHTML='';badgesG.innerHTML='';$('top').innerHTML='';tree.classList.remove('twinkle');
   cur=rounds[round];
   $('tray').classList.toggle('off',mode==='sub');
   const n=$('num'),tag=$('tag'),dots=$('dots');
-  if(mode==='add'||mode==='sub'){
+  if(mode==='mul'){
+    n.className='num eq';n.innerHTML=`${cur.a} <span>×</span> <span class="b">${cur.b}</span>`;
+    tag.textContent=`${cur.a} group${cur.a>1?'s':''} of ${cur.b}`;dots.innerHTML='';
+  }else if(mode==='add'||mode==='sub'){
     const kind=KINDS[round%KINDS.length]; // starting ornaments are all one kind
     const hooks=HOOKS.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,cur.a);
     hooks.forEach(h=>addOrn(h,kind,true));
@@ -394,7 +397,7 @@ function startRound(){
     dots.innerHTML='';
   }else{
     n.className='num';n.textContent=cur.t;tag.textContent='Put on';
-    dots.innerHTML=mode==='c5'?'<i></i>'.repeat(cur.t):'';
+    dots.innerHTML=round<3?'<i></i>'.repeat(cur.t):'';
   }
   void n.offsetWidth;n.classList.add('pop');
   $('ans').className='ans';$('choices').className='choices';$('done').style.display='';
@@ -429,12 +432,20 @@ $('done').onclick=()=>{
   if($('done').dataset.mode==='next'){round++;startRound();return}
   if(busy) return;
   setMsg('');
-  if(mode==='c5'||mode==='c10'){
+  if(mode==='count'){
     const list=hooksWhere(()=>true);
     if(!list.length){setMsg('Put some on the tree! 🎄','try');sTry();return}
     $('done').disabled=true;
     countUp(list,false,n=>n===cur.t?success(`🎉 Yes! ${cur.t}!`):tryAgain(n,cur.t));
     return;
+  }
+  if(mode==='mul'){ // equal groups: one ornament kind = one group
+    const g={};hooksWhere(()=>true).forEach(h=>{const k=placed[h].kind;g[k]=(g[k]||0)+1});
+    const sizes=Object.values(g);
+    if(!sizes.length){setMsg(`Make ${cur.a} group${cur.a>1?'s':''} of ${cur.b}! 🎄`,'try');sTry();return}
+    if(sizes.length!==cur.a){tryMsg(sizes.length<cur.a?'Need more groups! ➕':'Too many groups! ➖');return}
+    if(sizes.some(v=>v!==cur.b)){tryMsg(`Put ${cur.b} in each group! 🎄`);return}
+    askAnswer();return;
   }
   // Add: count the NEW ones.  Take away: count the crossed-out ones.
   const list=mode==='add'?hooksWhere(o=>!o.pre):hooksWhere(o=>o.ghost);
@@ -445,6 +456,10 @@ $('done').onclick=()=>{
     askAnswer();
   });
 };
+function tryMsg(t){
+  sTry();setMsg(t,'try');
+  const c=document.querySelector('.card');c.classList.add('wiggle');setTimeout(()=>c.classList.remove('wiggle'),460);
+}
 function tryAgain(n,want){
   $('done').disabled=false;sTry();
   setMsg(n<want?'Need more! ➕':'Too many! ➖','try');
@@ -456,9 +471,9 @@ function askAnswer(){
   phase='answer';
   $('done').style.display='none';
   $('ans').innerHTML='= <span class="q">?</span>';$('ans').className='ans show';
-  setMsg(mode==='add'?'How many now? 🎄':'How many left? 🎄','try');
+  setMsg(mode==='add'?'How many now? 🎄':mode==='mul'?'How many in all? 🎄':'How many left? 🎄','try');
   const t=cur.t,opts=new Set([t]);
-  while(opts.size<3){const v=t+rnd(-2,2);if(v>=1&&v<=10)opts.add(v)}
+  while(opts.size<3){const v=t+rnd(-2,2);if(v>=1&&v<=12)opts.add(v)}
   const ch=$('choices');ch.className='choices show';
   ch.innerHTML=[...opts].sort((a,b)=>a-b).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');
   ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -469,7 +484,7 @@ function askAnswer(){
     countUp(list,false,()=>{
       $('ans').innerHTML=`= <span class="q">${t}</span>`;
       ch.className='choices';$('done').style.display='';
-      success(`🎉 Yes! ${cur.a} ${mode==='add'?'+':'−'} ${cur.b} = ${t}`);
+      success(`🎉 Yes! ${cur.a} ${{add:'+',sub:'−',mul:'×'}[mode]} ${cur.b} = ${t}`);
     });
   });
 }
@@ -479,7 +494,7 @@ function success(text){
   busy=true;round++;updateCount();
   if(round===ROUNDS){showStar();setTimeout(win,1400)}
   else{round--;phase='done';$('done').disabled=true;
-    $('popText').textContent=text;setTimeout(()=>{$('nextPop').classList.add('show');tone(988,.2,0,'triangle',.15)},900)}
+    $('popText').textContent=text;popTimer=setTimeout(()=>{$('nextPop').classList.add('show');tone(988,.2,0,'triangle',.15)},900)}
 }
 function showStar(){$('top').innerHTML='<use class="topstar" href="#o-star" x="164" y="2" width="72" height="72"/>'}
 function win(){
@@ -505,15 +520,7 @@ $('sound').onclick=()=>{
   if(!sound) try{speechSynthesis.cancel()}catch(_){}
 };
 
-/* Long Home button: press and hold to leave */
-(()=>{const h=$('home'),hint=$('hint');let t=null;
-  const cancel=()=>{clearTimeout(t);t=null;h.classList.remove('holding')};
-  h.addEventListener('click',e=>{if(e.detail!==0)e.preventDefault()});
-  h.addEventListener('pointerdown',e=>{e.preventDefault();h.classList.add('holding');t=setTimeout(()=>{location.href=h.href},900)});
-  h.addEventListener('pointerup',()=>{if(t){hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),1400)}cancel()});
-  h.addEventListener('pointerleave',cancel);h.addEventListener('pointercancel',cancel);
-  h.addEventListener('contextmenu',e=>e.preventDefault());
-})();
+
 
 newGame();
 }
