@@ -51,7 +51,19 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0
 .tool.snd[aria-pressed="false"]{background:var(--chip);color:var(--ink-soft)}
 .tool.snd .mute{display:none}.tool.snd[aria-pressed="false"] .wave{display:none}.tool.snd[aria-pressed="false"] .mute{display:inline}
 main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
+.boardcol{height:100%;flex:none;display:flex;flex-direction:column;gap:3px;min-height:0}
 .boardwrap{height:100%;flex:none;max-width:calc(100vw - 610px)}
+.boardcol.free .boardwrap{height:calc(100% - 68px)}
+.draftbar{display:flex;align-items:center;gap:5px;width:0;min-width:100%;flex-direction:column;align-items:flex-start;gap:6px;white-space:nowrap;box-sizing:border-box}
+.draftbar .row1{display:flex;align-items:center;gap:5px}
+.draftbar .brk{display:none}
+.draftbar[hidden]{display:none}
+.draftbar button{padding:3px 11px;font-size:14px;border-width:2.5px;box-shadow:0 2px 0 var(--ink)}
+.draftbar .drb{background:#E4E5FC}.draftbar .drb[aria-pressed="true"]{background:var(--peri);color:#fff}
+.draftbar .sw{width:24px;height:24px;padding:0;border-radius:8px}
+.draftbar .sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.draftbar .fill{background:var(--sun)}
+.draftbar .dsep{width:6px}
 #board{display:block;width:100%;height:100%}
 .panel{flex:1;display:flex;flex-direction:column;gap:9px;min-height:0}
 @media (max-width:960px){main{flex-direction:column}.boardwrap{height:70vh;max-width:none;align-self:center}}
@@ -66,7 +78,11 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .picker button{padding:2px 9px;font-size:14px;border-width:2.5px;box-shadow:0 2px 0 var(--ink)}
 .picker .sw{width:28px;height:28px;padding:0;border-radius:8px}
 .picker .sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
-.picker .add{background:var(--lime)}
+.picker .add{background:var(--lime);margin-left:8px}
+.picker .clr{background:#FDE3E1}
+.picker .szb{padding:4px 6px;background:#fff;line-height:0}
+#board.drawing{cursor:crosshair;touch-action:none}
+.picker .szb[aria-pressed="true"]{background:var(--cream);outline:3px solid var(--ink);outline-offset:1px}
 .msg{display:flex;align-items:center;gap:8px;background:#EEF6CC;border:2px solid var(--lime);border-radius:14px;padding:5px 10px;min-height:46px;font-family:var(--display);font-weight:500;font-size:17px;line-height:1.2}
 .msg svg{flex:none}.msg.bug{background:#FDE3E1;border-color:var(--red)}.msg.todo{background:#FFF1CC;border-color:var(--sun)}
 .controls{display:flex;gap:10px;align-items:center;background:var(--cream-dk);border-radius:18px;padding:8px 12px;flex-wrap:wrap}
@@ -77,6 +93,15 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 #endloop{border-radius:14px;font-size:14px;padding:6px 10px;align-self:stretch}
 .runs{margin-left:auto;display:flex;flex-direction:column;gap:6px}
 #run{background:var(--lime);border-radius:14px;font-size:19px;font-weight:700;padding:6px 18px;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+/* speed: 5 bars, taller = faster */
+.speed{display:flex;align-items:flex-end;gap:4px;justify-content:center;font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink-soft);padding-top:2px}
+.speed span{margin-right:4px;align-self:center}
+.speed button{width:14px;padding:0;border-width:2px;border-radius:4px;box-shadow:none;background:#fff}
+.speed button:nth-of-type(1){height:10px}.speed button:nth-of-type(2){height:14px}.speed button:nth-of-type(3){height:18px}.speed button:nth-of-type(4){height:22px}.speed button:nth-of-type(5){height:26px}
+.speed button.on{background:#FF7A1A}
+.speed button[aria-pressed="true"]{background:#FF7A1A}
+.speed button:active{transform:none}
+#stepb{background:#FFF1B8}#stop{background:#7D93AE;color:#fff}#back1{background:#FF4FA3;color:#fff}#clear{background:#FDE3EE}
 #stepb,#stop{border-radius:14px;display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:5px 12px}
 .progwrap{flex:1;min-height:90px;display:flex;gap:8px}
 .prog{flex:1;overflow:auto;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px}
@@ -91,7 +116,11 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .tok.err{outline:4px solid var(--red);outline-offset:2px}
 .loop{flex:none;display:flex;align-items:center;gap:4px;border:3px solid var(--ink);border-radius:14px;padding:3px 4px 3px 3px;background:#FFF1CC}
 .loop.open{border-style:dashed;border-color:var(--orange)}
-.lh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 2px}
+.lh{display:flex;flex-direction:row;align-items:center;gap:3px;padding:0 2px}
+.lh svg{width:22px;height:22px}
+.loop{padding-top:1px;padding-bottom:1px}
+.loop .tok{width:40px;height:40px}
+.loop .lb{min-height:40px}
 .cnt{padding:1px 7px;font-size:15px;border-radius:9px;border-width:2px;box-shadow:0 2px 0 var(--ink);min-width:44px}
 select.cnt{font-family:var(--display);font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--ink);cursor:pointer;padding:2px 2px 2px 6px;height:30px}
 select.cnt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -146,7 +175,8 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
   </div>
 </header>
 <main>
-  <div class="boardwrap" id="bw"><svg id="board" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Building board with the block slide on the left"></svg></div>
+  <div class="boardcol"><div class="boardwrap" id="bw"><svg id="board" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Building board with the block slide on the left"></svg></div>
+    <div class="draftbar" id="draftbar" hidden></div></div>
   <section class="panel">
     <div class="goal" id="goal">
       <svg id="mini" role="img" aria-label="Picture of the figure to build"></svg>
@@ -155,7 +185,6 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
     <div class="msg" id="msg" aria-live="polite"><span id="msgicon"></span><span id="msgtext"></span></div>
     <div class="controls">
       <div class="cmds">
-        <button type="button" class="cmd c-left" data-add="left" title="Move left (← key)"></button>
         <button type="button" class="cmd c-right" data-add="right" title="Move right (→ key)"></button>
         <button type="button" class="cmd c-drop" data-add="drop" title="Drop the block (↓ key)"></button>
         <button type="button" class="cmd c-loop" data-add="loop" title="Repeat: put symbols inside to do them again (R key)"></button>
@@ -167,6 +196,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
           <button type="button" id="stepb" title="Do one symbol at a time"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3.4" height="14" rx="1" fill="currentColor"/></svg>Step</button>
           <button type="button" id="stop" title="Take the blocks off and start the program again"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Reset</button>
         </div>
+        <div class="speed" id="speed" role="group" aria-label="Block speed"><span>Speed</span><button type="button" data-sp="1" aria-label="Speed 1, slowest"></button><button type="button" data-sp="2" aria-label="Speed 2"></button><button type="button" data-sp="3" aria-label="Speed 3"></button><button type="button" data-sp="4" aria-label="Speed 4"></button><button type="button" data-sp="5" aria-label="Speed 5, fastest"></button></div>
       </div>
     </div>
     <div class="progwrap">
@@ -201,8 +231,8 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
 const $=id=>document.getElementById(id),SQ=100,STEP_MS=360;
 /* ---------- bricks ---------- */
 const NEON={p:["#FF2E93","#B8005F","#FFB8DA"],g:["#2BE36B","#0E8F3C","#C2FFD5"],y:["#FFE81F","#9C8A00","#FFF8B8"],
-  o:["#FF7A1A","#B84A00","#FFD0A8"],b:["#1FB5FF","#00679E","#C2ECFF"],v:["#B54DFF","#6E14B8","#E6C8FF"]};
-const CNAME={p:"pink",g:"green",y:"yellow",o:"orange",b:"blue",v:"purple"};
+  o:["#FF7A1A","#B84A00","#FFD0A8"],b:["#1FB5FF","#00679E","#C2ECFF"],v:["#B54DFF","#6E14B8","#E6C8FF"],w:["#FFFFFF","#8E95A3","#FFFFFF"]};
+const CNAME={p:"pink",g:"green",y:"yellow",o:"orange",b:"blue",v:"purple",w:"white"};
 function brickSVG(w,c,ghost){const [f,d,l]=NEON[c],W=w*SQ;let s='';
   for(let i=0;i<w;i++)s+=ghost?`<rect x="${i*SQ+29}" y="4" width="42" height="15" rx="5" fill="none" stroke="${d}" stroke-width="3" stroke-dasharray="6 5"/>`
     :`<rect x="${i*SQ+28}" y="2" width="44" height="18" rx="6" fill="${f}" stroke="${d}" stroke-width="4"/><rect x="${i*SQ+35}" y="6" width="13" height="5" rx="2.5" fill="${l}"/>`;
@@ -210,8 +240,8 @@ function brickSVG(w,c,ghost){const [f,d,l]=NEON[c],W=w*SQ;let s='';
   return s+`<rect x="4" y="16" width="${W-8}" height="80" rx="12" fill="${f}" stroke="${d}" stroke-width="5"/><path d="M18 30H${W-18}" stroke="${l}" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M18 82H${W-18}" stroke="${d}" stroke-width="5" stroke-linecap="round" opacity=".35"/>`}
 /* bricks from the attached creazilla brick icons (32 units per stud), recolored neon.
    The body reaches 9 units below its own square, so it covers the studs of the brick underneath. */
-const PAL={p:["#FF8AC4","#FF2E93","#C7006A"],b:["#8AD8FF","#1FB5FF","#0082C9"],o:["#FFB074","#FF7A1A","#D45A00"],
-  g:["#8BF5AE","#2BE36B","#14A848"],y:["#FFF59A","#FFE81F","#C9B200"],v:["#DDA8FF","#B54DFF","#8420D6"],base:["#E3EAF2","#C9D5E3","#9FB0C6"]};
+const PAL={n:["#CFD0D2","#B9BCC1","#989CA5"],p:["#FF8AC4","#FF2E93","#C7006A"],b:["#8AD8FF","#1FB5FF","#0082C9"],o:["#FFB074","#FF7A1A","#D45A00"],
+  g:["#8BF5AE","#2BE36B","#14A848"],y:["#FFF59A","#FFE81F","#C9B200"],v:["#DDA8FF","#B54DFF","#8420D6"],w:["#FFFFFF","#F1F2F5","#B4BAC5"],base:["#E3EAF2","#C9D5E3","#9FB0C6"]};
 const STUD_LT="M6,3.9V2C5.9,1,6.6,0.1,7.6,0c0.2,0,0.3,0,0.5,0H24c1-0.1,1.9,0.6,2,1.6c0,0.1,0,0.3,0,0.4v1.9c0.1-1-0.6-1.9-1.6-2c-0.1,0-0.2,0-0.4,0H8.1c-1-0.1-1.9,0.5-2,1.5C6,3.6,6,3.8,6,3.9";
 const STUD="M6,7v-3c-0.1-1,0.6-1.9,1.6-2c0.1,0,0.3,0,0.4,0H24c1-0.1,1.9,0.6,2,1.6c0,0.1,0,0.2,0,0.4V7L6,7";
 function mix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')}
@@ -219,8 +249,8 @@ function assetBrick(w,c,ghost,hide){const [lt,mn,sh]=PAL[c],W=32*w,B=41;let s=`<
   if(ghost){const d=mix(sh,"#8A8F9C",.45),f=mix(lt,"#F3F4F6",.55);
     for(let i=0;i<w;i++)if(!(hide&&hide[i]))s+=`<path d="${STUD}" transform="translate(${32*i} 0)" fill="none" stroke="${d}" stroke-width=".8" stroke-dasharray="2 1.6"/>`;
     return s+`<rect x="1" y="8" width="${W-2}" height="23" rx="2.5" fill="${f}" fill-opacity=".6" stroke="${d}" stroke-width="1.1" stroke-dasharray="4 2.6"/></g>`}
-  for(let i=0;i<w;i++)s+=`<g transform="translate(${32*i} 0)"><path d="${STUD}" fill="${mn}"/><path d="${STUD_LT}" fill="${lt}"/><path d="M24,2h2v5h-2z" fill="${sh}" opacity=".55"/></g>`;
-  s+=`<path d="M0,${B}V9c0-1.1,.9-2,2-2H${W-2}c1.1,0,2,.9,2,2V${B}z" fill="${sh}"/>`;
+  for(let i=0;i<w;i++)s+=`<g transform="translate(${32*i} 0)"><path d="${STUD}" fill="${mn}"${c==='w'?' stroke="#8E95A3" stroke-width=".9"':''}/><path d="${STUD_LT}" fill="${lt}"/><path d="M24,2h2v5h-2z" fill="${sh}" opacity=".55"/></g>`;
+  s+=`<path d="M0,${B}V9c0-1.1,.9-2,2-2H${W-2}c1.1,0,2,.9,2,2V${B}z" fill="${sh}"${c==='w'?' stroke="#8E95A3" stroke-width=".9"':''}/>`;
   s+=`<path d="M0,${B-2}V11c0-1.1,.9-2,2-2H${W-2}V${B-2}z" fill="${mn}"/>`;
   s+=`<path d="M0,11V9c0-1.1,.9-2,2-2H${W-2}c1.1,0,2,.9,2,2v2c0-1.1-.9-2-2-2H2C.9,9,0,9.9,0,11z" fill="${lt}"/>`;
   return s+`</g>`}
@@ -245,11 +275,11 @@ const LV=[
 LV.forEach((v,i)=>{v.tier=Math.floor(i/2);v.player=i%2===0?1:2;const T=TIERS[v.tier];v.cols=T.cols;v.rows=T.rows;
   const lo=Math.min(...v.b.map(b=>b[0])),hi=Math.max(...v.b.map(b=>b[0]+b[1])),dx=Math.floor((T.cols-(hi-lo))/2)-lo;
   const h=Array(T.cols).fill(0);v.t=v.b.map(([x,w,c])=>{x+=dx;let y=0;for(let k=x;k<x+w;k++)y=Math.max(y,h[k]);for(let k=x;k<x+w;k++)h[k]=y+1;return{x,y,w,c}});
-  v.asset=true;v.allow=v.tier>=3?["left","right","drop","loop"]:["left","right","drop"]});
+  v.asset=true;v.allow=v.tier>=3?["right","drop","loop"]:["right","drop"]});
 /* split the levels between the two players: one level from each brick size each.
    Player 1 drives levels 1-6, then Player 2 drives levels 7-12 */
 LV.sort((a,b)=>a.player-b.player||a.tier-b.tier);
-const FREE={free:true,asset:true,name:"Build Your Own",cols:24,rows:18,t:[],tier:-1,allow:["left","right","drop","loop"],
+const FREE={free:true,asset:true,name:"Build Your Own",cols:19,rows:14,t:[],tier:-1,allow:["right","drop","loop"],
   hint:"Pick blocks for the slide, then write a program to build anything you like!"};
 LV.push(FREE);
 const NLV=LV.length-1;
@@ -266,7 +296,27 @@ document.querySelectorAll('[data-add]').forEach(b=>{const t=b.dataset.add;b.inne
 
 /* ---------- state ---------- */
 let lvl=0,prog=[],openId=null,cur=null,nid=1,sim,running=false,runId=0,exec=null,sound=true;
-let pick={w:2,c:"p"};
+let pick={w:2,c:null};
+/* ---------- free build: see-through draft drawn on the board ---------- */
+const draft=new Map();let drafting=false,dMode=null;   /* key "x,y" (y = row from the top) -> color */
+function renderDraft(){const g=$('draft');board.classList.toggle('drawing',drafting&&!!L().free);if(!g)return;
+  g.innerHTML=[...draft].map(([k,c])=>{const [x,y]=k.split(',').map(Number);
+    return `<rect x="${x*SQ+2}" y="${HB()+y*SQ+2}" width="${SQ-4}" height="${SQ-4}" rx="10" fill="${NEON[c][0]}" opacity="${c==='w'?(drafting?.95:.8):(drafting?.45:.3)}"${c==='w'?' stroke="#8E95A3" stroke-width="3" stroke-dasharray="8 6"':''}/>`}).join('')}
+function cellAt(e){const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(board.getScreenCTM().inverse());
+  const x=Math.floor((q.x-geo.BX)/SQ),y=Math.floor((q.y-HB())/SQ);return x>=0&&y>=0&&x<FREE.cols&&y<FREE.rows?x+','+y:null}
+function paintCell(k){if(!k)return;if(dMode==='erase')draft.delete(k);else draft.set(k,pick.c);renderDraft()}
+$('board').addEventListener('pointerdown',e=>{if(!drafting||!L().free||running)return;const k=cellAt(e);if(!k)return;
+  if(!pick.c){setMsg('Pick a color first!','todo');return}
+  e.preventDefault();dMode=draft.get(k)===pick.c?'erase':'paint';board.setPointerCapture(e.pointerId);paintCell(k)});
+$('board').addEventListener('pointermove',e=>{if(dMode)paintCell(cellAt(e))});
+['pointerup','pointercancel'].forEach(t=>$('board').addEventListener(t,()=>{dMode=null}));
+/* turn the draft into slide blocks: bottom row first, left to right, biggest blocks that fit */
+function fillFromDraft(){if(!draft.size){setMsg('Draw a draft first!','todo');return -1}const out=[];
+  for(let y=FREE.rows-1;y>=0;y--){let x=0;while(x<FREE.cols){const c=draft.get(x+','+y);if(!c){x++;continue}
+    let run=0;while(x+run<FREE.cols&&draft.get((x+run)+','+y)===c)run++;x+=run;
+    while(run>0){const w=[6,4,3,2,1].find(s=>s<=run);out.push({w,c});run-=w}}}
+  if(out.length>80){setMsg(`That draft needs ${out.length} blocks, but the slide holds 80. Try a smaller drawing!`,'todo');return -1}
+  FREE.t.length=0;FREE.t.push(...out);tone(620,70,'triangle',.07);return out.length}
 /* pair programming: Player 1 drives levels 1-6, Player 2 drives levels 7-12 */
 let names={1:'',2:''},asked=false;
 const driver=i=>LV[i].player;
@@ -283,6 +333,12 @@ function setMsg(t,kind=''){$('msg').className='msg '+kind;$('msgicon').innerHTML
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function tween(ms,fn,ez=ease){return new Promise(r=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);fn(ez(p));p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* block speed: 5 steps, 1 = slowest. Levels start at 3, Build Your Own starts at the fastest (5) */
+const SPD=[2,1.4,1,.55,.22];let spLevel=3,spFree=5;
+const speed=()=>L().free?spFree:spLevel;
+const T=ms=>ms*SPD[speed()-1];
+function renderSpeed(){const s=speed();document.querySelectorAll('#speed [data-sp]').forEach(b=>{const k=+b.dataset.sp;b.classList.toggle('on',k<=s);b.setAttribute('aria-pressed',k===s)});
+  $('speed').title=`Speed ${s} of 5`}
 
 /* ---------- board + slide (slide sits outside the board, on the right) ---------- */
 const board=$('board');
@@ -299,8 +355,9 @@ function buildBoard(){const v=L(),C=v.cols,R=v.rows,W=C*SQ,BP=v.asset?62:0,H=HB(
   let s=`<defs><clipPath id="bclip"><rect width="${W}" height="${H}" rx="${H*.02}"/></clipPath></defs>
    <g transform="translate(${BX} 0)"><g clip-path="url(#bclip)"><rect width="${W}" height="${HB()}" fill="#EFE5D2"/>`;
   for(let y=0;y<R;y++)for(let x=0;x<C;x++)s+=`<rect x="${x*SQ}" y="${HB()+y*SQ}" width="${SQ}" height="${SQ}" fill="${(x+y)%2?'#F0F0F0':'#FFFFFF'}"/>`;
+  if(v.free)s+=`<g id="draft"></g>`;
   /* step numbers in the top row, from the Small levels up (and Build Your Own) */
-  if(v.free||v.tier>=3)for(let x=0;x<C;x++)s+=`<text x="${x*SQ+SQ/2}" y="${HB()+SQ*.66}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SQ*.46}" fill="#2B2D42" opacity=".2">${x}</text>`;
+  if(v.free||v.tier>=3)for(let x=0;x<C;x++)s+=`<text x="${x*SQ+SQ/2}" y="${HB()+SQ*.66}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SQ*.46}" fill="#5C7391" opacity=".35">${x}</text>`;
   s+=`<path d="M0 ${HB()}H${W}" stroke="#D9C9AA" stroke-width="${sw*.8}"/>`;
   if(v.asset)s+=`<g transform="translate(0 ${HB()+R*SQ})">${assetBrick(C,'base')}</g>`;
   s+=`<g id="ghosts"></g><g id="placed"></g><g id="marks"></g><g id="hold"></g></g>
@@ -313,7 +370,15 @@ function buildBoard(){const v=L(),C=v.cols,R=v.rows,W=C*SQ,BP=v.asset?62:0,H=HB(
     ${Array.from({length:n},(_,k)=>`<circle cx="${bx0+bt/2+(bx1-bx0-bt)*k/(n-1)}" cy="${BY+bt*.62}" r="${bt*.24}" fill="#FEC01E"/>`).join('')}
         <text x="${SW/2}" y="${BY+bt+SW*.19}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${SW*.15}" fill="#2B2D42">Next</text>
     <g id="queue"></g><g id="belt"></g><g id="fly"></g>`;
-  board.innerHTML=s}
+  board.innerHTML=s;if(v.free)renderDraft();
+  /* line the draft buttons up with the board's left edge */
+  $('draftbar').dataset.pl=(sw/2+BX)/(BX+W+2*sw)*100+'%';fitBoard()}
+/* size the board so it fills the space exactly (no empty gap under it), leaving room for the draft buttons */
+function fitBoard(){const bw=$('bw'),col=bw.parentNode,vb=board.viewBox.baseVal;
+  if(innerWidth<=960||!vb||!vb.width){bw.style.width=bw.style.height='';return}
+  const r=vb.width/vb.height,h=col.clientHeight-(L().free?70:0),w=Math.min(h*r,innerWidth-610);
+  bw.style.width=w+'px';bw.style.height=w/r+'px';fitBar()}
+addEventListener('resize',fitBoard);
 const scaleFor=t=>{const {SW}=geo,avail=SW*(1-.14-.2-.05);return Math.min(avail/(t.w*SQ),avail/(3*SQ))};
 function beltPos(j){const t=L().t[j];if(!t)return null;const s=Math.min(.7,(geo.BY-14)/BH(),2*(geo.G-geo.sw*3)/(t.w*SQ),1.8*geo.SW/(t.w*SQ)),bw=t.w*SQ*s;return{j,t,s,x:geo.SW-bw/2,y:geo.BY-BH()*s+3,bw}}
 function slots(from){const v=L(),{SW,H}=geo,pad=SW*.07,d=SW*.2,gap=SW*.05,out=[];let y=geo.BY+geo.bt+SW*.27;
@@ -341,21 +406,21 @@ async function doCmd(t,id){const v=L(),b=v.t[sim.i];
   if(t==='left'||t==='right'){if(!b)return bug("Oops! There are no more blocks on the slide.");const d=t==='left'?-1:1;
     if(sim.cx+d<0||sim.cx+d+b.w>v.cols)return bug("Oops! The block can't go past the edge.");
     tone(560,60,'triangle',.06);const a=sim.px;sim.cx+=d;const e2=sim.cx*SQ;
-    await tween(STEP_MS*.7,e=>{if(id!==runId)return;sim.px=a+(e2-a)*e;drawHold()});return null}
+    await tween(T(STEP_MS*.7),e=>{if(id!==runId)return;sim.px=a+(e2-a)*e;drawHold()});return null}
   if(t==='drop'){if(!b)return bug("Oops! There are no more blocks to drop.");
     let y=0;for(const p of sim.placed)if(p.x<sim.cx+b.w&&sim.cx<p.x+p.w)y=Math.max(y,p.y+1);
     if(y>=v.rows)return bug("Oops! That tower is too tall.");
     const dist=rowTop(y)-HOLD();tone(700,200,'sine',.08,300);
-    await tween(130+dist*.9/Math.max(1,v.cols/8),e=>{if(id!==runId)return;sim.py=dist*e;drawHold()},k=>k*k);if(id!==runId)return null;
+    await tween(T(130+dist*.9/Math.max(1,v.cols/8)),e=>{if(id!==runId)return;sim.py=dist*e;drawHold()},k=>k*k);if(id!==runId)return null;
     sim.placed.push({x:sim.cx,y,w:b.w,c:b.c});sim.i++;sim.py=0;sim.cx=0;sim.px=0;tone(190,120,'triangle',.15);
     drawPlaced();drawGhosts();$('hold').innerHTML='';
     /* the next block rides the conveyor out of the Next panel into the top-left corner */
     const nx=v.t[sim.i];
     if(nx){const o=beltPos(sim.i);drawQueue(true);tone(520,260,'sine',.06,880);
-      await tween(520,e=>{if(id!==runId)return;const x=o.x+(geo.BX-o.x)*e,yy=o.y+(HOLD()-o.y)*e,s=o.s+(1-o.s)*e;
+      await tween(T(520),e=>{if(id!==runId)return;const x=o.x+(geo.BX-o.x)*e,yy=o.y+(HOLD()-o.y)*e,s=o.s+(1-o.s)*e;
         $('fly').innerHTML=`<g transform="translate(${x} ${yy}) scale(${s})">${brickAt(nx)}</g>`});
       $('fly').innerHTML=''}
-    drawQueue();drawHold();await wait(90);return null}
+    drawQueue();drawHold();await wait(T(90));return null}
 }
 
 /* ---------- program: a cursor (orange line) you can move to any spot ---------- */
@@ -392,7 +457,7 @@ function addCmd(t){if(running||!L().allow.includes(t))return;const l=curList();
   if(t==='loop'){const n={id:nid++,t:'loop',n:2,body:[]};l.splice(at,0,n);openId=n.id;cur=null}
   else{l.splice(at,0,{id:nid++,t});if(cur!=null)cur++}
   tone(700,40,'triangle',.05);edited()}
-function lockEdit(on){document.querySelectorAll('[data-add],#back1,#clear,#restart,.levels button,.picker button').forEach(b=>b.disabled=on);$('endloop').disabled=on;$('prog').style.pointerEvents=on?'none':''}
+function lockEdit(on){document.querySelectorAll('[data-add],#back1,#clear,#restart,.levels button,.picker button,.draftbar button').forEach(b=>b.disabled=on);$('endloop').disabled=on;$('prog').style.pointerEvents=on?'none':''}
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addCmd(b.dataset.add));
 function leaveLoop(){if(openId==null)return;const r=findNode(openId);openId=r.owner;cur=r.list.indexOf(r.n)+1;if(openId==null&&cur>=prog.length)cur=null}
 $('endloop').onclick=()=>{leaveLoop();renderProg()};
@@ -422,7 +487,7 @@ function hi(s,cls='now'){clearHi();const t=document.querySelector(`[data-tid="${
   for(const q of s.loops){const b=document.querySelector(`select[data-cnt="${q.id}"]`),o=b&&b.options[b.selectedIndex];if(o)o.textContent=`${q.i+1} of ${q.n}`}}
 async function stepOnce(id){const s=exec.list[exec.i];hi(s);const err=await doCmd(s.t,id);if(id!==runId)return 'stop';
   if(err){hi(s,'err');setMsg(err+' Find the bug and fix it!','bug');exec=null;running=false;lockEdit(false);return 'bug'}
-  exec.i++;await wait(STEP_MS*.2);return exec.i>=exec.list.length?'end':'ok'}
+  exec.i++;await wait(T(STEP_MS*.2));return exec.i>=exec.list.length?'end':'ok'}
 function startExec(){resetStage();const list=flatten(prog);if(!list.length){setMsg("Your program is empty. Click the buttons to add symbols!",'todo');return false}exec={list,i:0};return true}
 $('run').onclick=async()=>{if(running)return;if(!startExec())return;const id=runId;running=true;lockEdit(true);setMsg('Building…');
   let r;do{r=await stepOnce(id)}while(r==='ok'&&id===runId);if(r==='end')finish()};
@@ -459,15 +524,32 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 
 /* ---------- free build: pick the blocks for the slide ---------- */
 function renderPicker(){const p=$('picker');
-  p.innerHTML=`<span class="grp">Size ${[1,2,3,4,6].map(w=>`<button type="button" data-w="${w}" aria-pressed="${pick.w===w}">${w}</button>`).join('')}</span>
-   <span class="grp">Color ${Object.keys(NEON).map(c=>`<button type="button" class="sw" data-c="${c}" aria-pressed="${pick.c===c}" aria-label="${CNAME[c]}" title="${CNAME[c]}" style="background:${NEON[c][0]}"></button>`).join('')}</span>
-   <span class="grp"><button type="button" class="add" id="addb">＋ Add to slide</button><button type="button" id="undob">Remove last</button></span>`}
+  p.innerHTML=`<span class="grp">Size ${[1,2,3,4,6].map(w=>`<button type="button" class="szb" data-w="${w}" aria-pressed="${pick.w===w}" aria-label="${w}-stud block" title="${w}-stud block"><svg viewBox="0 0 ${32*w} 41" width="${32*w*20/41}" height="20" aria-hidden="true">${assetBrick(w,pick.c||'n').replace(/scale\([^)]*\)/,'scale(1)')}</svg></button>`).join('')}</span>
+   <span class="grp">Color ${Object.keys(NEON).map(c=>`<button type="button" class="sw" data-c="${c}" aria-pressed="${pick.c===c}" aria-label="${CNAME[c]}" title="${CNAME[c]}" style="background:${NEON[c][0]}"></button>`).join('')}<button type="button" class="add" id="addb">＋ Add to slide</button></span>
+   <span class="grp"><button type="button" id="undob">Remove last</button><button type="button" id="clearb" class="clr" title="Take all the blocks off the slide">Clear slide</button></span>`;renderDraftBar()}
+function renderDraftBar(){const d=$('draftbar');d.hidden=!L().free;d.parentNode.classList.toggle('free',!d.hidden);if(d.hidden)return;
+  d.innerHTML=`<div class="row1"><button type="button" id="draftb" class="drb" aria-pressed="${drafting}" title="Sketch a see-through plan on the board">✏️ ${drafting?'Done':'Draw a draft'}</button>`+(!drafting?'':
+   `<span class="dsep"></span>${Object.keys(NEON).map(c=>`<button type="button" class="sw" data-c="${c}" aria-pressed="${pick.c===c}" aria-label="Draw in ${CNAME[c]}" title="${CNAME[c]}" style="background:${NEON[c][0]}"></button>`).join('')}<span class="dsep"></span>
+   <button type="button" id="filld" class="fill" title="Put blocks on the slide to match your draft">⬇ Fill slide from draft</button></div><button type="button" id="cleard" title="Erase the whole draft">Clear draft</button>`)+(drafting?'':'</div>');fitBar()}
+/* keep the first line on one line: on a narrow board, let it start under the Next panel */
+function fitBar(){const d=$('draftbar'),r=d.querySelector('.row1');if(!r||d.hidden)return;d.style.paddingLeft=d.dataset.pl||'';
+  if(r.scrollWidth>d.clientWidth-parseFloat(getComputedStyle(d).paddingLeft))d.style.paddingLeft='0'}
 $('picker').onclick=e=>{if(running)return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.w){pick.w=+b.dataset.w;renderPicker();return}
-  if(b.dataset.c){pick.c=b.dataset.c;renderPicker();return}
-  if(b.id==='addb'){if(FREE.t.length>=80){setMsg('The slide is full!','todo');return}FREE.t.push({w:pick.w,c:pick.c});tone(620,70,'triangle',.07)}
+  if(b.dataset.c){pick.c=b.dataset.c;renderPicker();if(drafting)setMsg(`Drawing in ${CNAME[pick.c]}. Click or drag on the board. Go over a square again to erase it.`,'todo');return}
+  if(b.id==='addb'){if(!pick.c){setMsg('Pick a color first!','todo');return}if(FREE.t.length>=80){setMsg('The slide is full!','todo');return}FREE.t.push({w:pick.w,c:pick.c});tone(620,70,'triangle',.07)}
   if(b.id==='undob'){FREE.t.pop()}
-  resetStage();renderProg();setMsg(`${FREE.t.length} ${FREE.t.length===1?'block':'blocks'} on the slide.`)};
+  if(b.id==='clearb'){FREE.t.length=0;tone(300,120,'triangle',.06)}
+  pickerAct(b)};
+$('draftbar').onclick=e=>{if(running)return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){pick.c=b.dataset.c;renderPicker();setMsg(`Drawing in ${CNAME[pick.c]}. Click or drag on the board. Go over a square again to erase it.`,'todo');return}
+  pickerAct(b)};
+function pickerAct(b){
+  if(b.id==='draftb'){drafting=!drafting;renderPicker();renderDraft();
+    setMsg(drafting?(pick.c?'Draft mode: click or drag on the board to sketch. Go over a square again to erase it.':'Draft mode: pick a color, then click or drag on the board.'):'Nice plan! Now add blocks and write a program to build it.','todo');return}
+  if(b.id==='cleard'){draft.clear();renderDraft();setMsg('Draft erased.');return}
+  if(b.id==='filld'){const n=fillFromDraft();if(n<0)return}
+  resetStage();renderProg();setMsg(`${FREE.t.length} ${FREE.t.length===1?'block':'blocks'} on the slide.`)}
 
 /* ---------- levels ---------- */
 function renderLevels(){$('levels').innerHTML=[1,2].map(p=>`<div class="tier" title="${esc(pname(p))} drives"><span class="badge b${p}" aria-hidden="true">${p}</span>${LV.slice(0,NLV).map((v,i)=>v.player!==p?'':`<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="${TIERS[v.tier].name} blocks: ${v.name} (${esc(pname(p))} drives)">${i+1}</button>`).join('')}</div>`).join('')
@@ -483,15 +565,16 @@ $('nFree').onclick=()=>{$('names').classList.remove('show');loadLevel(NLV)};
 $('players').onclick=askNames;
 function intro(){const v=L();if(v.free){setMsg(v.t.length?`${v.t.length} blocks on the slide. Write a program to build!`:'Pick a size and color, then click “Add to slide”.');return}
   setMsg(`Build the ${v.name} with ${v.t.length} blocks. ${pname(driver(lvl))} drives, ${pname(3-driver(lvl))} navigates!`)}
-function loadLevel(i){lvl=i;prog=[];openId=null;cur=null;const v=L();
-  $('goallabel').textContent=v.free?'Build Your Own · 24 × 18 board':`Level ${i+1} of ${NLV} · ${TIERS[v.tier].name} blocks`;$('goalname').textContent=v.name;$('hint').textContent=v.hint;
-  $('mini').style.display=v.free?'none':'';$('picker').hidden=!v.free;if(v.free)renderPicker();
+function loadLevel(i){lvl=i;prog=[];openId=null;cur=null;drafting=false;const v=L();
+  $('goallabel').textContent=v.free?'Build Your Own · 19 × 14 board':`Level ${i+1} of ${NLV} · ${TIERS[v.tier].name} blocks`;$('goalname').textContent=v.name;$('hint').textContent=v.hint;
+  $('mini').style.display=v.free?'none':'';$('picker').hidden=!v.free;if(v.free)renderPicker();else renderDraftBar();
   document.querySelectorAll('[data-add]').forEach(b=>b.hidden=!v.allow.includes(b.dataset.add));
-  $('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();if(!v.free)fitBox($('mini'),v,120,80);showPair();intro();if(!v.free&&!asked)askNames()}
-$('restart').onclick=()=>{if(running)return;prog=[];openId=null;cur=null;resetStage();renderProg();intro()};
+  $('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();if(!v.free)fitBox($('mini'),v,120,80);showPair();renderSpeed();intro();if(!v.free&&!asked)askNames()}
+$('speed').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const k=+b.dataset.sp;if(L().free)spFree=k;else spLevel=k;renderSpeed();tone(500+k*80,60,'triangle',.05)};
+$('restart').onclick=()=>{if(running)return;if(L().free)FREE.t.length=0;prog=[];openId=null;cur=null;resetStage();renderProg();intro()};
 $('sound').onclick=()=>{sound=!sound;const b=$('sound');b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}};
 document.addEventListener('keydown',e=>{if($('over').classList.contains('show')||$('names').classList.contains('show')||e.target.tagName==='INPUT')return;
-  const k={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'drop',r:'loop',R:'loop'}[e.key];
+  const k={ArrowRight:'right',ArrowDown:'drop',r:'loop',R:'loop'}[e.key];
   if(k){e.preventDefault();addCmd(k)}else if(e.key==='Backspace'){e.preventDefault();$('back1').click()}
   else if(e.key==='Enter'&&!e.target.closest('button,a')){e.preventDefault();$('run').click()}});
 loadLevel(0);
