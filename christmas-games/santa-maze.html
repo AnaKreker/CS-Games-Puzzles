@@ -386,6 +386,26 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 .bhead{font-size:19px;font-weight:600;color:var(--accent);margin:2px 0 0}
 .santaj{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
 .santaj svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.santafull{overflow:visible}
+.santafull .ar,.santafull .lg{transform-box:view-box}
+.santafull .ar1{transform-origin:14px 26px}.santafull .ar2{transform-origin:30px 26px}
+.santafull .lg1{transform-origin:17.5px 42px}.santafull .lg2{transform-origin:26.5px 42px}
+.santafull.wiggle .ar1{animation:sArmL .28s ease-in-out infinite alternate}
+.santafull.wiggle .ar2{animation:sArmR .28s ease-in-out infinite alternate}
+.santafull.wiggle .lg1{animation:sLegL .24s ease-in-out infinite alternate}
+.santafull.wiggle .lg2{animation:sLegR .24s ease-in-out infinite alternate}
+@keyframes sArmL{from{transform:rotate(10deg)}to{transform:rotate(125deg)}}
+@keyframes sArmR{from{transform:rotate(-10deg)}to{transform:rotate(-125deg)}}
+@keyframes sLegL{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
+@keyframes sLegR{from{transform:rotate(18deg)}to{transform:rotate(-22deg)}}
+.cglow{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,150,.95),rgba(255,200,60,.45) 55%,rgba(255,200,60,0));animation:cglow 1s ease-out forwards}
+.cspk{position:absolute;z-index:5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:cspk 1s ease-out forwards}
+.cspk svg{width:100%;height:100%;display:block}
+@keyframes cglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:.5;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+@keyframes cspk{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}
+ 30%{opacity:1;transform:translate(calc(-50% + var(--dx)*.6),calc(-50% + var(--dy)*.6)) scale(1.2) rotate(45deg)}
+ 70%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.9) rotate(90deg)}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.1),calc(-50% + var(--dy)*1.1)) scale(.3) rotate(120deg)}}
 .puff{position:absolute;z-index:4;pointer-events:none;border-radius:50%;background:#fff;animation:puff .6s ease-out forwards}
 @keyframes puff{from{transform:scale(.2);opacity:.95}to{transform:scale(1.6);opacity:0}}
 .err{margin:0;color:#FF8FA6;font:600 14px var(--display);min-height:1em}
@@ -737,29 +757,35 @@ function run(){
  runTimer=setTimeout(next,133);
 }
 /* Santa hops out of the sleigh and drops into the chimney */
+const SANTA_FULL="<svg class=\"santafull\" viewBox=\"4 -3 40 66\" aria-hidden=\"true\"> <g class=\"lg lg1\"><path d=\"M17.5 42v11\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><path d=\"M17.5 42v11\" stroke=\"#C9252F\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><path d=\"M13 53.5q0-3.5 4.5-3.5h1.5q2 0 2 3v2.5h-8z\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.88\" stroke-linejoin=\"round\"/><path d=\"M14 51.8h6\" stroke=\"#f2fffd\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g> <g class=\"lg lg2\"><path d=\"M26.5 42v11\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><path d=\"M26.5 42v11\" stroke=\"#C9252F\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><path d=\"M31 53.5q0-3.5-4.5-3.5H25q-2 0-2 3v2.5h8z\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.88\" stroke-linejoin=\"round\"/><path d=\"M30 51.8h-6\" stroke=\"#f2fffd\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g> <path d=\"M12.5 26q1-6 9.5-6t9.5 6l2.5 16q-12 3.5-24 0z\" fill=\"#E8333F\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <path d=\"M10 41.2q12 3.5 24 0l.4 2.6q-12.4 3.6-24.8 0z\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.83\" stroke-linejoin=\"round\"/> <path d=\"M22 27v14\" stroke=\"#f2fffd\" stroke-width=\"2.6\"/> <path d=\"M11.5 33.5h21\" stroke=\"#2B2D42\" stroke-width=\"3.2\"/><rect x=\"19.6\" y=\"31.5\" width=\"4.8\" height=\"4\" rx=\".8\" fill=\"#FFC83D\" stroke=\"#fff\" stroke-width=\"0.61\"/> <path d=\"M29 24q3 4 2.6 16\" fill=\"none\" stroke=\"#B81E2A\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".7\"/> <g class=\"ar ar1\"><path d=\"M14 26l-5 9\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M14 26l-5 9\" stroke=\"#E8333F\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"M7.4 33.2l3.6 1.9\" stroke=\"#f2fffd\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"8.2\" cy=\"37\" r=\"2.6\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.72\"/></g> <g class=\"ar ar2\"><path d=\"M30 26l5 9\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M30 26l5 9\" stroke=\"#E8333F\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"M36.6 33.2l-3.6 1.9\" stroke=\"#f2fffd\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"35.8\" cy=\"37\" r=\"2.6\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.72\"/></g> <circle cx=\"22\" cy=\"14.5\" r=\"7.5\" fill=\"#FFC3A0\" stroke=\"#fff\" stroke-width=\"0.99\"/> <path d=\"M14.5 15c0 7.5 3.5 12 7.5 12s7.5-4.5 7.5-12c-2 2-4.3 3-7.5 3s-5.5-1-7.5-3z\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <path d=\"M19 21.5q3 1.6 6 0\" fill=\"none\" stroke=\"#1f3740\" stroke-width=\"1.3\" stroke-linecap=\"round\"/> <path d=\"M14 10.5h16l7-6Q25-2.5 14 10.5z\" fill=\"#E8333F\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <circle cx=\"37\" cy=\"5\" r=\"3\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.88\"/> <rect x=\"13\" y=\"8.5\" width=\"18\" height=\"4.5\" rx=\"2.2\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.88\"/> <circle cx=\"19.4\" cy=\"15.2\" r=\"1.3\" fill=\"#1f3740\"/><circle cx=\"24.6\" cy=\"15.2\" r=\"1.3\" fill=\"#1f3740\"/><circle cx=\"22\" cy=\"18\" r=\"1.5\" fill=\"#e89a8a\"/> </svg>";
+const STAR_SVG='<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11Q1.8-1.8 11 0Q1.8 1.8 0 11Q-1.8 1.8-11 0Q-1.8-1.8 0-11z" fill="#FFE066" stroke="#fff" stroke-width="1.2"/></svg>';
+function chimShine(cx,cy,W){
+ const g=document.createElement('div');g.className='cglow';Object.assign(g.style,{left:cx+'px',top:cy+'px',width:W*1.75+'px',height:W*.9+'px'});wrap.appendChild(g);setTimeout(()=>g.remove(),1100);
+ [[-58,-30,22],[52,-40,26],[-30,-62,16],[30,-66,18],[-70,8,14],[66,4,15],[0,-78,20]].forEach(([dx,dy,z],i)=>{const k=W/70;
+  const p=document.createElement('div');p.className='cspk';p.innerHTML=STAR_SVG;
+  Object.assign(p.style,{left:cx+'px',top:cy+'px',width:z*k+'px',height:z*k+'px',animationDelay:i*30+'ms'});p.style.setProperty('--dx',dx*k+'px');p.style.setProperty('--dy',dy*k+'px');
+  wrap.appendChild(p);setTimeout(()=>p.remove(),1100)});
+ tone(1180,.12,0,'sine',.08);tone(1560,.14,.07,'sine',.07);tone(2090,.2,.14,'sine',.06);
+}
 function santaJump(cb){
  const a=st.grid.indexOf('G');
  if(a<0||matchMedia('(prefers-reduced-motion: reduce)').matches){cb();return}
- const W=wrap.clientWidth/COLS,H=wrap.clientHeight/ROWS,ew=W*.95,eh=H*1.1;
- const x0=(pos%COLS)*W+W*.02,y0=Math.floor(pos/COLS)*H-H*.25;
- const cx=(a%COLS)*W+W,cy=Math.floor(a/COLS)*H+H*.35,x1=cx-ew/2,y1=cy-eh*.85;
+ const W=wrap.clientWidth/COLS,H=wrap.clientHeight/ROWS,eh=H*1.15,ew=eh*40/66;
+ const x0=(pos%COLS)*W+(W-ew)/2,y0=Math.floor(pos/COLS)*H-H*.3;
+ const cx=(a%COLS)*W+W,capTop=Math.floor(a/COLS)*H+H*.53,x1=cx-ew/2,y1=capTop-eh*.9;
  sl.querySelector('use').setAttribute('href','#s-sleigh-empty');
  const el=document.createElement('div');el.className='santaj';el.style.width=ew+'px';el.style.height=eh+'px';
- el.innerHTML='<svg viewBox="6 -2 34 40" aria-hidden="true"><use href="#s-santa"/></svg>';wrap.appendChild(el);
+ el.innerHTML=SANTA_FULL.replace('class="santafull"','class="santafull wiggle"');wrap.appendChild(el);
  tone(420,.12,0,'triangle',.1);tone(700,.18,.08,'triangle',.1);
  const top=Math.min(y0,y1)-H*1.5;
  const fly=el.animate([
   {transform:`translate(${x0}px,${y0}px) scale(1)`},
-  {transform:`translate(${(x0+x1)/2}px,${top}px) scale(1.2) rotate(-14deg)`,offset:.6},
+  {transform:`translate(${(x0+x1)/2}px,${top}px) scale(1.15) rotate(-14deg)`,offset:.6},
   {transform:`translate(${x1}px,${y1}px) scale(1) rotate(0deg)`}
  ],{duration:1050,easing:'ease-in-out',fill:'forwards'});
- const done2=()=>{el.remove();tone(980,.12);tone(1320,.18,.08);
-  for(let k=0;k<5;k++){const p=document.createElement('div');p.className='puff';const r=H*(.35+Math.random()*.3);
-   Object.assign(p.style,{width:r+'px',height:r+'px',left:(cx-r/2+(Math.random()-.5)*W)+'px',top:(cy-r/2-H*.2+(Math.random()-.5)*H*.4)+'px',animationDelay:k*60+'ms'});wrap.appendChild(p);setTimeout(()=>p.remove(),900)}
-  setTimeout(cb,350)};
- /* then drop down behind the chimney, so the chimney hides him */
- fly.onfinish=()=>{el.style.zIndex=0;
-  el.animate([{transform:`translate(${x1}px,${y1}px)`},{transform:`translate(${x1}px,${y1-H*.12}px)`,offset:.25},{transform:`translate(${x1}px,${y1+H*1.3}px)`}],{duration:520,easing:'ease-in',fill:'forwards'}).onfinish=done2};
+ fly.onfinish=()=>{el.style.zIndex=0;chimShine(cx,capTop+H*.05,W);
+  el.animate([{transform:`translate(${x1}px,${y1}px)`},{transform:`translate(${x1}px,${y1-H*.12}px)`,offset:.2},{transform:`translate(${x1}px,${y1+eh*1.02}px)`}],{duration:620,easing:'ease-in',fill:'forwards'})
+   .onfinish=()=>{el.remove();setTimeout(cb,450)}};
 }
 function win(){
  done=true;tEnd=Date.now();clearInterval(tick);stats();
