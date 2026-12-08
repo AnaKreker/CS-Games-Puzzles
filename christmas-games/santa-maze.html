@@ -748,16 +748,18 @@ function santaJump(cb){
  el.innerHTML='<svg viewBox="6 -2 34 40" aria-hidden="true"><use href="#s-santa"/></svg>';wrap.appendChild(el);
  tone(420,.12,0,'triangle',.1);tone(700,.18,.08,'triangle',.1);
  const top=Math.min(y0,y1)-H*1.5;
- const an=el.animate([
+ const fly=el.animate([
   {transform:`translate(${x0}px,${y0}px) scale(1)`},
-  {transform:`translate(${(x0+x1)/2}px,${top}px) scale(1.2) rotate(-14deg)`,offset:.45},
-  {transform:`translate(${x1}px,${y1}px) scale(1) rotate(0deg)`,offset:.75},
-  {transform:`translate(${x1}px,${y1+H*.55}px) scale(.35)`,opacity:0}
- ],{duration:1400,easing:'ease-in-out',fill:'forwards'});
- an.onfinish=()=>{el.remove();tone(980,.12);tone(1320,.18,.08);
+  {transform:`translate(${(x0+x1)/2}px,${top}px) scale(1.2) rotate(-14deg)`,offset:.6},
+  {transform:`translate(${x1}px,${y1}px) scale(1) rotate(0deg)`}
+ ],{duration:1050,easing:'ease-in-out',fill:'forwards'});
+ const done2=()=>{el.remove();tone(980,.12);tone(1320,.18,.08);
   for(let k=0;k<5;k++){const p=document.createElement('div');p.className='puff';const r=H*(.35+Math.random()*.3);
    Object.assign(p.style,{width:r+'px',height:r+'px',left:(cx-r/2+(Math.random()-.5)*W)+'px',top:(cy-r/2-H*.2+(Math.random()-.5)*H*.4)+'px',animationDelay:k*60+'ms'});wrap.appendChild(p);setTimeout(()=>p.remove(),900)}
   setTimeout(cb,350)};
+ /* then drop down behind the chimney, so the chimney hides him */
+ fly.onfinish=()=>{el.style.zIndex=0;
+  el.animate([{transform:`translate(${x1}px,${y1}px)`},{transform:`translate(${x1}px,${y1-H*.12}px)`,offset:.25},{transform:`translate(${x1}px,${y1+H*1.3}px)`}],{duration:520,easing:'ease-in',fill:'forwards'}).onfinish=done2};
 }
 function win(){
  done=true;tEnd=Date.now();clearInterval(tick);stats();
