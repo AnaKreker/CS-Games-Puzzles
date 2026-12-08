@@ -322,7 +322,7 @@ async function doCmd(t,id){const v=L(),b=v.t[sim.i];
     let y=0;for(const p of sim.placed)if(p.x<sim.cx+b.w&&sim.cx<p.x+p.w)y=Math.max(y,p.y+1);
     if(y>=v.rows)return bug("Oops! That tower is too tall.");
     const dist=rowTop(y)-HOLD;tone(700,200,'sine',.08,300);
-    await tween(T(130+dist*.9),e=>{if(id!==runId)return;sim.py=dist*e;drawHold()},k=>k*k);if(id!==runId)return null;
+    await tween(T(130+dist*.9)/1.5,,e=>{if(id!==runId)return;sim.py=dist*e;drawHold()},k=>k*k);if(id!==runId)return null;
     sim.placed.push({x:sim.cx,y,w:b.w,c:b.c,d:b.d});sim.i++;sim.py=0;sim.cx=0;sim.px=0;tone(190,120,'triangle',.15);
     drawPlaced();drawGhosts();$('hold').innerHTML='';
     const nx=v.t[sim.i];
