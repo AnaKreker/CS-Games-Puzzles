@@ -32,9 +32,9 @@ button{font-family:var(--display);font-weight:600;font-size:16px;border:3px soli
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
-.levels{display:flex;gap:10px;align-items:center}
-.levels button{display:inline-flex;align-items:center;gap:4px;height:46px;padding:0 12px 0 6px;border-radius:14px;font-size:19px;font-weight:700;position:relative}
-.levels button svg{width:36px;height:34px}
+.levels{display:flex;gap:8px;align-items:center}
+.levels button{display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 9px 0 4px;border-radius:14px;font-size:19px;font-weight:700;position:relative}
+.levels button svg{width:32px;height:32px}
 .levels button[aria-pressed="true"]{background:var(--orange)}
 .levels button.done::after{content:"";position:absolute;right:-7px;top:-8px;width:17px;height:17px;border-radius:50%;
   background:#3E9A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.7 2.6L12 5.5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;border:2px solid var(--ink)}
@@ -147,12 +147,13 @@ const $=id=>document.getElementById(id),SQ=100,STEP_MS=400,SPEED=1.15;
 /* ---------- bricks: [light, main, shadow] ---------- */
 const PAL={base:["#E3EAF2","#C9D5E3","#9FB0C6"],
   r:["#FF7B83","#E63946","#B5202B"],g:["#5FD98A","#2FA84F","#1B7A37"],y:["#FFEE80","#FFD23F","#C99A00"],
-  w:["#FFFFFF","#F4F5F8","#B4BAC5"],k:["#5B6075","#2B2D42","#15161F"],n:["#C9895A","#8B5A2B","#5E3A17"],s:["#FFDCC6","#FFC3A0","#E5AF90"]};
+  w:["#FFFFFF","#F4F5F8","#B4BAC5"],k:["#5B6075","#2B2D42","#15161F"],n:["#C9895A","#8B5A2B","#5E3A17"],s:["#FFDCC6","#FFC3A0","#E5AF90"],
+  b:["#9CC8FF","#4D96FF","#2F6FE0"],v:["#D3A6F0","#8E44AD","#6A2C86"],c:["#EDB477","#C47A3A","#8A5222"],a:["#F6E2BC","#DDBB86","#A88350"]};
 const STUD_LT="M6,3.9V2C5.9,1,6.6,0.1,7.6,0c0.2,0,0.3,0,0.5,0H24c1-0.1,1.9,0.6,2,1.6c0,0.1,0,0.3,0,0.4v1.9c0.1-1-0.6-1.9-1.6-2c-0.1,0-0.2,0-0.4,0H8.1c-1-0.1-1.9,0.5-2,1.5C6,3.6,6,3.8,6,3.9";
 const STUD="M6,7v-3c-0.1-1,0.6-1.9,1.6-2c0.1,0,0.3,0,0.4,0H24c1-0.1,1.9,0.6,2,1.6c0,0.1,0,0.2,0,0.4V7L6,7";
 function mix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 /* Christmas decorations painted on a brick (32 units per stud, visible body y 9..41) */
-function deco(w,d){const W=32*w,cx=W/2;let s='';
+function deco(w,d,c){const W=32*w,cx=W/2;let s='';
   if(d==='orn'){const C=['#E63946','#4D96FF','#FFD23F','#FFFFFF','#8E44AD'];
     for(let i=0;i<w;i++){const x=16+32*i,c=C[(i*2+w)%C.length];
       s+=`<rect x="${x-2.2}" y="13" width="4.4" height="4" rx="1" fill="#C99A00" stroke="#2B2D42" stroke-width=".7"/><circle cx="${x}" cy="23.5" r="7" fill="${c}" stroke="#2B2D42" stroke-width="1.2"/><circle cx="${x-2.4}" cy="21" r="1.9" fill="#fff" opacity=".85"/>`}}
@@ -167,6 +168,40 @@ function deco(w,d){const W=32*w,cx=W/2;let s='';
     <circle cx="${cx}" cy="25" r="3" fill="#F28C8C"/>
     <path d="M${cx},31 c-3,-3.5 -11,-4 -14,1.5 c5,3.5 11,2.5 14,-1.5 c3,4 9,5 14,1.5 c-3,-5.5 -11,-5 -14,-1.5z" fill="#fff" stroke="#9AA1AE" stroke-width=".9"/>`;
   if(d==='trim')s+=`<rect x="0" y="30" width="${W}" height="11" rx="2" fill="#FFFFFF" stroke="#9AA1AE" stroke-width="1"/>`;
+  /* big ornament block for the Big Christmas Tree: each color has its own pattern */
+  if(d==='ball'){const [lt,mn]=PAL[c];
+    s+=`<rect x="13" y="9.5" width="6" height="4.5" rx="1.2" fill="#FFD23F" stroke="#2B2D42" stroke-width=".9"/><circle cx="16" cy="25" r="11" fill="${mn}" stroke="#2B2D42" stroke-width="1.5"/>`;
+    if(c==='r')s+=`<path d="M6,25 l2.5,-3 2.5,3 2.5,-3 2.5,3 2.5,-3 2.5,3 2.5,-3 2.5,3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`;
+    if(c==='b')s+=`<circle cx="11" cy="27" r="1.8" fill="#fff"/><circle cx="16" cy="29" r="1.8" fill="#fff"/><circle cx="21" cy="27" r="1.8" fill="#fff"/><circle cx="16" cy="22" r="1.8" fill="#fff"/>`;
+    if(c==='y')s+=`<rect x="5.2" y="22" width="21.6" height="5" fill="#E63946" opacity=".9"/>`;
+    if(c==='v')s+=`<path d="M5,23h22M5,28h22" stroke="#fff" stroke-width="1.6"/>`;
+    s+=`<circle cx="12" cy="20.5" r="2.6" fill="#fff" opacity=".85"/>`}
+  if(d==='btn')s+=`<circle cx="${cx}" cy="18" r="3.2" fill="#2B2D42"/><circle cx="${cx}" cy="31" r="3.2" fill="#2B2D42"/>`;
+  if(d==='stickL'||d==='stickR')s+=`<g${d==='stickR'?' transform="translate(32 0) scale(-1 1)"':''} fill="none" stroke="#3E2610" stroke-width="2.2" stroke-linecap="round"><path d="M30,28 L4,19"/><path d="M12,22 L8,13"/><path d="M19,24 L17,32"/></g>`;
+  if(d==='scarf'){for(let x=7;x<W-4;x+=12)s+=`<rect x="${x}" y="9" width="4" height="30" fill="#fff" opacity=".9"/>`}
+  if(d==='sface')s+=`<circle cx="${cx-9}" cy="18" r="2.8" fill="#2B2D42"/><circle cx="${cx+9}" cy="18" r="2.8" fill="#2B2D42"/>
+    <path d="M${cx-1},22.5 L${cx+14},25.5 L${cx-1},28.5z" fill="#FF9F1C" stroke="#B85E00" stroke-width="1" stroke-linejoin="round"/>
+    <ellipse cx="${cx-16}" cy="27" rx="3.8" ry="2.4" fill="#F7A8B8"/><ellipse cx="${cx+17}" cy="29" rx="3.8" ry="2.4" fill="#F7A8B8"/>
+    ${[-8,-4,0,4,8].map((k,i)=>`<circle cx="${cx+k}" cy="${33+(i===0||i===4?-1.5:0)}" r="1.5" fill="#2B2D42"/>`).join('')}`;
+  if(d==='band')s+=`<rect x="0" y="20" width="${W}" height="8" fill="#E63946"/>`;
+  if(d==='sock')s+=`<path d="M0,41V11c0-1.1,.9-2,2-2h11v32z" fill="#fff" stroke="#9AA1AE" stroke-width=".9"/><path d="M${W},41V9h-13v32z" fill="#fff" stroke="#9AA1AE" stroke-width=".9"/>`;
+  if(d==='cuff'){for(let x=8;x<W;x+=12)s+=`<circle cx="${x}" cy="20" r="3" fill="none" stroke="#C3C8D2" stroke-width="1.3"/><circle cx="${x+6}" cy="30" r="3" fill="none" stroke="#C3C8D2" stroke-width="1.3"/>`}
+  if(d==='cane')s+=`<path d="M1,20 L31,10 M1,30 L31,20 M1,40 L31,30" stroke="#E63946" stroke-width="4.5"/>`;
+  if(d==='muzzle')s+=`<ellipse cx="${cx}" cy="28" rx="${W*.3}" ry="10" fill="#F3D9A8"/><circle cx="${cx}" cy="22" r="7" fill="#E63946" stroke="#2B2D42" stroke-width="1.2"/><circle cx="${cx-2.5}" cy="19.5" r="2" fill="#fff" opacity=".85"/><path d="M${cx-6},33 q6,5 12,0" fill="none" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(d==='deyes')s+=`<circle cx="${cx-14}" cy="22" r="4.2" fill="#2B2D42"/><circle cx="${cx+14}" cy="22" r="4.2" fill="#2B2D42"/><circle cx="${cx-15.3}" cy="20.5" r="1.4" fill="#fff"/><circle cx="${cx+12.7}" cy="20.5" r="1.4" fill="#fff"/>
+    <ellipse cx="${cx-26}" cy="31" rx="4.5" ry="2.8" fill="#F7A8B8"/><ellipse cx="${cx+26}" cy="31" rx="4.5" ry="2.8" fill="#F7A8B8"/>`;
+  if(d==='earL')s+=`<ellipse cx="15" cy="25" rx="10" ry="6" fill="#F7A8B8" stroke="#5E3A17" stroke-width="1.2"/>`;
+  if(d==='earR')s+=`<ellipse cx="${W-15}" cy="25" rx="10" ry="6" fill="#F7A8B8" stroke="#5E3A17" stroke-width="1.2"/>`;
+  if(d==='gum'){const C=['#E63946','#2FA84F','#4D96FF','#FFD23F'];for(let i=0,x=8;x<W-4;x+=12,i++)s+=`<circle cx="${x}" cy="25" r="3.6" fill="${C[i%4]}" stroke="#fff" stroke-width="1.3"/>`}
+  if(d==='win')s+=`<rect x="${cx-10}" y="14" width="20" height="20" rx="2" fill="#FFEA8A" stroke="#fff" stroke-width="2.8"/><path d="M${cx},14v20M${cx-10},24h20" stroke="#fff" stroke-width="2.2"/>`;
+  if(d==='doorT')s+=`<path d="M5,42 V24 a11,11 0 0 1 22,0 V42" fill="none" stroke="#fff" stroke-width="2.6"/>`;
+  if(d==='doorB')s+=`<path d="M5,7 V41 M27,7 V41" stroke="#fff" stroke-width="2.6"/><circle cx="22" cy="24" r="2.8" fill="#FFD23F" stroke="#2B2D42" stroke-width="1"/>`;
+  if(d==='drip'){for(let x=5,i=0;x<W;x+=9,i++)s+=`<ellipse cx="${x}" cy="40" rx="4" ry="${i%2?6.5:4.5}" fill="#fff" stroke="#B4BAC5" stroke-width=".8"/>`;
+    s+=`<rect x="0" y="35" width="${W}" height="5" fill="#fff"/>`}
+  if(d==='candy'){for(let x=4;x<W-2;x+=14)s+=`<path d="M${x},33 q3.5,-9 7,0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+    for(let x=11,i=0;x<W-2;x+=14,i++)s+=`<circle cx="${x}" cy="19" r="3.4" fill="${i%2?'#2FA84F':'#E63946'}" stroke="#fff" stroke-width="1.2"/>`}
+  if(d==='chim')s+=`<path d="M0,20H32M0,31H32M16,9V20M8,20V31M24,20V31" stroke="#fff" stroke-width="1.6" opacity=".8"/>`;
+  if(d==='sugar')s+=`<circle cx="10" cy="18" r="1.6" fill="#fff"/><circle cx="20" cy="22" r="1.6" fill="#fff"/><circle cx="13" cy="30" r="1.6" fill="#fff"/><circle cx="23" cy="33" r="1.6" fill="#fff"/>`;
   return s}
 function assetBrick(w,c,ghost,d){const [lt,mn,sh]=PAL[c],W=32*w,B=41,ol=(c==='w'||c==='s')?' stroke="#8E95A3" stroke-width=".9"':'';let s=`<g transform="scale(${SQ/32})">`;
   if(ghost){const dk=mix(sh,"#5E6575",.4),f=mix(lt,"#F3F4F6",.5);
@@ -176,7 +211,7 @@ function assetBrick(w,c,ghost,d){const [lt,mn,sh]=PAL[c],W=32*w,B=41,ol=(c==='w'
   s+=`<path d="M0,${B}V9c0-1.1,.9-2,2-2H${W-2}c1.1,0,2,.9,2,2V${B}z" fill="${sh}"${ol}/>`;
   s+=`<path d="M0,${B-2}V11c0-1.1,.9-2,2-2H${W-2}V${B-2}z" fill="${mn}"/>`;
   s+=`<path d="M0,11V9c0-1.1,.9-2,2-2H${W-2}c1.1,0,2,.9,2,2v2c0-1.1-.9-2-2-2H2C.9,9,0,9.9,0,11z" fill="${lt}"/>`;
-  return s+(d?deco(w,d):'')+`</g>`}
+  return s+(d?deco(w,d,c):'')+`</g>`}
 
 /* ---------- 3 levels: [left edge, width, color, decoration], bottom block first ---------- */
 const LV=[
@@ -185,7 +220,17 @@ const LV=[
  {name:"Gift Box",cols:4,rows:4,b:[[0,4,"r","rib"],[0,4,"r","rib"],[1,1,"y","bowL"],[2,1,"y","bowR"]],
   hint:"Stack the box first. Then put the two bow loops on top."},
  {name:"Santa",cols:5,rows:7,b:[[1,1,"k"],[3,1,"k"],[1,3,"r"],[0,5,"r","belt"],[1,3,"w","beard"],[1,3,"s","face"],[1,3,"r","trim"],[2,1,"w"]],
-  hint:"Boots first! Then build Santa up, all the way to his hat."}
+  hint:"Boots first! Then build Santa up, all the way to his hat."},
+ {name:"Stocking",cols:4,rows:6,b:[[0,4,"r","sock"],[2,2,"r"],[2,2,"g"],[2,2,"r"],[1,3,"w","cuff"],[3,1,"w","cane"]],
+  hint:"The foot goes at the bottom. Then build the leg up on the right side."},
+ {name:"Snowman",cols:5,rows:7,b:[[0,5,"w"],[0,5,"w","btn"],[0,1,"n","stickL"],[1,3,"w","btn"],[4,1,"n","stickR"],[1,3,"r","scarf"],[1,3,"w","sface"],[1,3,"k","band"],[2,1,"k"]],
+  hint:"Two big snowballs first. Then the arms, scarf, head and hat!"},
+ {name:"Reindeer",cols:6,rows:7,b:[[1,4,"r","scarf"],[1,4,"n","muzzle"],[1,4,"n","deyes"],[0,2,"n","earL"],[2,2,"n"],[4,2,"n","earR"],[1,1,"a"],[4,1,"a"],[0,2,"a"],[4,2,"a"],[0,1,"a"],[5,1,"a"]],
+  hint:"Red scarf first! Then the face, the ears and the antlers."},
+ {name:"Big Christmas Tree",cols:7,rows:8,b:[[3,1,"n"],[0,7,"g"],[0,1,"r","ball"],[1,5,"g"],[6,1,"b","ball"],[1,5,"g"],[1,1,"y","ball"],[2,3,"g"],[5,1,"v","ball"],[2,3,"g"],[2,1,"b","ball"],[3,1,"g"],[4,1,"r","ball"],[3,1,"y","star"]],
+  hint:"Build a green layer, then add the shiny ornaments at the ends. Star on top!"},
+ {name:"Gingerbread House",cols:7,rows:7,b:[[0,3,"c","gum"],[3,1,"r","doorB"],[4,3,"c","gum"],[0,3,"c","win"],[3,1,"r","doorT"],[4,3,"c","win"],[0,7,"w","drip"],[0,1,"w","cane"],[1,5,"c","candy"],[6,1,"w","cane"],[2,3,"w","drip"],[5,1,"r","chim"],[3,1,"g","sugar"]],
+  hint:"Walls and door first, then the icing and the roof. Don't forget the chimney!"}
 ];
 LV.forEach(v=>{v.the=v.name==='Santa'?'Santa':'the '+v.name;const h=Array(v.cols).fill(0);
   v.t=v.b.map(([x,w,c,d])=>{let y=0;for(let k=x;k<x+w;k++)y=Math.max(y,h[k]);for(let k=x;k<x+w;k++)h[k]=y+1;return{x,y,w,c,d}})});
@@ -365,7 +410,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
     if(t-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0)}
 
 /* ---------- levels ---------- */
-function renderLevels(){$('levels').innerHTML=LV.map((v,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="Level ${i+1}: ${v.name}" aria-label="Level ${i+1}: ${v.name}"><svg viewBox="${figBox(v,36,34,20)}" aria-hidden="true">${figSVG(v)}</svg>${i+1}</button>`).join('');lockEdit(running)}
+function renderLevels(){$('levels').innerHTML=LV.map((v,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="Level ${i+1}: ${v.name}" aria-label="Level ${i+1}: ${v.name}"><svg viewBox="${figBox(v,32,32,20)}" aria-hidden="true">${figSVG(v)}</svg>${i+1}</button>`).join('');lockEdit(running)}
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!running)loadLevel(+b.dataset.l)};
 function intro(){const v=L();setMsg(`Build ${v.the} with ${v.t.length} blocks!`)}
 function loadLevel(i){lvl=i;prog=[];cur=null;const v=L();
