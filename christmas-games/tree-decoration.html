@@ -346,7 +346,7 @@ function startDrag(e){
   const up=ev=>{
     removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
     let ok=false;
-    if(!moved) ok=placeAt(randFree(),kind);
+    if(!moved) ok=false;  // a click alone does nothing: drag it onto the tree
     else{
       const p=toTree(ev.clientX,ev.clientY);
       if(p.x>25&&p.x<375&&p.y>20&&p.y<425){
