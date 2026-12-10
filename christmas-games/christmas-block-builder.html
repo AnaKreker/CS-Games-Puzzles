@@ -259,7 +259,7 @@ const ICON={right:`<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="
 document.querySelectorAll('[data-add]').forEach(b=>{const t=b.dataset.add;b.innerHTML=ICON[t]+`<span>${LABEL[t]}</span>`});
 
 /* ---------- state ---------- */
-let lvl=0,prog=[],cur=null,nid=1,sim,running=false,runId=0,exec=null,sound=true,done=[];   /* done = symbols already built on the board */
+let lvl=0,prog=[],cur=null,nid=1,sim,running=false,runId=0,exec=null,sound=true,done=[];   /* done = symbols already built: {id, snap = the board just before it} */
 let solved=[];try{solved=JSON.parse(localStorage.getItem('xmasBlockBuilderSolved')||'[]')}catch(_){}
 const saveSolved=()=>{try{localStorage.setItem('xmasBlockBuilderSolved',JSON.stringify(solved))}catch(_){}};
 const L=()=>LV[lvl];
@@ -367,9 +367,14 @@ function renderProg(){const p=$('prog'),at=cur==null?prog.length:cur;
     if(last&&!prog.length)h+='<span class="empty">Click “Move right” and “Drop” to tell block 1 where to go.</span>';
     return `<div class="line${(at>=Ln.s&&(at<Ln.e||(last&&at===Ln.e)))?' here':''}" data-s="${Ln.s}" data-e="${Ln.e}">${badge(Ln.b)}${h}</div>`}).join('');
   const c=$('caret');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'});drawGuide()}
-/* keep the blocks on the board if only new symbols were added after the ones already built */
-const keepsDone=()=>done.every((id,k)=>prog[k]&&prog[k].id===id);
-function edited(){if(!keepsDone())resetStage();else if(exec){exec=null;clearHi()}$('marks').innerHTML='';renderProg()}
+/* editing never starts over: the board goes back only to the spot that was changed */
+function rewind(k){const s=done[k].snap;runId++;running=false;exec=null;done.length=k;
+  sim={i:s.i,cx:s.cx,placed:s.placed.slice(),px:s.cx*SQ,py:0};$('fly').innerHTML='';
+  drawGhosts();drawPlaced();drawHold();drawQueue();clearHi();lockEdit(false)}
+function edited(){let k=0;while(k<done.length&&prog[k]&&prog[k].id===done[k].id)k++;
+  if(k<done.length){rewind(k);if(k)setMsg('Changed! Press Step or Run to keep going.')}
+  else if(exec){exec=null;clearHi()}
+  $('marks').innerHTML='';renderProg()}
 function addCmd(t){if(running)return;
   if(prog.length>=60){setMsg("That's a very long program!",'todo');return}
   const at=cur==null?prog.length:cur;prog.splice(at,0,{id:nid++,t});if(cur!=null)cur++;
@@ -393,12 +398,12 @@ $('clear').onclick=()=>{if(running)return;prog=[];cur=null;edited()};
 /* ---------- running ---------- */
 function clearHi(){document.querySelectorAll('.tok.now,.tok.err').forEach(t=>t.classList.remove('now','err'))}
 function hi(s,cls='now'){clearHi();const t=document.querySelector(`[data-tid="${s.id}"]`);if(t){t.classList.add(cls);t.scrollIntoView({block:'nearest',inline:'nearest'})}}
-async function stepOnce(id){const s=exec.list[exec.i];hi(s);const err=await doCmd(s.t,id);if(id!==runId)return 'stop';
+async function stepOnce(id){const s=exec.list[exec.i],snap={i:sim.i,cx:sim.cx,placed:sim.placed.slice()};hi(s);const err=await doCmd(s.t,id);if(id!==runId)return 'stop';
   if(err){hi(s,'err');setMsg(err+' Find the bug and fix it!','bug');exec=null;running=false;lockEdit(false);drawGuide();return 'bug'}
-  done.push(s.id);exec.i++;await wait(T(STEP_MS*.2));return exec.i>=exec.list.length?'end':'ok'}
+  done.push({id:s.id,snap});exec.i++;await wait(T(STEP_MS*.2));return exec.i>=exec.list.length?'end':'ok'}
 /* go on from the last built symbol; start over only if everything was already built */
 function nextExec(){if(exec)return true;
-  if(done.length&&keepsDone()&&done.length<prog.length){exec={list:prog.slice(),i:done.length};$('marks').innerHTML='';return true}
+  if(done.length&&done.length<prog.length){exec={list:prog.slice(),i:done.length};$('marks').innerHTML='';return true}
   return startExec()}
 function startExec(){resetStage();
   if(!prog.length){setMsg("Your program is empty. Click the buttons to add symbols!",'todo');return false}
