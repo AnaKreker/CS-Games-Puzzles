@@ -90,7 +90,16 @@ main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 12px}
 .wrow{display:flex;gap:10px;justify-content:center;margin-top:12px}
 #next{background:var(--orange)}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
-@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+/* level 1 helper for pre-readers: pointing hand + glowing button */
+#hand{position:fixed;z-index:15;width:56px;height:66px;pointer-events:none;display:none;animation:bob .9s ease-in-out infinite}
+#hand.show{display:block}#hand svg{width:100%;height:100%;transform:rotate(-18deg);filter:drop-shadow(0 3px 0 rgba(43,45,66,.35))}
+@keyframes bob{50%{transform:translate(-5px,-9px)}}
+.nudge{animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 3px 0 var(--ink),0 0 0 8px rgba(255,159,28,.6)}}
+.tok.oops{outline:4px dashed var(--red);outline-offset:2px}
+.helpb{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 10px 2px 6px;font-size:14px;border-width:2px;box-shadow:0 2px 0 var(--ink);border-radius:10px}
+.helpb[aria-pressed="true"]{background:#FFEA56}.helpb[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.caret,#hand,.nudge{animation:none}}
 </style>
 </head>
 <body>
@@ -110,7 +119,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
   <section class="panel">
     <div class="goal">
       <svg id="mini" role="img" aria-label="Picture of what to build"></svg>
-      <div style="flex:1"><h2 id="goallabel">Level 1</h2><div class="name" id="goalname"></div><p id="hint"></p></div>
+      <div style="flex:1"><h2 id="goallabel">Level 1</h2><div class="name" id="goalname"></div><p id="hint"></p><button type="button" class="helpb" id="helpb" aria-pressed="true" title="Turn the helper hand on or off"><svg viewBox="0 0 48 58" width="16" height="20" aria-hidden="true"><use href="#handshape"/></svg>Helper</button></div>
     </div>
     <div class="msg" id="msg" aria-live="polite"><span id="msgicon"></span><span id="msgtext"></span></div>
     <div class="controls">
@@ -140,6 +149,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
     <div class="wrow"><button type="button" id="again">Play again</button><button type="button" id="next">Next level</button></div>
   </div>
 </div>
+<div id="hand" aria-hidden="true"><svg viewBox="0 0 48 58"><defs><g id="handshape"><rect x="12" y="2" width="11" height="34" rx="5.5" fill="#FFC3A0" stroke="#2B2D42" stroke-width="2.6"/><rect x="5" y="24" width="38" height="30" rx="12" fill="#FFC3A0" stroke="#2B2D42" stroke-width="2.6"/><rect x="13.4" y="21" width="8.2" height="7" fill="#FFC3A0"/><path d="M25 29v7M33 29v7" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/><path d="M5 38q-4 4 2 8" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/></g></defs><use href="#handshape"/></svg></div>
 <canvas id="conf"></canvas>
 <script>
 {
@@ -215,7 +225,7 @@ function assetBrick(w,c,ghost,d){const [lt,mn,sh]=PAL[c],W=32*w,B=41,ol=(c==='w'
 
 /* ---------- 3 levels: [left edge, width, color, decoration], bottom block first ---------- */
 const LV=[
- {name:"Christmas Tree",cols:5,rows:5,b:[[2,1,"n"],[0,5,"g","orn"],[1,3,"g","orn"],[2,1,"y","star"]],
+ {name:"Christmas Tree",guide:true,cols:5,rows:5,b:[[2,1,"n"],[0,5,"g","orn"],[1,3,"g","orn"],[2,1,"y","star"]],
   hint:"Move the brown trunk to the middle, then drop. Every new block slides in at the left!"},
  {name:"Gift Box",cols:4,rows:4,b:[[0,4,"r","rib"],[0,4,"r","rib"],[1,1,"y","bowL"],[2,1,"y","bowR"]],
   hint:"Stack the box first. Then put the two bow loops on top."},
@@ -274,7 +284,7 @@ function buildBoard(){const v=L(),C=v.cols,R=v.rows,W=C*SQ,H=HB+R*SQ+62;
   for(let y=0;y<R;y++)for(let x=0;x<C;x++)s+=`<rect x="${x*SQ}" y="${HB+y*SQ}" width="${SQ}" height="${SQ}" fill="${(x+y)%2?'#D6E6FA':'#EEF5FF'}"/>`;
   s+=`<path d="M0 ${HB}H${W}" stroke="#D9C9AA" stroke-width="${sw*.8}"/>`;
   s+=`<g transform="translate(0 ${HB+R*SQ})">${assetBrick(C,'base')}</g>`;
-  s+=`<g id="ghosts"></g><g id="placed"></g><g id="marks"></g><g id="hold"></g></g>
+  s+=`<g id="ghosts"></g><g id="placed"></g><g id="marks"></g><g id="hold"></g><g id="guide"></g></g>
     <rect width="${W}" height="${H}" rx="${H*.02}" fill="none" stroke="#2B2D42" stroke-width="${sw}"/></g>`;
   const bx0=SW*.12,bx1=BX+sw*.5,n=Math.max(3,Math.round((bx1-bx0)/(bt*1.6)));
   s+=`<rect x="0" y="0" width="${SW}" height="${H}" rx="${SW*.16}" fill="#E2F5E7"/>
@@ -289,7 +299,7 @@ function fitBoard(){const bw=$('bw'),col=bw.parentNode,vb=board.viewBox.baseVal;
   if(innerWidth<=960||!vb||!vb.width){bw.style.width=bw.style.height='';return}
   const r=vb.width/vb.height,h=col.clientHeight,w=Math.min(h*r,innerWidth-610);
   bw.style.width=w+'px';bw.style.height=w/r+'px'}
-addEventListener('resize',fitBoard);
+addEventListener('resize',()=>{fitBoard();drawGuide()});
 const scaleFor=t=>{const avail=geo.SW*(1-.14-.2-.05);return Math.min(avail/(t.w*SQ),avail/(3*SQ))};
 function beltPos(j){const t=L().t[j];if(!t)return null;const s=Math.min(.7,(geo.BY-14)/BH,2*(geo.G-geo.sw*3)/(t.w*SQ),1.8*geo.SW/(t.w*SQ)),bw=t.w*SQ*s;return{j,t,s,x:geo.SW-bw/2,y:geo.BY-BH*s+3,bw}}
 function slots(from){const v=L(),{SW,H}=geo,pad=SW*.07,d=SW*.2,gap=SW*.05,out=[];let y=geo.BY+geo.bt+SW*.27;
@@ -303,14 +313,15 @@ function drawQueue(skipBelt){const v=L(),b=skipBelt?null:beltPos(sim.i+1),from=s
   $('queue').innerHTML=q.map(o=>numDot(o.cx,o.cy,o.d/2,o.j+1)+`<g transform="translate(${o.x} ${o.y}) scale(${o.s})">${brickAt(o.t)}</g>`).join('')
   +(rest>0?`<text x="${geo.SW/2}" y="${geo.H-geo.SW*.1}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="600" font-size="${geo.SW*.13}" fill="#5E5468">+${rest} more</text>`:'')}
 function drawGhosts(){const v=L();
-  $('ghosts').innerHTML=v.t.map((t,i)=>{const isCur=i===sim.i,cx=t.w*SQ/2,cy=59;
-  return `<g transform="translate(${t.x*SQ} ${rowTop(t.y)})" opacity="${i<sim.i?.35:1}">${assetBrick(t.w,t.c,true)}
+  const ci=guided()&&!running&&!exec&&!sim.i?plan().i:sim.i;
+  $('ghosts').innerHTML=v.t.map((t,i)=>{const isCur=i===ci,cx=t.w*SQ/2,cy=59;
+  return `<g transform="translate(${t.x*SQ} ${rowTop(t.y)})" opacity="${i<ci?.35:1}">${assetBrick(t.w,t.c,true)}
    <circle cx="${cx}" cy="${cy}" r="${isCur?26:21}" fill="${isCur?'#2B2D42':'#fff'}" stroke="#2B2D42" stroke-width="4"/>
    <text x="${cx}" y="${cy+(isCur?11:8)}" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="${isCur?32:25}" fill="${isCur?'#fff':'#2B2D42'}">${i+1}</text></g>`}).join('')}
 function drawPlaced(){$('placed').innerHTML=[...sim.placed].sort((p,q)=>p.y-q.y).map(p=>`<g transform="translate(${p.x*SQ} ${rowTop(p.y)})">${brickAt(p)}</g>`).join('')}
 function drawHold(){const t=L().t[sim.i];$('hold').innerHTML=t?`<g transform="translate(${sim.px} ${sim.py+HOLD})">${brickAt(t)}</g>`:''}
 function resetStage(){runId++;running=false;exec=null;sim={i:0,cx:0,placed:[],px:0,py:0};$('marks').innerHTML='';$('fly').innerHTML='';
-  drawGhosts();drawPlaced();drawHold();drawQueue();clearHi();lockEdit(false)}
+  drawGhosts();drawPlaced();drawHold();drawQueue();clearHi();lockEdit(false);drawGuide()}
 async function shake(id){const x=sim.px;for(const d of [-10,10,-7,7,0]){if(id!==runId)return;sim.px=x+d;drawHold();await wait(45)}sim.px=x;drawHold()}
 async function doCmd(t,id){const v=L(),b=v.t[sim.i];
   const bug=async m=>{tone(160,260,'square',.08);await shake(id);return m};
@@ -350,7 +361,7 @@ function renderProg(){const p=$('prog'),at=cur==null?prog.length:cur;
     if(at===Ln.e&&last)h+=CARET;
     if(last&&!prog.length)h+='<span class="empty">Click “Move right” and “Drop” to tell block 1 where to go.</span>';
     return `<div class="line${(at>=Ln.s&&(at<Ln.e||(last&&at===Ln.e)))?' here':''}" data-s="${Ln.s}" data-e="${Ln.e}">${badge(Ln.b)}${h}</div>`}).join('');
-  const c=$('caret');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})}
+  const c=$('caret');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'});drawGuide()}
 function edited(){if(exec||sim.i||sim.cx)resetStage();renderProg()}
 function addCmd(t){if(running)return;
   if(prog.length>=60){setMsg("That's a very long program!",'todo');return}
@@ -376,15 +387,15 @@ $('clear').onclick=()=>{if(running)return;prog=[];cur=null;edited()};
 function clearHi(){document.querySelectorAll('.tok.now,.tok.err').forEach(t=>t.classList.remove('now','err'))}
 function hi(s,cls='now'){clearHi();const t=document.querySelector(`[data-tid="${s.id}"]`);if(t){t.classList.add(cls);t.scrollIntoView({block:'nearest',inline:'nearest'})}}
 async function stepOnce(id){const s=exec.list[exec.i];hi(s);const err=await doCmd(s.t,id);if(id!==runId)return 'stop';
-  if(err){hi(s,'err');setMsg(err+' Find the bug and fix it!','bug');exec=null;running=false;lockEdit(false);return 'bug'}
+  if(err){hi(s,'err');setMsg(err+' Find the bug and fix it!','bug');exec=null;running=false;lockEdit(false);drawGuide();return 'bug'}
   exec.i++;await wait(T(STEP_MS*.2));return exec.i>=exec.list.length?'end':'ok'}
 $('run').onclick=async()=>{if(running)return;resetStage();
   if(!prog.length){setMsg("Your program is empty. Click the buttons to add symbols!",'todo');return}
-  exec={list:prog.slice(),i:0};const id=runId;running=true;lockEdit(true);setMsg('Building…');
+  exec={list:prog.slice(),i:0};const id=runId;running=true;lockEdit(true);drawGuide();setMsg('Building…');
   let r;do{r=await stepOnce(id)}while(r==='ok'&&id===runId);if(r==='end')finish()};
 $('stop').onclick=()=>{resetStage();setMsg('The blocks are back on the slide. Try again!')};
 const mark=(x,y,w,txt,col)=>`<g transform="translate(${x*SQ+w*SQ/2} ${rowTop(y)+56})"><circle r="26" fill="${col}" stroke="#fff" stroke-width="5"/><text y="11" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="30" fill="#fff">${txt}</text></g>`;
-function finish(){running=false;lockEdit(false);clearHi();exec=null;const v=L(),left=v.t.length-sim.i;
+function finish(){running=false;lockEdit(false);clearHi();exec=null;const v=L(),left=v.t.length-sim.i;drawGuide();
   const key=b=>b.x+','+b.y+','+b.w,want=new Set(v.t.map(key));
   let m='',wrong=0;for(const p of sim.placed)if(!want.has(key(p))){wrong++;m+=mark(p.x,p.y,p.w,'✕','#D80A08')}
   if(!wrong&&!left)return win();
@@ -400,7 +411,7 @@ function win(){if(!solved.includes(lvl)){solved.push(lvl);saveSolved()}renderLev
   setMsg(`Hooray! You built ${L().the}!`);jingle();
   fitBox($('wfig'),L(),200,150);$('wtext').textContent=`You built ${L().the}!`;
   $('next').textContent=lvl<NLV-1?'Next level':'Start from level 1';
-  setTimeout(()=>{$('over').classList.add('show');$('next').focus();confetti()},300)}
+  setTimeout(()=>{$('over').classList.add('show');drawGuide();$('next').focus();confetti()},300)}
 $('next').onclick=()=>{$('over').classList.remove('show');loadLevel(lvl<NLV-1?lvl+1:0)};
 $('again').onclick=()=>{$('over').classList.remove('show');prog=[];cur=null;resetStage();renderProg();intro()};
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=$('conf'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
@@ -409,13 +420,50 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   const t0=performance.now();(function f(t){x.clearRect(0,0,cv.width,cv.height);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.strokeStyle='#2B2D42';x.lineWidth=1;x.fillRect(-9,-5,18,11);x.strokeRect(-9,-5,18,11);x.restore()}
     if(t-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0)}
 
+/* ---------- level 1 helper for pre-readers ----------
+   checks the program against the answer and shows the next button to press */
+let guideOn=true,wasErr=false;
+const guided=()=>!!L().guide&&guideOn;
+function plan(){const tg=L().t.map(t=>t.x);let pos=0,i=0,err=-1;
+  for(let k=0;k<prog.length;k++){if(i>=tg.length){err=k;break}
+    if(prog[k].t==='right'){pos++;if(pos>tg[i]){err=k;break}}
+    else{if(pos!==tg[i]){err=k;break}i++;pos=0}}
+  return{i,pos,err,next:err>=0?'delete':i>=tg.length?'run':pos<tg[i]?'right':'drop'}}
+const NUDGE={right:'[data-add="right"]',drop:'[data-add="drop"]',run:'#run',delete:'#back1'};
+const bounce=d=>matchMedia('(prefers-reduced-motion: reduce)').matches?'':`<animateTransform attributeName="transform" type="translate" values="0 0;0 ${d};0 0" dur=".9s" repeatCount="indefinite"/>`;
+function drawGuide(){const g=$('guide'),hand=$('hand');
+  document.querySelectorAll('.nudge').forEach(b=>b.classList.remove('nudge'));
+  document.querySelectorAll('.tok.oops').forEach(t=>t.classList.remove('oops'));
+  if(!g)return;
+  if(!guided()||running||exec||$('over').classList.contains('show')){g.innerHTML='';hand.classList.remove('show');return}
+  drawGhosts();
+  const p=plan(),t=L().t[p.i];let s='';
+  if(p.err>=0){prog.slice(p.err).forEach(n=>{const e=document.querySelector(`[data-tid="${n.id}"]`);if(e)e.classList.add('oops')});
+    if(!wasErr)setMsg('Oops! Press ⌫ Delete to fix it.','bug');wasErr=true}
+  else if(wasErr){wasErr=false;intro()}
+  if(t&&p.err<0){const W=t.w*SQ,tx=t.x,cy=HB/2+4,ok=p.pos===tx,cx=tx*SQ+W/2;
+    /* where the block will be after the clicks so far */
+    if(p.pos>0)s+=`<g opacity=".55" transform="translate(${p.pos*SQ} ${HOLD})">${brickAt(t)}</g>`;
+    /* "go here" box */
+    s+=`<rect x="${tx*SQ+5}" y="5" width="${W-10}" height="${HB-12}" rx="16" fill="${ok?'#2FA84F':'#FF9F1C'}" fill-opacity=".14" stroke="${ok?'#1B7A37':'#FF9F1C'}" stroke-width="8" stroke-dasharray="${ok?'none':'18 12'}"/>`;
+    /* one orange arrow for each step still to go */
+    for(let j=0;j<tx-p.pos;j++){const x=p.pos*SQ+W/2+(j+.5)*SQ;
+      s+=`<g transform="translate(${x} ${cy})"><g>${bounce(-8)}<circle r="27" fill="#FF9F1C" stroke="#fff" stroke-width="6"/><path d="M-7 -13 6 0 -7 13" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`}
+    /* green arrow: drop now! */
+    if(ok)s+=`<g transform="translate(${cx} 0)"><g>${bounce(14)}<path d="M0 22V92M-26 70 0 98 26 70" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 22V92M-26 70 0 98 26 70" fill="none" stroke="#1B7A37" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g></g>`}
+  g.innerHTML=s;
+  const b=document.querySelector(NUDGE[p.next]);if(!b){hand.classList.remove('show');return}
+  b.classList.add('nudge');const r=b.getBoundingClientRect();
+  hand.style.left=(r.left+r.width*.68-12)+'px';hand.style.top=(r.bottom-10)+'px';hand.classList.add('show')}
+$('helpb').onclick=()=>{guideOn=!guideOn;$('helpb').setAttribute('aria-pressed',guideOn);drawGhosts();drawGuide();tone(600,60,'triangle',.05)};
+
 /* ---------- levels ---------- */
 function renderLevels(){$('levels').innerHTML=LV.map((v,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl}" class="${solved.includes(i)?'done':''}" title="Level ${i+1}: ${v.name}" aria-label="Level ${i+1}: ${v.name}"><svg viewBox="${figBox(v,32,32,20)}" aria-hidden="true">${figSVG(v)}</svg>${i+1}</button>`).join('');lockEdit(running)}
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!running)loadLevel(+b.dataset.l)};
 function intro(){const v=L();setMsg(`Build ${v.the} with ${v.t.length} blocks!`)}
 function loadLevel(i){lvl=i;prog=[];cur=null;const v=L();
   $('goallabel').textContent=`Level ${i+1} of ${NLV}`;$('goalname').textContent=v.name;$('hint').textContent=v.hint;
-  $('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();fitBox($('mini'),v,120,80);intro()}
+  $('helpb').hidden=!v.guide;$('prog').scrollLeft=0;buildBoard();resetStage();renderProg();renderLevels();fitBox($('mini'),v,120,80);intro()}
 $('restart').onclick=()=>{if(running)return;prog=[];cur=null;resetStage();renderProg();intro()};
 $('sound').onclick=()=>{sound=!sound;const b=$('sound');b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}};
 document.addEventListener('keydown',e=>{if($('over').classList.contains('show'))return;
