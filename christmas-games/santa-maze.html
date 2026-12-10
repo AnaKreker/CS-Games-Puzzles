@@ -27,9 +27,37 @@ body{margin:0;background:var(--mat);color:var(--text);font:16px/1.4 var(--body);
   background-image:repeating-linear-gradient(178deg,transparent 0 34px,var(--mat-line) 34px 37px,transparent 37px 71px);background-attachment:fixed}
 h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* grown-up check (multiplication gate) */
+#gate{position:fixed;inset:0;z-index:100;background:var(--mat);display:grid;place-items:center;font-family:var(--display)}
+#gate[hidden]{display:none}
+#gate .gbox{background:var(--tray);border-radius:26px;padding:26px 34px;text-align:center;box-shadow:0 8px 0 var(--sh);width:min(440px,92vw)}
+#gate h2{margin:0 0 4px;font-size:26px;color:var(--text)}
+#gate p{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+#gate .gq{font-size:54px;font-weight:700;color:#fff;margin:6px 0 14px;letter-spacing:2px}
+#gate .gq b{color:var(--teal)}
+#gate input{width:150px;font:700 40px var(--display);text-align:center;border-radius:16px;border:3px solid var(--accent);background:var(--card);color:#fff;padding:6px;outline:none}
+#gate input:focus{border-color:var(--teal)}
+#gate .grow{display:flex;gap:12px;justify-content:center;margin-top:16px}
+#gate button,#gate a{font:700 20px var(--display);border:0;border-radius:16px;padding:12px 24px;cursor:pointer;text-decoration:none}
+#gate .go{background:var(--teal);color:var(--ink)}
+#gate .gh{background:#fff;color:var(--ink)}
+#gate .gmsg{min-height:24px;margin-top:12px;font-size:18px;color:#FFE066}
+#gate.bad .gbox{animation:gshake .4s}
+@keyframes gshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 </style>
 </head>
 <body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+ <form class="gbox" id="gateF" autocomplete="off">
+  <h2 id="gateT">🔒 Grown-up check</h2>
+  <p>Solve to open Santa's Sleigh Maze.</p>
+  <div class="gq" id="gateQ"></div>
+  <input id="gateA" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Your answer">
+  <div class="gmsg" id="gateM" aria-live="polite"></div>
+  <div class="grow"><a class="gh" href="../index.html">🏠 Home</a><button class="go" type="submit">Open ▶</button></div>
+ </form>
+</div>
 <svg id="sprites" width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="s-santa-part" viewBox="0 0 64 64">
   <path d="M10 31c0-8 5-12 12-12s12 4 12 12z" fill="#E8333F" stroke="#1f3740" stroke-width="2"/>
@@ -928,6 +956,22 @@ startRun();drawSide();
 TILES.forEach(t=>applyTile(t,false));
 rasterize().then(()=>{tPrev.length=0;drawTerrain()});
 }
+
+/* ---- Grown-up check: a multiplication to open the game. Wrong answer -> back to the home page. ---- */
+(function(){
+ const g=document.getElementById('gate');
+ try{if(sessionStorage.getItem('santaMazeOpen')==='1'){g.hidden=true;return}}catch(e){}
+ const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7);   // 3..9 x 3..9
+ document.getElementById('gateQ').innerHTML=`${a} × ${b} = <b>?</b>`;
+ const inp=document.getElementById('gateA'),msg=document.getElementById('gateM');
+ setTimeout(()=>inp.focus(),50);
+ inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'')});
+ document.getElementById('gateF').addEventListener('submit',e=>{
+  e.preventDefault();if(!inp.value)return;
+  if(+inp.value===a*b){try{sessionStorage.setItem('santaMazeOpen','1')}catch(e){}msg.textContent='Correct! Have fun! 🎄';setTimeout(()=>g.hidden=true,500)}
+  else{g.classList.add('bad');msg.textContent='Oops! Back to the home page…';inp.disabled=true;setTimeout(()=>location.href='../index.html',1200)}
+ });
+})();
 </script>
 </body>
 </html>
