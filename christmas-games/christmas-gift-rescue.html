@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Christmas Gift Rescue</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='8 -2 90 98'><rect x='14' y='20' width='72' height='62' rx='22' fill='%234D96FF' stroke='%23fff' stroke-width='5'/><rect x='25' y='32' width='50' height='34' rx='13' fill='%23FFFDF7'/><circle cx='40' cy='46' r='4.5' fill='%232B2D42'/><circle cx='60' cy='46' r='4.5' fill='%232B2D42'/><circle cx='33' cy='55' r='4' fill='%23F7A8B8'/><circle cx='67' cy='55' r='4' fill='%23F7A8B8'/><path d='M44 55q6 5 12 0' stroke='%232B2D42' stroke-width='3' fill='none' stroke-linecap='round'/><rect x='22' y='80' width='18' height='12' rx='6' fill='%232EC4B6' stroke='%23fff' stroke-width='3'/><rect x='60' y='80' width='18' height='12' rx='6' fill='%232EC4B6' stroke='%23fff' stroke-width='3'/><path d='M22 26Q26 2 60 2Q80 4 88 16L80 26z' fill='%23E63946' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><rect x='15' y='19' width='70' height='13' rx='6.5' fill='%23fff' stroke='%23C9D8EA' stroke-width='3'/><circle cx='88' cy='16' r='7' fill='%23fff' stroke='%23C9D8EA' stroke-width='3'/></svg>"><meta name="claude:viewport-fit-sides" content="cover">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='8 -2 90 98'>  <rect x='14' y='20' width='72' height='62' rx='22' fill='%234D96FF' stroke='%23fff' stroke-width='5'/>  <rect x='19' y='25' width='62' height='52' rx='17' fill='none' stroke='none' stroke-width='2'/>  <rect x='25' y='32' width='50' height='34' rx='13' fill='%23FFFDF7'/>  <circle cx='40' cy='46' r='4.5' fill='%232B2D42'/><circle cx='60' cy='46' r='4.5' fill='%232B2D42'/>  <circle cx='33' cy='55' r='4' fill='%23F7A8B8'/><circle cx='67' cy='55' r='4' fill='%23F7A8B8'/>  <path d='M44 55q6 5 12 0' stroke='%232B2D42' stroke-width='3' fill='none' stroke-linecap='round'/>  <rect x='22' y='80' width='18' height='12' rx='6' fill='%232EC4B6' stroke='%23fff' stroke-width='3'/>  <rect x='60' y='80' width='18' height='12' rx='6' fill='%232EC4B6' stroke='%23fff' stroke-width='3'/>  <path d='M22 26Q26 2 60 2Q80 4 88 16L80 26z' fill='%23E63946' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/>  <rect x='15' y='19' width='70' height='13' rx='6.5' fill='%23fff' stroke='%23C9D8EA' stroke-width='3'/>  <circle cx='88' cy='16' r='7' fill='%23fff' stroke='%23C9D8EA' stroke-width='3'/></svg>">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <style>
@@ -77,19 +78,13 @@ h1 .dash{padding:2px 10px;white-space:nowrap}
    
 @media (max-width:1100px){header{flex-wrap:wrap}}
    
-   /* ---- Long Home Button: press and hold to leave the game ---- */
+   /* ---- Home button: one click goes back to all games ---- */
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
-.home{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;
+.home{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;
   font-size:17px;line-height:1;text-decoration:none;color:#2B2D42;background:#36CEDC;border:3px solid #2B2D42;border-radius:999px;
-  padding:8px 16px 8px 12px;box-shadow:0 4px 0 #2B2D42;touch-action:none;user-select:none;-webkit-user-select:none;
-  -webkit-touch-callout:none;white-space:nowrap}
-.home svg,.home .txt{position:relative;z-index:1}
-.home .fill{position:absolute;inset:0;background:#FFEA56;transform:scaleX(0);transform-origin:left;z-index:0}
-.home.holding{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
-.home.holding .fill{transform:scaleX(1);transition:transform var(--hold,1.2s) linear}
+  padding:8px 16px 8px 12px;box-shadow:0 4px 0 #2B2D42;white-space:nowrap}
+.home:active{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
 .home:focus-visible{outline:3px solid #FF9F1C;outline-offset:3px}
-.home.nudge{animation:nudge .45s ease}
-@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 @media (max-width:760px){main{grid-template-columns:1fr}}
 
 .say{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.6vw,26px);min-height:2.6em;
@@ -192,8 +187,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
 <div class="wrap">
   <header>
     <div class="brand">
-      <a class="home hold" id="home" href="../index.html" aria-label="Home: press and hold to go back to all games">
-        <span class="fill" aria-hidden="true"></span>
+      <a class="home" id="home" href="../index.html" aria-label="Home: go back to all games">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
         <span class="txt">Home</span>
       </a>
@@ -355,20 +349,6 @@ const WORLDS=[
 const LEVELS=WORLDS.flatMap((W,w)=>W.boards.map((b,i)=>({r:b.r,a:b.a,rocks:b.o,w,n:i+1})));
 const $=id=>document.getElementById(id);
 
-/* Long Home Button: kids must hold it 1.2 seconds, so a quick tap can't leave the game */
-(function(){
-  const h=$("home"),HOLD=1200;let t=null;
-  h.style.setProperty("--hold",HOLD+"ms");
-  const start=e=>{if(e.button>0)return;e.preventDefault();clearTimeout(t);h.classList.add("holding");
-    $("msg").textContent="Keep holding to go Home…";t=setTimeout(()=>{location.href=h.href;},HOLD);};
-  const stop=()=>{if(!h.classList.contains("holding"))return;clearTimeout(t);h.classList.remove("holding");};
-  h.addEventListener("pointerdown",start);
-  ["pointerup","pointerleave","pointercancel"].forEach(ev=>h.addEventListener(ev,stop));
-  h.addEventListener("click",e=>{e.preventDefault();if(!h.classList.contains("holding")){h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");$("msg").textContent="Press and hold Home to leave the game.";}});
-  h.addEventListener("contextmenu",e=>e.preventDefault());
-  h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.stopPropagation();start(e);}});
-  h.addEventListener("keyup",e=>{if(e.key==="Enter"||e.key===" ")stop();});
-})();
    const S={level:0,program:[],running:false,done:{},mode:"plan",dots:false,voice:true,sound:true,pos:null,won:false};
 let robotEl,giftEl,obsEls={};
 
