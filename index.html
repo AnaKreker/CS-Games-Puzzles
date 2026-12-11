@@ -135,7 +135,7 @@
   <script>
     // ✏️ To add a game: copy a line and change the title, file, and icon.
     // "file" must match the game's file name in your repository.
-    // ⭐ Big button at the top. Change the title, or use "" for none.
+    // ⭐ Assigned game: type its title exactly as on its card, or use "" for no locking.
     const FEATURED = "Christmas Blocks Builder";
 
     // 🔒 Lock all other games until Today's game is finished
@@ -252,20 +252,8 @@
       }
     });
 
-    // ⭐ Today's game: a big button at the top
-    sections.forEach(section => section.games.forEach(game => {
-      if (game.title !== FEATURED) return;
-      const box = document.createElement("section");
-      box.className = "featured";
-      box.innerHTML = `<h2 class="label">⭐ Today's game</h2>`;
-      const a = document.createElement("a");
-      a.className = "card big " + section.color;
-      a.href = game.file;
-      a.innerHTML = `<span class="icon">${game.icon}</span>${game.title}`;
-      box.appendChild(a);
-      if (isLocked) box.insertAdjacentHTML("beforeend", '<p class="lock-note">🔒 Finish this game, then call Ms. Ana to unlock the others!</p>');
-      main.appendChild(box);
-    }));
+    // 🔒 Note at the top while games are locked
+    if (isLocked) main.insertAdjacentHTML("beforeend", '<p class="lock-note">🔒 Finish ' + FEATURED + ', then call Ms. Ana to unlock the others!</p>');
     sections.forEach(section => {
       const h2 = document.createElement("h2");
       h2.textContent = section.title;
