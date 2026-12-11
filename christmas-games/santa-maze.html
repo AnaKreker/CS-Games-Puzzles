@@ -960,7 +960,6 @@ rasterize().then(()=>{tPrev.length=0;drawTerrain()});
 /* ---- Grown-up check: a multiplication to open the game. Wrong answer -> back to the home page. ---- */
 (function(){
  const g=document.getElementById('gate');
- try{if(sessionStorage.getItem('santaMazeOpen')==='1'){g.hidden=true;return}}catch(e){}
   const a=6+Math.floor(Math.random()*4),b=2;   // 6..9 x 2
  document.getElementById('gateQ').innerHTML=`${a} × ${b} = <b>?</b>`;
  const inp=document.getElementById('gateA'),msg=document.getElementById('gateM');
@@ -968,7 +967,7 @@ rasterize().then(()=>{tPrev.length=0;drawTerrain()});
  inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'')});
  document.getElementById('gateF').addEventListener('submit',e=>{
   e.preventDefault();if(!inp.value)return;
-  if(+inp.value===a*b){try{sessionStorage.setItem('santaMazeOpen','1')}catch(e){}msg.textContent='Correct! Have fun! 🎄';setTimeout(()=>g.hidden=true,500)}
+  if(+inp.value===a*b){msg.textContent='Correct! Have fun! 🎄';setTimeout(()=>g.hidden=true,500)}
   else{g.classList.add('bad');msg.textContent='Oops! Back to the home page…';inp.disabled=true;setTimeout(()=>location.href='../index.html',1200)}
  });
 })();
