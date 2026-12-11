@@ -1,7 +1,7 @@
 // ⏰ Ms. Ana's class timer — used by the games page AND every game.
 // Change your class times HERE only (24-hour time: 1 PM = 13:00).
 const CLASS_STARTS = ["12:15", "12:55", "13:35"];
-const CLASS_MINUTES = 37;    // the "Class time is over" message appears this many minutes after each class starts
+const CLASS_MINUTES = 38;    // the "Class time is over" message appears this many minutes after each class starts
 const MESSAGE_MINUTES = 15;  // the message stays up this long at most (it also goes away when the next class starts)
 const CLASS_OVER_MESSAGE = "Class time is over.<br>Please close all TABS and leave laptops at the desk.<br>HAVE A GREAT DAY!";
 
