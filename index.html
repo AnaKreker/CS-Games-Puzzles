@@ -108,11 +108,43 @@
     .card.big .icon { font-size: 6rem; }
     .card.big .icon svg { width: 130px; height: 130px; }
     .card.big .icon img { width: 8rem; }
+    .sub-btn {
+      position: absolute; top: 14px; right: 16px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem;
+      background: #fff; color: var(--navy);
+      border: 3px solid var(--navy); border-radius: 999px;
+      padding: 8px 16px; cursor: pointer;
+    }
+    .sub-btn:hover { background: #FF9F1C; }
+    .sub-box {
+      display: none; position: absolute; top: 62px; right: 16px; z-index: 10;
+      background: #fff; border: 3px solid var(--navy); border-radius: 16px;
+      padding: 14px; box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+      font-family: 'Fredoka', sans-serif;
+    }
+    .sub-box.open { display: block; }
+    .sub-box input {
+      font-size: 1rem; padding: 8px 10px; width: 180px;
+      border: 2px solid var(--navy); border-radius: 10px;
+    }
+    .sub-box button {
+      font-family: 'Fredoka', sans-serif; font-size: 1rem;
+      background: var(--navy); color: #fff; border: none;
+      border-radius: 10px; padding: 9px 14px; margin-left: 6px; cursor: pointer;
+    }
+    .sub-msg { color: #B5202B; font-size: 0.95rem; margin-top: 8px; min-height: 1.1em; }
+    header { position: relative; }
   </style>
 </head>
 <body>
 
   <header>
+    <button class="sub-btn" id="subBtn">👩‍🏫 Substitute Teacher</button>
+    <div class="sub-box" id="subBox">
+      <input type="password" id="subPass" placeholder="Password" autocomplete="off">
+      <button id="subGo">Go</button>
+      <div class="sub-msg" id="subMsg"></div>
+    </div>
     <h1>⭐ Ms. Ana's CS Games ⭐</h1>
     <p>Pick a game and have fun!</p>
   </header>
@@ -122,6 +154,28 @@
   <footer>Jefferson Elementary · Computer Science</footer>
 
   <script>
+    // 🔒 Substitute Teacher link. The password is stored only as a hash.
+    const SUB_HASH = "5c1148626894d22af80b85897dda22e0c5815fdf2f721e56c310a547ad07e29c";
+    const SUB_FOLDER = "Substitute%20Teacher/";
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    document.getElementById("subBtn").onclick = () => {
+      document.getElementById("subBox").classList.toggle("open");
+      document.getElementById("subPass").focus();
+    };
+    async function checkSub() {
+      const input = document.getElementById("subPass");
+      if (await sha256(input.value) === SUB_HASH) {
+        location.href = SUB_FOLDER;
+      } else {
+        document.getElementById("subMsg").textContent = "Wrong password";
+        input.value = "";
+      }
+    }
+    document.getElementById("subGo").onclick = checkSub;
+    document.getElementById("subPass").onkeydown = e => { if (e.key === "Enter") checkSub(); };
     // ✏️ To add a game: copy a line and change the title, file, and icon.
     // "file" must match the game's file name in your repository.
     // ⭐ Big button at the top. Change the title, or use "" for none.
