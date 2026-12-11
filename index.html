@@ -124,7 +124,7 @@
 <body>
 
   <header>
-    <h1>⭐ Ms. Ana's CS Games ⭐</h1>
+    <h1><span id="teacher-star">⭐</span> Ms. Ana's CS Games ⭐</h1>
     <p>Pick a game and have fun!</p>
   </header>
 
@@ -136,12 +136,12 @@
     // ✏️ To add a game: copy a line and change the title, file, and icon.
     // "file" must match the game's file name in your repository.
     // ⭐ Big button at the top. Change the title, or use "" for none.
-    const FEATURED = "Christmas Blocks Builder";
+    const FEATURED = "";
 
     // 🔒 Lock all other games until Today's game is finished
     const LOCK_OTHERS = true;      // false = no locking
     const CLASS_STARTS = ["8:00", "10:30", "13:00"];  // when each class starts (24-hour time: 1 PM = 13:00)
-    const TEACHER_PIN = "Margo";    // hold the ⭐ title for 3 seconds, type this to unlock everything
+    const TEACHER_PIN = "2580";    // tap the left ⭐ in the title, type this to unlock everything
 
     const sections = [
 
@@ -244,19 +244,28 @@
     const loadedPeriod = periodStart();
     setInterval(() => { if (LOCK_OTHERS && featuredGame && periodStart() !== loadedPeriod) location.reload(); }, 60000);
 
-    // 🍎 Teacher unlock: hold the title for 3 seconds, then type the code
-    const pageTitle = document.querySelector("h1");
-    let holdTimer;
-    pageTitle.addEventListener("pointerdown", () => holdTimer = setTimeout(() => {
+    // 🍎 Teacher unlock: tap the left star, then type the code
+    document.getElementById("teacher-star").addEventListener("click", () => {
       if (prompt("Teacher code:") === TEACHER_PIN) {
         localStorage.setItem("msAnaTeacherUnlock", JSON.stringify({ time: Date.now() }));
         location.reload();
       }
-    }, 3000));
-    ["pointerup", "pointerleave"].forEach(ev => pageTitle.addEventListener(ev, () => clearTimeout(holdTimer)));
+    });
 
-    if (isLocked) main.insertAdjacentHTML("beforeend", '<p class="lock-note">🔒 Finish ' + FEATURED + ', then call Ms. Ana to unlock the others!</p>');
-    
+    // ⭐ Today's game: a big button at the top
+    sections.forEach(section => section.games.forEach(game => {
+      if (game.title !== FEATURED) return;
+      const box = document.createElement("section");
+      box.className = "featured";
+      box.innerHTML = `<h2 class="label">⭐ Today's game</h2>`;
+      const a = document.createElement("a");
+      a.className = "card big " + section.color;
+      a.href = game.file;
+      a.innerHTML = `<span class="icon">${game.icon}</span>${game.title}`;
+      box.appendChild(a);
+      if (isLocked) box.insertAdjacentHTML("beforeend", '<p class="lock-note">🔒 Finish this game, then call Ms. Ana to unlock the others!</p>');
+      main.appendChild(box);
+    }));
     sections.forEach(section => {
       const h2 = document.createElement("h2");
       h2.textContent = section.title;
