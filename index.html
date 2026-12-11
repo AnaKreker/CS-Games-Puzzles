@@ -233,7 +233,7 @@
     }
     // 🍎 Teacher unlock: tap the left star, then type the code
     document.getElementById("teacher-star").addEventListener("click", () => {
-      if (prompt("Teacher code:") === TEACHER_PIN) {
+      if ((prompt("Teacher code:") || "").trim().toLowerCase() === TEACHER_PIN.toLowerCase()) {
         localStorage.setItem("msAnaTeacherUnlock", JSON.stringify({ time: Date.now() }));
         location.reload();
       }
