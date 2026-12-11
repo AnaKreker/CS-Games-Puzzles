@@ -132,6 +132,7 @@
 
   <footer>Jefferson Elementary · Computer Science</footer>
 
+  <script src="class-timer.js"></script>
   <script>
     // ✏️ To add a game: copy a line and change the title, file, and icon.
     // "file" must match the game's file name in your repository.
@@ -140,8 +141,8 @@
 
     // 🔒 Lock all other games until Today's game is finished
     const LOCK_OTHERS = true;      // false = no locking
-    const CLASS_STARTS = ["12:15", "12:55", "1:35"];  // when each class starts (24-hour time: 1 PM = 13:00)
-    const TEACHER_PIN = "margo";    // tap the left ⭐ in the title, type this to unlock everything
+    // ⏰ Class times are set in class-timer.js
+    const TEACHER_PIN = "Margo";    // tap the left ⭐ in the title, type this to unlock everything
 
     const sections = [
 
@@ -150,7 +151,6 @@
        games: [
               { title: "Christmas Tree Decoration", file: "christmas-games/tree-decoration.html", icon: '<img src="christmas-tree-decoration-icon.svg" alt="" width="48" height="48">' },
               { title: "Christmas Blocks Builder", file: "christmas-games/christmas-block-builder.html", icon: '<img src="christmas-block-builder-icon.svg" alt="" width="48" height="48">' },
-              { title: "Christmas Gifts Resque", file: "christmas-games/christmas-gift-rescue.html", icon: '<img src="christmas-gift-rescue.svg" alt="" width="48" height="48">' },
               { title: "Santa's Maze", file: "christmas-games/santa-maze.html", icon: '<img src="santa-maze-icon.svg" alt="" width="48" height="48">' }
 
          ]
@@ -222,16 +222,6 @@
       try { const d = JSON.parse(localStorage.getItem(key)); if (d && (!page || d.page === page)) return d.time; } catch (e) {}
       return 0;
     }
-    function periodStart() {
-      const now = new Date();
-      let start = new Date(now); start.setHours(0, 0, 0, 0);
-      CLASS_STARTS.forEach(time => {
-        const [h, m] = time.split(":").map(Number);
-        const s = new Date(now); s.setHours(h, m, 0, 0);
-        if (s <= now && s > start) start = s;
-      });
-      return start.getTime();
-    }
     const fresh = t => t >= periodStart();
     const isLocked = LOCK_OTHERS && featuredGame && !fresh(readTime("msAnaTeacherUnlock"));
     function lockCard(a) {
@@ -241,10 +231,6 @@
       a.title = "Finish Today's game first!";
       a.addEventListener("click", () => { a.classList.remove("shake"); void a.offsetWidth; a.classList.add("shake"); });
     }
-    // 🔄 When the next class starts, refresh the page so it locks again by itself
-    const loadedPeriod = periodStart();
-    setInterval(() => { if (LOCK_OTHERS && featuredGame && periodStart() !== loadedPeriod) location.reload(); }, 60000);
-
     // 🍎 Teacher unlock: tap the left star, then type the code
     document.getElementById("teacher-star").addEventListener("click", () => {
       if (prompt("Teacher code:") === TEACHER_PIN) {
