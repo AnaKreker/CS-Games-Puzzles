@@ -78,19 +78,14 @@ h1 .dash{padding:2px 10px;white-space:nowrap}
    
 @media (max-width:1100px){header{flex-wrap:wrap}}
    
-   /* ---- Long Home Button: press and hold to leave the game ---- */
+   /* ---- Home button ---- */
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
-.home{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;
-  font-size:17px;line-height:1;text-decoration:none;color:#2B2D42;background:#36CEDC;border:3px solid #2B2D42;border-radius:999px;
-  padding:8px 16px 8px 12px;box-shadow:0 4px 0 #2B2D42;touch-action:none;user-select:none;-webkit-user-select:none;
-  -webkit-touch-callout:none;white-space:nowrap}
-.home svg,.home .txt{position:relative;z-index:1}
-.home .fill{position:absolute;inset:0;background:#FFEA56;transform:scaleX(0);transform-origin:left;z-index:0}
-.home.holding{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
-.home.holding .fill{transform:scaleX(1);transition:transform var(--hold,1.2s) linear}
+.home{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1;
+  text-decoration:none;color:#2B2D42;background:#36CEDC;border:3px solid #2B2D42;border-radius:999px;padding:8px 16px 8px 12px;
+  box-shadow:0 4px 0 #2B2D42;touch-action:manipulation;white-space:nowrap}
+.home:hover{background:#5ADAE5}
+.home:active{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
 .home:focus-visible{outline:3px solid #FF9F1C;outline-offset:3px}
-.home.nudge{animation:nudge .45s ease}
-@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 @media (max-width:760px){main{grid-template-columns:1fr}}
 
 .say{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.6vw,26px);min-height:2.6em;
@@ -193,10 +188,9 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
 <div class="wrap">
   <header>
     <div class="brand">
-      <a class="home hold" id="home" href="../index.html" aria-label="Home: press and hold to go back to all games">
-        <span class="fill" aria-hidden="true"></span>
+      <a class="home" id="home" href="../index.html" aria-label="Back to all games">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
-        <span class="txt">Home</span>
+        <span>Home</span>
       </a>
       <h1><span class="dash">Robot to the Snack</span></h1>
     </div>
@@ -348,20 +342,6 @@ const WORLDS=[
 const LEVELS=WORLDS.flatMap((W,w)=>W.boards.map((b,i)=>({r:b.r,a:b.a,rocks:b.o,w,n:i+1})));
 const $=id=>document.getElementById(id);
 
-/* Long Home Button: kids must hold it 1.2 seconds, so a quick tap can't leave the game */
-(function(){
-  const h=$("home"),HOLD=1200;let t=null;
-  h.style.setProperty("--hold",HOLD+"ms");
-  const start=e=>{if(e.button>0)return;e.preventDefault();clearTimeout(t);h.classList.add("holding");
-    $("msg").textContent="Keep holding to go Home…";t=setTimeout(()=>{location.href=h.href;},HOLD);};
-  const stop=()=>{if(!h.classList.contains("holding"))return;clearTimeout(t);h.classList.remove("holding");};
-  h.addEventListener("pointerdown",start);
-  ["pointerup","pointerleave","pointercancel"].forEach(ev=>h.addEventListener(ev,stop));
-  h.addEventListener("click",e=>{e.preventDefault();if(!h.classList.contains("holding")){h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");$("msg").textContent="Press and hold Home to leave the game.";}});
-  h.addEventListener("contextmenu",e=>e.preventDefault());
-  h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.stopPropagation();start(e);}});
-  h.addEventListener("keyup",e=>{if(e.key==="Enter"||e.key===" ")stop();});
-})();
    const S={level:0,program:[],running:false,done:{},mode:"plan",dots:false,voice:true,sound:true,pos:null,won:false};
 let robotEl,appleEl,obsEls={};
 
