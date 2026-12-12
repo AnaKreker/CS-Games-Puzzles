@@ -1,0 +1,397 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Animal Jigsaw</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<style>
+/* Layout: heading, level buttons, one play area. Wide screens: picture board left, loose pieces right. Narrow: board on top, loose pieces below. */
+:root{
+  --bg:#FFFDF7; --fg:#2B2D42; --muted:#5A5E7A; --surface:#FFFFFF; --line:#E4DFD0;
+  --accent:#2EC4B6; --on-accent:#16303A; --blue:#4D96FF; --orange:#B86A00;
+  --board-bg:#E6F7F5; --board-ring:#BFEDE8; --dash:#8FD6CF; --tray-bg:#EEF3FF;
+  --display:'Fredoka',system-ui,sans-serif; --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C1E2E; --fg:#FFFDF7; --muted:#B8BBD0; --surface:#272A3F; --line:#3A3E5A;
+    --accent:#2EC4B6; --on-accent:#10242B; --blue:#7DB0FF; --orange:#FF9F1C;
+    --board-bg:#1E3A3B; --board-ring:#2C6460; --dash:#3F8681; --tray-bg:#232842;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C1E2E; --fg:#FFFDF7; --muted:#B8BBD0; --surface:#272A3F; --line:#3A3E5A;
+  --accent:#2EC4B6; --on-accent:#10242B; --blue:#7DB0FF; --orange:#FF9F1C;
+  --board-bg:#1E3A3B; --board-ring:#2C6460; --dash:#3F8681; --tray-bg:#232842;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:14px 12px;
+}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0;text-wrap:balance}
+.lead{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.seg,.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{
+  font:inherit;min-height:44px;padding:8px 16px;border-radius:12px;
+  border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;
+}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:bold}
+.animals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.animals button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:78px;min-height:64px;padding:4px 2px;
+  font-family:var(--display);font-weight:600;font-size:14px;line-height:1.1;border-width:3px}
+.animals .ic{font-size:28px;line-height:1;height:30px;display:flex;align-items:center}
+.animals .ic img{width:30px;height:30px;object-fit:contain}
+.animals button[aria-pressed="true"]{background:#FF9F1C;border-color:#2B2D42;color:#2B2D42}
+.controls{margin:10px 0 6px}
+.lead{font-size:15px;max-width:none;margin-top:8px}
+.credit{margin-top:8px}
+.msg{margin:0 0 8px;min-height:1.5em;font-weight:bold}
+
+.play{position:relative;width:100%;overflow-x:clip}
+.board{position:absolute;z-index:0;border-radius:6px;background:var(--board-bg);box-shadow:0 0 0 3px var(--board-ring);overflow:hidden}
+.ghost{position:absolute;inset:0;background-image:var(--photo);background-repeat:no-repeat;opacity:.3;transition:opacity .2s}
+.play[data-hint="off"] .ghost{opacity:0}
+.cell{position:absolute;border:1.5px dashed var(--dash)}
+.tray{position:absolute;z-index:0;border-radius:12px;background:var(--tray-bg)}
+.piece{
+  position:absolute;pointer-events:none;
+  filter:drop-shadow(0 3px 3px rgba(20,22,40,.30));
+  transition:left .16s ease,top .16s ease,transform .12s ease;
+}
+.piece.drag{transition:none;transform:scale(1.05);filter:drop-shadow(0 9px 8px rgba(20,22,40,.35))}
+.piece.locked{filter:none}
+.clip{position:absolute;inset:0;pointer-events:auto;cursor:grab;touch-action:none;background-image:var(--photo);background-repeat:no-repeat}
+.piece.drag .clip{cursor:grabbing}
+.piece.locked .clip{pointer-events:none;cursor:default}
+.clip svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.whole{position:absolute;z-index:3;pointer-events:none;border-radius:6px;opacity:0;transition:opacity .7s ease;background-image:var(--photo);background-repeat:no-repeat}
+.play.done .whole{opacity:1}
+.play.done .clip svg{opacity:0}
+.play .fact.in-tray{position:absolute;z-index:5;margin:0;max-width:none;overflow:auto;display:flex;flex-direction:column;justify-content:center;font-size:clamp(17px,2.2vw,22px)}
+.fact{margin:16px 0 0;padding:14px 18px;border-radius:12px;background:var(--fact-bg);border:2px solid var(--fact-line);max-width:60ch;font-size:20px;line-height:1.45}
+#hint{background:var(--hint-bg);border-color:var(--hint-line)}
+#again{background:var(--again-bg);border-color:var(--again-line)}
+#hint,#again{border-width:3px;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+#hint:hover{background:var(--hint-hover);border-color:var(--hint-strong)}
+#again:hover{background:var(--again-hover);border-color:var(--again-strong)}
+#hint:hover,#again:hover{transform:translateY(-3px) scale(1.07);box-shadow:0 6px 0 var(--btn-shadow)}
+#hint:active,#again:active{transform:translateY(1px) scale(.97);box-shadow:none}
+@media (prefers-reduced-motion: reduce){#hint:hover,#again:hover,#hint:active,#again:active{transform:none}}
+.fact b{display:block;margin:0 0 6px;font-family:var(--display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;color:var(--orange)}
+:root{--fact-bg:#E6F6DF;--fact-line:#BFE3B0;--hint-bg:#DDF4D0;--hint-line:#9FD98A;--again-bg:#FFF2BF;--again-line:#FFD23F;--hint-hover:#A6E28C;--hint-strong:#2E9E55;--again-hover:#FFD23F;--again-strong:#D99A00;--btn-shadow:rgba(43,45,66,.22)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fact-bg:#1F3326;--fact-line:#35573E;--hint-bg:#24402B;--hint-line:#3DB86A;--again-bg:#3E3619;--again-line:#C9A21A;--hint-hover:#2F6A3C;--hint-strong:#6FD68F;--again-hover:#6B5A14;--again-strong:#FFD23F;--btn-shadow:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--fact-bg:#1F3326;--fact-line:#35573E;--hint-bg:#24402B;--hint-line:#3DB86A;--again-bg:#3E3619;--again-line:#C9A21A;--hint-hover:#2F6A3C;--hint-strong:#6FD68F;--again-hover:#6B5A14;--again-strong:#FFD23F;--btn-shadow:rgba(0,0,0,.45)}
+.credit{margin:18px 0 0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .piece,.clip svg,.whole,.ghost{transition:none}
+  .piece.drag{transform:none}
+}
+
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1;
+  text-decoration:none;color:#2B2D42;background:#36CEDC;border:3px solid #2B2D42;border-radius:999px;padding:9px 18px 9px 14px;
+  box-shadow:0 4px 0 #2B2D42;touch-action:manipulation;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.home:hover{background:#5ADAE5;transform:translateY(-3px) scale(1.07);box-shadow:0 7px 0 #2B2D42}
+.home:active{transform:translateY(3px);box-shadow:0 1px 0 #2B2D42}
+.home:focus-visible{outline:3px solid #FF9F1C;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.home:hover,.home:active{transform:none}}
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="brand">
+      <a class="home" href="../index.html" aria-label="Back to all games">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg>
+        <span>Home</span>
+      </a>
+      <h1>Animal jigsaw</h1>
+    </div>
+    <div class="animals" role="group" aria-label="Choose an animal">
+      <button type="button" data-a="monkey" aria-pressed="false"><span class="ic" aria-hidden="true">🐒</span>Monkey</button>
+      <button type="button" data-a="lion-cub" aria-pressed="false"><span class="ic" aria-hidden="true">🦁</span>Lion Cub</button>
+      <button type="button" data-a="lemur" aria-pressed="false"><span class="ic" aria-hidden="true"><img src="../lemur-transparent-icon.png" alt=""></span>Lemur</button>
+      <button type="button" data-a="orangutan" aria-pressed="false"><span class="ic" aria-hidden="true">🦧</span>Orangutan</button>
+      <button type="button" data-a="giraffe" aria-pressed="false"><span class="ic" aria-hidden="true">🦒</span>Giraffe</button>
+      <button type="button" data-a="zebra" aria-pressed="false"><span class="ic" aria-hidden="true">🦓</span>Zebra</button>
+      <button type="button" data-a="elephant" aria-pressed="false"><span class="ic" aria-hidden="true">🐘</span>Elephant</button>
+      <button type="button" data-a="kangaroo" aria-pressed="false"><span class="ic" aria-hidden="true">🦘</span>Kangaroo</button>
+      <button type="button" data-a="warthog" aria-pressed="false"><span class="ic" aria-hidden="true">🐗</span>Warthog</button>
+      <button type="button" data-a="tiger" aria-pressed="false"><span class="ic" aria-hidden="true">🐯</span>Tiger</button>
+    </div>
+    <p class="lead">Press and hold a piece, drag it onto the picture, then let go. It clicks into place when it fits.</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Number of pieces">
+      <button type="button" data-n="4" aria-pressed="true">4 pieces</button>
+      <button type="button" data-n="6" aria-pressed="false">6 pieces</button>
+      <button type="button" data-n="12" aria-pressed="false">12 pieces</button>
+    </div>
+    <div class="acts">
+      <button type="button" id="hint" aria-pressed="true">Hint: on</button>
+      <button type="button" id="again">Start over</button>
+    </div>
+  </div>
+
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <div id="play" class="play" data-hint="on"></div>
+  <p id="fact" class="fact" hidden><b>Fun fact</b><span id="factText"></span></p>
+  <p class="credit" id="credit"></p>
+</main>
+
+<script>
+(function(){
+'use strict';
+var ANIMALS=[
+  {"id": "monkey", "name": "Monkey", "photo": "photos/monkey.jpg", "iw": 800, "ih": 1200, "fx": 0.42, "fy": 0.52, "fact": "This is a squirrel monkey. Squirrel monkeys live in rainforests in Central and South America, and they use their long tails for balance when they climb.", "credit": "Photo by Moonda Galery on Pexels.","levels":{"4":[2,2],"6":[2,3],"12":[3,4]}},
+  {"id": "lion-cub", "name": "Lion Cub", "photo": "photos/lion-cub.jpg", "iw": 1200, "ih": 900, "fx": 0.43, "fy": 0.47, "fact": "Lion cubs are born with spots on their fur that help them hide in the grass. The spots slowly fade as they grow up. Lions are the only big cats that live together in family groups called prides.", "credit": "Photo by Gal Shapira on Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "lemur", "name": "Lemur", "photo": "photos/lemur.jpg", "iw": 1200, "ih": 800, "fx": 0.56, "fy": 0.42, "fact": "This is a ring-tailed lemur. Lemurs live only on the island of Madagascar, and ring-tailed lemurs hold their long striped tails up high like a flag so their group can follow them.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "orangutan", "name": "Orangutan", "photo": "photos/orangutan.jpg", "iw": 1200, "ih": 900, "fx": 0.53, "fy": 0.45, "fact": "This is a mother orangutan and her baby. Orangutan babies stay with their moms for about seven or eight years while they learn which plants to eat. Orangutans spend most of their lives up in the trees.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "giraffe", "name": "Giraffe", "photo": "photos/giraffe.jpg", "iw": 1200, "ih": 800, "fx": 0.5, "fy": 0.42, "fact": "Giraffes are the tallest animals on Earth. The furry bumps on top of their heads are called ossicones, and their dark purple tongues are about as long as your arm!", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "zebra", "name": "Zebra", "photo": "photos/zebra.jpg", "iw": 1200, "ih": 801, "fx": 0.56, "fy": 0.45, "fact": "Every zebra has its own stripe pattern, just like your fingerprint. No two zebras look exactly the same! Zebras live together in groups called herds.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "elephant", "name": "Elephant", "photo": "photos/elephant.jpg", "iw": 1200, "ih": 900, "fx": 0.55, "fy": 0.52, "fact": "Elephants spray mud and dust on their backs to protect their skin from the sun and bugs, like sunscreen! An elephant trunk has no bones, but it has thousands and thousands of muscles.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "kangaroo", "name": "Kangaroo", "photo": "photos/kangaroo.jpg", "iw": 800, "ih": 1200, "fx": 0.55, "fy": 0.55, "fact": "A baby kangaroo is called a joey. When it is born it is only about as big as a jellybean, and it grows up inside its mom's pouch.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[2,3],"12":[3,4]}},
+  {"id": "warthog", "name": "Warthog", "photo": "photos/warthog.jpg", "iw": 1200, "ih": 800, "fx": 0.55, "fy": 0.5, "fact": "This is a mom warthog and her baby. Warthogs kneel down on their front knees to eat grass, and little birds ride on their backs to eat the bugs in their fur.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}},
+  {"id": "tiger", "name": "Tiger", "photo": "photos/tiger.jpg", "iw": 1200, "ih": 960, "fx": 0.5, "fy": 0.5, "fact": "Tigers are the biggest wild cats in the world. Unlike most cats, tigers love water and are great swimmers! Their stripes help them hide in tall grass and shadows.", "credit": "Photo from Pexels.","levels":{"4":[2,2],"6":[3,2],"12":[4,3]}}
+];
+var IW, IH, FX, FY, TOP=10, GAP=24, LEVELS, cur=null;
+var play=document.getElementById('play'), msg=document.getElementById('msg'), fact=document.getElementById('fact');
+var level=4, z=10, pieces=[], placed=0, total=0, W=0, H=0, s=0, pad=0, bs=0, drag=null, lastW=0;
+var board={x:0,y:0,w:0,h:0};
+var hArr=[], vArr=[];
+
+
+function mk(tag,cls,css){
+  var el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(css) for(var k in css) el.style[k]=css[k]+'px';
+  return el;
+}
+
+function edge(A,B,n,d){
+  if(!d) return 'L'+B[0]+' '+B[1]+' ';
+  var ex=(B[0]-A[0])/s, ey=(B[1]-A[1])/s;
+  function P(u,v){
+    return (A[0]+ex*u*s+n[0]*v*s*d).toFixed(1)+' '+(A[1]+ey*u*s+n[1]*v*s*d).toFixed(1);
+  }
+  return 'L'+P(.40,0)+' C'+P(.40,.06)+' '+P(.42,.06)+' '+P(.42,.10)
+    +' C'+P(.42,.13)+' '+P(.32,.12)+' '+P(.32,.18)
+    +' C'+P(.32,.25)+' '+P(.42,.28)+' '+P(.5,.28)
+    +' C'+P(.58,.28)+' '+P(.68,.25)+' '+P(.68,.18)
+    +' C'+P(.68,.12)+' '+P(.58,.13)+' '+P(.58,.10)
+    +' C'+P(.58,.06)+' '+P(.60,.06)+' '+P(.60,0)
+    +' L'+P(1,0)+' ';
+}
+
+function piecePath(r,c,rows,cols){
+  var x0=pad,y0=pad,x1=pad+s,y1=pad+s;
+  var top=r?-hArr[r-1][c]:0;
+  var bottom=r<rows-1?hArr[r][c]:0;
+  var left=c?-vArr[r][c-1]:0;
+  var right=c<cols-1?vArr[r][c]:0;
+  return 'M'+x0+' '+y0+' '
+    +edge([x0,y0],[x1,y0],[0,-1],top)
+    +edge([x1,y0],[x1,y1],[1,0],right)
+    +edge([x1,y1],[x0,y1],[0,1],bottom)
+    +edge([x0,y1],[x0,y0],[-1,0],left)+'Z';
+}
+
+function sign(){ return Math.random()<.5?1:-1; }
+
+function setup(){
+  play.innerHTML=''; play.classList.remove('done'); fact.hidden=true; fact.classList.remove('in-tray'); fact.removeAttribute('style'); play.parentNode.insertBefore(fact,play.nextSibling);
+  drag=null; placed=0; pieces=[];
+  W=Math.floor(play.clientWidth)||320; lastW=W;
+  var lv=LEVELS[level], cols=lv[0], rows=lv[1];
+  total=cols*rows;
+  var side=W>=640;
+  var room=Math.floor(window.innerHeight-(play.getBoundingClientRect().top+window.scrollY)-14);
+  var maxH=side?Math.max(200,Math.min(440,room-2*TOP-40)):300, maxW=side?Math.floor(W*.48):Math.min(W,340);
+  s=Math.floor(Math.min(maxW/cols,maxH/rows));
+  var Bw=s*cols, Bh=s*rows;
+  pad=Math.round(s*.28)+3; bs=s+2*pad;
+
+  var bx,by=TOP,tx,ty,tw,th;
+  if(side){ bx=0; tx=Bw+GAP; ty=TOP; tw=W-tx; th=Bh; }
+  else { bx=Math.round((W-Bw)/2); tx=0; ty=TOP+Bh+22; tw=W; th=0; }
+  board={x:bx,y:by,w:Bw,h:Bh};
+
+  var inner=tw-16;
+  var colsT=Math.max(1,Math.min(total,Math.floor(inner/(s*.85))));
+  var rowsT=Math.ceil(total/colsT);
+  var stepX=colsT>1?(inner-s)/(colsT-1):0;
+  var x0=colsT>1?8:(tw-s)/2;
+  var stepY,y0;
+  if(side){
+    stepY=rowsT>1?Math.min(s*.95,(th-s-16)/(rowsT-1)):0;
+    y0=rowsT>1?8:(th-s)/2;
+  } else {
+    stepY=s*.88; y0=8;
+    th=Math.round((rowsT-1)*stepY+s+16);
+  }
+  H=side?(TOP*2+Math.max(Bh,th)):(ty+th+TOP);
+  play.style.height=H+'px';
+  fact.box={x:tx,y:ty,w:tw,h:th};
+
+  var sc=Math.max(Bw/IW,Bh/IH), iw=IW*sc, ih=IH*sc;
+  var ox=Math.min(0,Math.max(Bw-iw,Bw/2-FX*iw));
+  var oy=Math.min(0,Math.max(Bh-ih,Bh/2-FY*ih));
+  var bgSize=iw+'px '+ih+'px';
+
+  // board with faded hint picture and dashed cells
+  var bd=mk('div','board',{left:bx,top:by,width:Bw,height:Bh});
+  var ghost=mk('div','ghost');
+  ghost.style.backgroundSize=bgSize; ghost.style.backgroundPosition=ox+'px '+oy+'px';
+  bd.appendChild(ghost);
+  for(var rr=0;rr<rows;rr++) for(var cc=0;cc<cols;cc++){
+    bd.appendChild(mk('div','cell',{left:cc*s,top:rr*s,width:s,height:s}));
+  }
+  play.appendChild(bd);
+  play.appendChild(mk('div','tray',{left:tx,top:ty,width:tw,height:th}));
+
+  var whole=mk('div','whole',{left:bx,top:by,width:Bw,height:Bh});
+  whole.style.backgroundSize=bgSize; whole.style.backgroundPosition=ox+'px '+oy+'px';
+  play.appendChild(whole);
+
+  // random knob directions shared between neighbours
+  hArr=[]; vArr=[];
+  for(var r=0;r<rows;r++){
+    hArr.push([]); vArr.push([]);
+    for(var c=0;c<cols;c++){ hArr[r].push(sign()); vArr[r].push(sign()); }
+  }
+
+  var order=[];
+  for(var i=0;i<total;i++) order.push(i);
+  for(var j=order.length-1;j>0;j--){
+    var k=Math.floor(Math.random()*(j+1)), tmp=order[j]; order[j]=order[k]; order[k]=tmp;
+  }
+
+  order.forEach(function(idx,slot){
+    var r=Math.floor(idx/cols), c=idx%cols;
+    var d=piecePath(r,c,rows,cols);
+    var el=mk('div','piece',{width:bs,height:bs});
+    var clip=mk('div','clip');
+    clip.style.clipPath="path('"+d+"')";
+    clip.style.backgroundSize=bgSize;
+    clip.style.backgroundPosition=(ox-c*s+pad)+'px '+(oy-r*s+pad)+'px';
+    clip.innerHTML='<svg viewBox="0 0 '+bs+' '+bs+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4" stroke-linejoin="round"/></svg>';
+    el.appendChild(clip);
+    var col=slot%colsT, row=Math.floor(slot/colsT);
+    var jx=Math.round((Math.random()-.5)*s*.08), jy=Math.round((Math.random()-.5)*s*.08);
+    var p={r:r,c:c,el:el,locked:false,
+      tx:bx+c*s-pad, ty:by+r*s-pad,
+      x:tx+x0+col*stepX-pad+jx, y:ty+y0+row*stepY-pad+jy};
+    el.style.left=p.x+'px'; el.style.top=p.y+'px'; el.style.zIndex=10+slot;
+    pieces.push(p);
+    wire(clip,p);
+    play.appendChild(el);
+  });
+
+  msg.textContent='0 of '+total+' pieces placed. Drag a piece onto the picture.';
+}
+
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+
+function wire(clip,p){
+  clip.addEventListener('pointerdown',function(e){
+    if(p.locked||drag) return;
+    e.preventDefault();
+    try{ clip.setPointerCapture(e.pointerId); }catch(err){}
+    var pr=play.getBoundingClientRect();
+    drag={p:p,id:e.pointerId,ox:e.clientX-pr.left-p.x,oy:e.clientY-pr.top-p.y};
+    p.el.classList.add('drag');
+    p.el.style.zIndex=++z;
+    msg.textContent='Drag it to where it fits on the picture.';
+  });
+  clip.addEventListener('pointermove',function(e){
+    if(!drag||drag.p!==p||e.pointerId!==drag.id) return;
+    var pr=play.getBoundingClientRect();
+    p.x=clamp(e.clientX-pr.left-drag.ox,-pad,W-bs+pad);
+    p.y=clamp(e.clientY-pr.top-drag.oy,-pad,H-bs+pad);
+    p.el.style.left=p.x+'px'; p.el.style.top=p.y+'px';
+  });
+  function up(e){
+    if(!drag||drag.p!==p||e.pointerId!==drag.id) return;
+    drag=null;
+    p.el.classList.remove('drag');
+    if(Math.hypot(p.x-p.tx,p.y-p.ty)<s*.45){ lock(p); return; }
+    var cx=p.x+bs/2, cy=p.y+bs/2;
+    if(cx>board.x&&cx<board.x+board.w&&cy>board.y&&cy<board.y+board.h){
+      msg.textContent='Not quite. Look at the faded picture and try another spot.';
+    } else {
+      msg.textContent=placed+' of '+total+' pieces placed.';
+    }
+  }
+  clip.addEventListener('pointerup',up);
+  clip.addEventListener('pointercancel',up);
+}
+
+function lock(p){
+  p.x=p.tx; p.y=p.ty;
+  p.el.style.left=p.x+'px'; p.el.style.top=p.y+'px';
+  p.el.classList.add('locked');
+  p.el.style.zIndex=2;
+  p.locked=true; placed++;
+  if(placed===total){
+    play.classList.add('done');
+    msg.textContent='You did it! The whole picture is back together.';
+    var b=fact.box; fact.classList.add('in-tray'); fact.style.left=b.x+'px'; fact.style.top=b.y+'px'; fact.style.width=b.w+'px'; fact.style.height=b.h+'px'; play.appendChild(fact); fact.hidden=false;
+  } else {
+    msg.textContent='Nice! '+placed+' of '+total+' pieces placed.';
+  }
+}
+
+// level buttons
+Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
+  b.addEventListener('click',function(){
+    level=+b.getAttribute('data-n');
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(o){
+      o.setAttribute('aria-pressed',o===b?'true':'false');
+    });
+    setup();
+  });
+});
+document.getElementById('again').addEventListener('click',setup);
+var hintBtn=document.getElementById('hint');
+hintBtn.addEventListener('click',function(){
+  var on=play.getAttribute('data-hint')!=='on';
+  play.setAttribute('data-hint',on?'on':'off');
+  hintBtn.setAttribute('aria-pressed',on?'true':'false');
+  hintBtn.textContent='Hint: '+(on?'on':'off');
+});
+
+var credit=document.getElementById('credit'), factText=document.getElementById('factText');
+var aBtns=document.querySelectorAll('.animals button');
+function choose(id){
+  var a=ANIMALS.filter(function(x){return x.id===id;})[0]||ANIMALS[0];
+  cur=a; IW=a.iw; IH=a.ih; FX=a.fx; FY=a.fy; LEVELS=a.levels;
+  Array.prototype.forEach.call(aBtns,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-a')===a.id?'true':'false'); });
+  factText.textContent=a.fact; credit.textContent=a.credit;
+  try{ history.replaceState(null,'','#'+a.id); }catch(e){}
+  play.innerHTML=''; fact.hidden=true; msg.textContent='Loading the '+a.name.toLowerCase()+' picture...';
+  var img=new Image();
+  img.onload=function(){ if(cur!==a) return; document.documentElement.style.setProperty('--photo','url("'+a.photo+'")'); setup(); };
+  img.onerror=function(){ if(cur===a) msg.textContent='The picture did not load. Check the internet and try again.'; };
+  img.src=a.photo;
+}
+Array.prototype.forEach.call(aBtns,function(b){ b.addEventListener('click',function(){ choose(b.getAttribute('data-a')); }); });
+choose(location.hash.slice(1));
+if(window.ResizeObserver){
+  new ResizeObserver(function(){
+    var w=Math.floor(play.clientWidth);
+    if(Math.abs(w-lastW)>2 && !drag && cur) setup();
+  }).observe(play);
+}
+})();
+</script>
+
+
+</body></html>
