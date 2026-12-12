@@ -167,7 +167,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;hei
       </div>
     </div>
     <button type="button" class="tool restart" id="restart"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Start over</button>
-    <button type="button" class="tool snd" id="sound" aria-pressed="false" aria-label="Sound off" title="Sound off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="tool snd" id="sound" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -320,7 +320,7 @@ document.querySelectorAll('[data-add]').forEach(b=>{const t=b.dataset.add;b.inne
 $('addloop').innerHTML=ICON.loop+'Repeat';
 
 /* ---------- state ---------- */
-let lvl=0, prog=[], openId=null, nid=1, sim, running=false, runId=0, exec=null, sound=false;
+let lvl=0, prog=[], openId=null, nid=1, sim, running=false, runId=0, exec=null, sound=true;
 let names={drv:'',nav:''}, kid={noSound:false,noNames:false};
 
 let solved=[];try{solved=JSON.parse(localStorage.getItem('alohaLeiSolved')||'[]')}catch(_){}
@@ -515,5 +515,82 @@ applyKid();
 loadLevel(0);
 }
 </script>
+<script src="../class-timer.js"></script>
+<!-- ===== Level 1 tips (guided tour) ===== -->
+<style>
+.tipring{position:fixed;z-index:40;pointer-events:none;border:4px solid #FF9F1C;border-radius:16px;
+  box-shadow:0 0 0 9999px rgba(43,45,66,.30);animation:tippulse 1.1s ease-in-out infinite;transition:all .25s}
+@keyframes tippulse{50%{border-color:#FFEA56;outline:6px solid rgba(255,159,28,.35)}}
+.tipbox{position:fixed;z-index:41;width:300px;background:#FFFDF7;border:3px solid #2B2D42;border-radius:16px;box-shadow:0 4px 0 #2B2D42;
+  padding:12px 14px;font-family:"Fredoka",Arial,sans-serif;color:#2B2D42;transition:left .25s,top .25s}
+.tipbox .tt{font-weight:600;font-size:19px;line-height:1.3;margin:0}
+.tipbox .tt b{color:#C25E00}
+.tipbox .tn{font-weight:500;font-size:13px;color:#6B5B45;margin:0 0 4px}
+.tipbox .tb{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}
+.tipbox .tb button{font-size:15px;padding:5px 14px}
+.tipbox .skip{background:none;border:0;box-shadow:none;color:#6B5B45;text-decoration:underline;padding:5px 4px}
+.tipbox.oops{background:#FFE2BD}
+@media (prefers-reduced-motion:reduce){.tipring{animation:none}}
+</style>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const WANT=['down','pick','right','put','right','put','right','put'];
+  const STEPS=[
+    {sel:'.goal',info:true,text:'This is your goal: a lei with <b>3 flowers</b>.'},
+    {sel:'#board',info:true,text:'Robo puts <b>1 flower</b> on each dashed circle.'},
+    {sel:'[data-add=down]',need:1,text:'Robo is above the basket. Click the <b>Down arrow</b>.'},
+    {sel:'[data-add=pick]',need:2,text:'The arrow is in your program! Now click <b>Pick up</b> to take the flowers.'},
+    {sel:'[data-add=right]',need:3,text:'Click the <b>Right arrow</b> to move to the first circle.'},
+    {sel:'[data-add=put]',need:4,text:'Click <b>Drop off</b> to put one flower down.'},
+    {sel:'.controls',need:8,text:'Do it 2 more times: <b>Right arrow</b>, then <b>Drop off</b>.'},
+    {sel:'#run',run:true,text:'Your program is ready! Click <b>Run</b> and watch Robo.'}
+  ];
+  let on=false, info=0, ring, box;
+  const level1=()=>{const b=$('.levels [aria-pressed="true"]');return b&&b.dataset.l==='0'};
+  const prog=()=>[...document.querySelectorAll('#prog .tok, #prog .loop')].filter(e=>!e.parentElement.closest('.loop')||e.classList.contains('loop'))
+    .map(e=>e.classList.contains('loop')?'loop':(e.className.match(/t-(\w+)/)||[])[1]);
+  function stop(){on=false;ring?.remove();box?.remove();ring=box=null}
+  function start(){stop();on=true;info=0;
+    ring=document.createElement('div');ring.className='tipring';
+    box=document.createElement('div');box.className='tipbox';box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
+    document.body.append(ring,box);draw()}
+  function current(){
+    if(info<2)return {s:STEPS[info],i:info};
+    const p=prog(),ok=p.every((t,i)=>t===WANT[i])&&p.length<=WANT.length;
+    if(!ok)return {s:{sel:'#back1',oops:true,text:"Oops! That's not the glowing button. Click <b>Delete</b>, then try again."},i:-1};
+    for(let i=2;i<7;i++)if(p.length<STEPS[i].need)return {s:STEPS[i],i};
+    return {s:STEPS[7],i:7};
+  }
+  function draw(){
+    if(!on)return;const {s,i}=current(),t=$(s.sel);if(!t)return;
+    box.className='tipbox'+(s.oops?' oops':'');
+    box.innerHTML=`${i>=0?`<p class="tn">Tip ${i+1} of ${STEPS.length}</p>`:''}<p class="tt">${s.text}</p>
+      <div class="tb"><button type="button" class="skip">Skip tips</button>${s.info?'<button type="button" class="nx" aria-pressed="true">Next</button>':''}</div>`;
+    box.querySelector('.skip').onclick=stop;
+    const nx=box.querySelector('.nx');if(nx){nx.onclick=()=>{info++;draw()};setTimeout(()=>nx.focus(),30)}
+    place(t);
+  }
+  function place(t){
+    const r=t.getBoundingClientRect(),p=6,W=innerWidth,H=innerHeight;
+    Object.assign(ring.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
+    const bw=box.offsetWidth,bh=box.offsetHeight,g=16;let x,y;
+    if(r.bottom+g+bh<H){y=r.bottom+g;x=r.left+r.width/2-bw/2}
+    else if(r.top-g-bh>0){y=r.top-g-bh;x=r.left+r.width/2-bw/2}
+    else if(r.right+g+bw<W){x=r.right+g;y=r.top+r.height/2-bh/2}
+    else{x=r.left-g-bw;y=r.top+r.height/2-bh/2}
+    box.style.left=Math.max(8,Math.min(W-bw-8,x))+'px';box.style.top=Math.max(8,Math.min(H-bh-8,y))+'px';
+  }
+  /* watch the program, the level buttons and the name pop-up */
+  new MutationObserver(()=>{if(on)draw()}).observe($('#prog'),{childList:true,subtree:true});
+  new MutationObserver(()=>{if(on&&!level1())stop()}).observe($('#levels'),{childList:true,subtree:true,attributes:true});
+  new MutationObserver(()=>{if(!$('#names').classList.contains('show')&&level1()&&!on)setTimeout(start,250)}).observe($('#names'),{attributes:true,attributeFilter:['class']});
+  document.addEventListener('click',e=>{if(on&&current().i===7&&e.target.closest('#run,#stepb'))stop()},true);
+  document.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape')stop();
+    else if(e.key==='Enter'&&current().i===7&&!e.target.closest('button,a,input'))stop()},true);
+  addEventListener('resize',()=>{if(on)draw()});
+}
+</script>
+<!-- ===== end of Level 1 tips ===== -->
 </body>
 </html>
