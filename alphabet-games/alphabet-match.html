@@ -66,8 +66,9 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 @keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
 .prompt.yay{animation:pop .45s}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.6vh,16px);width:min(900px,100%,calc((100vh - 190px) * 2.9))}
-@media (max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,calc((100vh - 190px) * 1.3))}}
+/* Memory: 3 rows of 4, sized so the bottom row never gets cut off */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vh,14px);width:min(640px,100%,calc((100vh - 205px) * 1.3))}
+.stage.mem{justify-content:flex-start}
 .mcard{aspect-ratio:1/1;border:4px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);cursor:pointer;padding:0;position:relative;background:transparent;perspective:600px}
 .mcard .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
 .mcard.open .in,.mcard.done .in{transform:rotateY(180deg)}
@@ -134,7 +135,7 @@ function startRound(){
   drawStars(0,ROUND); ask();
 }
 function ask(){
-  locked=false; const k=queue[q];
+  stage.classList.remove('mem'); locked=false; const k=queue[q];
   const others=shuffle(KEYS.filter(x=>x!==k)).slice(0,nChoices-1);
   const opts=shuffle([k,...others]);
   const showPic=mode==='p2l';
@@ -178,7 +179,7 @@ function finish(msg){
 // Memory: 6 letter cards + their 6 pictures, face down
 function startMemory(){
   const ks=shuffle(KEYS).slice(0,6); let found=0, open=[];
-  drawStars(0,6);
+  drawStars(0,6); stage.classList.add('mem');
   const cards=shuffle(ks.flatMap(k=>[{k,t:'letter'},{k,t:'pic'}]));
   stage.innerHTML=`<p class="ask">Flip two cards. Find each letter and its picture!</p>
     <div class="grid">${cards.map((c,i)=>`<button class="mcard" type="button" data-k="${c.k}" aria-label="Card ${i+1}"><div class="in"><div class="face back"><span>?</span></div><div class="face front"><img src="${c.t==='letter'?DATA[c.k].letter:DATA[c.k].pic}" alt="${c.t==='letter'?'Letter '+c.k:DATA[c.k].word}"></div></div></button>`).join('')}</div>`;
