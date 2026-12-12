@@ -26,36 +26,38 @@
 :root[data-theme="dark"]{
   --mat:#2E2620; --mat-line:#3A3028; --ink:#F6EBD9; --ink-soft:#CDB896;
   --chip:#3E342B; --accent:#FFB347; --star-off:#55473A; --back:#4B6FE8; --back-dot:#6787F0; color-scheme:dark}
-html,body{min-height:100%}
+html,body{height:100%}
 body{background:var(--mat);color:var(--ink);font-family:var(--body);
   background-image:repeating-linear-gradient(178deg,transparent 0 34px,var(--mat-line) 34px 37px,transparent 37px 71px);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px;box-sizing:border-box}
-main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;box-sizing:border-box;margin:0}
+/* Fits a short Dell Chromebook window: everything is sized from the window height */
+main{max-width:1100px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,14px)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,4.4vw,34px);margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);margin:0;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button{font-family:var(--display);font-weight:600;font-size:17px;border:3px solid var(--ink);border-radius:999px;
-  padding:8px 16px;background:var(--chip);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink);touch-action:manipulation}
+button{font-family:var(--display);font-weight:600;font-size:16px;border:3px solid var(--ink);border-radius:999px;
+  padding:7px 14px;background:var(--chip);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink);touch-action:manipulation}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible,.choice:focus-visible,.mcard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .modes{gap:8px}
 .label{font-family:var(--display);font-weight:500;color:var(--ink-soft);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
 .stars{display:flex;gap:4px;flex-wrap:wrap}
-.stars svg{width:clamp(20px,4vw,30px);height:auto}
+.stars{justify-content:center}
+.stars svg{width:clamp(18px,3.4vh,28px);height:auto}
 .stars path{fill:var(--star-off);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
 .stars .on path{fill:var(--star)}
-.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px)}
 .prompt{background:var(--card);border:4px solid var(--ink);border-radius:30px;box-shadow:0 6px 0 var(--ink);
-  width:min(300px,70vw);aspect-ratio:1/1;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;box-sizing:border-box;position:relative;transition:transform .15s}
+  width:min(300px,70vw,36vh);aspect-ratio:1/1;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;box-sizing:border-box;position:relative;transition:transform .15s}
 .prompt img{max-width:82%;max-height:74%;object-fit:contain;pointer-events:none;user-select:none}
 .prompt.hot{transform:scale(1.04);outline:4px dashed var(--accent);outline-offset:6px}
-.word{font-family:var(--display);font-weight:600;font-size:clamp(22px,4vw,30px);color:#2B2D42;min-height:1.2em}
+.word{font-family:var(--display);font-weight:600;font-size:clamp(18px,3.8vh,30px);color:#2B2D42;min-height:1.2em}
 .say{position:absolute;right:-10px;top:-14px;padding:6px 12px;font-size:15px}
-.ask{font-family:var(--display);font-weight:600;font-size:clamp(20px,3.6vw,26px);margin:0;text-align:center;text-wrap:balance}
+.ask{font-family:var(--display);font-weight:600;font-size:clamp(18px,3.6vh,26px);margin:0;text-align:center;text-wrap:balance}
 .choices{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.5vw,22px)}
 .choice{background:var(--card);border:4px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);
-  width:clamp(96px,22vw,170px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;
+  width:clamp(84px,min(22vw,24vh),170px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;
   padding:10px;box-sizing:border-box;transition:transform .15s,opacity .2s;user-select:none}
 .choice img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
 .choice.dragging{cursor:grabbing;box-shadow:0 14px 18px rgba(0,0,0,.25);z-index:5;transition:none}
@@ -64,8 +66,8 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 @keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
 .prompt.yay{animation:pop .45s}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);width:min(640px,100%)}
-@media (max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.6vh,16px);width:min(900px,100%,calc((100vh - 190px) * 2.9))}
+@media (max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,calc((100vh - 190px) * 1.3))}}
 .mcard{aspect-ratio:1/1;border:4px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);cursor:pointer;padding:0;position:relative;background:transparent;perspective:600px}
 .mcard .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
 .mcard.open .in,.mcard.done .in{transform:rotateY(180deg)}
@@ -93,17 +95,16 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 <main>
   <header>
     <div class="brand"><a class="home" href="../index.html" aria-label="Back to all games"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="currentColor"/></svg><span>Home</span></a><h1>Alphabet Match</h1></div>
+    <div class="row modes" role="group" aria-label="Game">
+      <button type="button" data-mode="p2l" aria-pressed="true">Picture → Letter</button>
+      <button type="button" data-mode="l2p" aria-pressed="false">Letter → Picture</button>
+      <button type="button" data-mode="mem" aria-pressed="false">Memory</button>
+    </div>
     <div class="row">
       <button id="sound" type="button" aria-pressed="true">Sound on</button>
       <button id="level" type="button">3 choices</button>
     </div>
   </header>
-  <div class="row modes" role="group" aria-label="Game">
-    <span class="label">Play</span>
-    <button type="button" data-mode="p2l" aria-pressed="true">Picture → Letter</button>
-    <button type="button" data-mode="l2p" aria-pressed="false">Letter → Picture</button>
-    <button type="button" data-mode="mem" aria-pressed="false">Memory</button>
-  </div>
   <div class="stars" id="stars" aria-label="Progress"></div>
   <section class="stage" id="stage" aria-live="polite"></section>
 </main>
