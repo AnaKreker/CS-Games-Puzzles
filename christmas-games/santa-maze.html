@@ -20,7 +20,7 @@
 :root{--mat:#282F67;--mat-line:#2D3570;--tray:#2938A8;--ink:#330066;--ink-soft:#DCCBF2;--text:#FFFFFF;--card:#282F67;--sh:#10143A;--chip:#fff;--accent:#DC9BEE;--teal:#FFB21E;--violet:#364CF2;--pink:#DC9BEE;--coral:#E633B6;
   --board-frame:#2938A8;--board-title:#DC9BEE;--road:#122624;--snow:#E4F4F7;--water:#2BC6CC;
   --display:"Fredoka","Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif;--body:Arial,Helvetica,sans-serif;
-  --hdr:64px;--cell:max(24px,min(calc((100vh - var(--hdr) - 84px)/14),calc((100vw - 580px)/18)));color-scheme:dark}
+  --hdr:64px;--cols:12;--rows:10;--cell:max(24px,min(calc((100vh - var(--hdr) - 84px)/var(--rows)),calc((100vw - 580px)/var(--cols))));color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--mat);color:var(--text);font:16px/1.4 var(--body);overflow:hidden;
@@ -197,6 +197,8 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 
 <style>
 header{height:var(--hdr);display:flex;align-items:center;gap:14px;padding:0 16px}
+header button,header a,header h1,.count{white-space:nowrap}
+@media (max-width:1400px){header{gap:10px}header h1{font-size:24px}.modes button,header .tools button{padding-left:12px!important;padding-right:12px!important}}
 .brand{display:flex;align-items:center;gap:12px}
 h1{font-size:26px;white-space:nowrap;letter-spacing:.5px}
 .home{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1;text-decoration:none;color:#330066;background:var(--teal);border:3px solid #330066;border-radius:999px;padding:9px 18px 9px 14px;box-shadow:0 4px 0 var(--sh);touch-action:manipulation}
@@ -210,6 +212,12 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:0 3px 0
 .modes{display:flex;gap:8px}
 .modes button{display:inline-flex;align-items:center;gap:6px}
 .tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.devtimer{display:inline-flex;align-items:center;gap:6px;font:700 20px var(--display);color:#fff;background:var(--card);border:2px solid var(--mat-line);border-radius:14px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.devtimer[hidden]{display:none}
+.devtimer b{min-width:3.1em;text-align:right}
+.devtimer.g{color:#39FF14;border-color:#39FF14;text-shadow:0 0 8px rgba(57,255,20,.85);box-shadow:0 0 10px rgba(57,255,20,.45)}
+.devtimer.r{color:#FF2D55;border-color:#FF2D55;text-shadow:0 0 8px rgba(255,45,85,.9);box-shadow:0 0 12px rgba(255,45,85,.55);animation:devPulse 1s ease-in-out infinite}
+@keyframes devPulse{50%{transform:scale(1.08)}}
 .count{font-family:var(--display);font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .tool{display:inline-flex;align-items:center;gap:7px;border-radius:14px}
 .tool.restart{background:var(--violet);color:#fff;border-color:#fff;box-shadow:0 3px 0 var(--sh)}
@@ -236,6 +244,7 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:0 3px 0
   <button type="button" data-act="mode" data-v="play" aria-pressed="false">3 Play</button>
  </div>
  <div class="tools">
+  <span class="devtimer" id="devTimer" hidden title="Time left to build and test"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 9.5v4.3l2.8 2M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>12:00</b></span>
   <span class="count" id="count" aria-live="polite"></span>
   <button type="button" class="tool mail xmas" id="mailBtn" data-act="mail" aria-label="Christmas mailbox: reviews" title="Christmas mailbox"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="overflow:visible"><g class="letter" style="transform-origin:15px 8px"><rect x="9.5" y="1.5" width="12" height="9" rx="1.2" fill="#E6333F" stroke="#fff" stroke-width="1.4" transform="rotate(-10 15.5 6)"/><path d="M10.8 3.6l5 3.2 5-3.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" transform="rotate(-10 15.5 6)"/></g><path d="M5 15a7 7 0 0 1 14 0v11H5z" fill="#A9BFF0" stroke="#fff" stroke-width="1.8"/><path d="M12 8h10a7 7 0 0 1 7 7v11H19V15a7 7 0 0 0-7-7z" fill="#6E8CD6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13.5h8" stroke="#16205A" stroke-width="2" stroke-linecap="round"/><path d="M8 26v4M15 26v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M24 6v8" stroke="#FFC83D" stroke-width="2" stroke-linecap="round"/><path d="M24 6h4.5l-1.4 1.8 1.4 1.8H24" fill="#FFC83D"/></svg>Mailbox<span class="sr" id="mailN">0</span></button>
   <button type="button" class="tool mail" data-act="colors" aria-label="Map colors" title="Map colors"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.4-1.3-1.6-1.3-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.6" fill="#E8333F"/><circle cx="10" cy="7" r="1.6" fill="#FFB21E"/><circle cx="14.5" cy="7" r="1.6" fill="#22B35B"/><circle cx="17" cy="10.5" r="1.6" fill="#2F8FE8"/></svg>Colors</button>
@@ -280,7 +289,12 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 .dpad.small{grid-template-rows:repeat(3,44px)}
 .u{grid-area:1/2}.l{grid-area:2/1}.r{grid-area:2/3}.d{grid-area:3/2}
 .r0 svg{transform:none}.r90 svg{transform:rotate(90deg)}.r180 svg{transform:rotate(180deg)}.r270 svg{transform:rotate(270deg)}
-.prog{display:flex;flex-wrap:wrap;gap:7px;min-height:118px;max-height:150px;padding:9px!important;overflow:auto;background:var(--card);border-radius:12px;padding:6px;align-content:flex-start}
+.lvl{display:flex;gap:6px;margin:0 0 8px}
+.lvl button{flex:1;font:700 14px var(--display);border:0;border-radius:10px;padding:6px 4px;background:var(--card);color:var(--text);cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.lvl button:disabled{opacity:.5;cursor:not-allowed}
+.lvl small{font-weight:600;font-size:11px;opacity:.8}
+.prog{display:flex;flex-wrap:wrap;gap:7px 0;min-height:118px;max-height:150px;padding:9px!important;overflow:auto;background:var(--card);border-radius:12px;padding:6px;align-content:flex-start}
 .prog span{width:28px;height:28px;border-radius:8px;background:var(--teal);color:#330066;display:grid;place-items:center}
 .prog span svg{width:18px;height:18px}
 .prog span.done{opacity:.45}
@@ -297,9 +311,15 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 .stepb{background:#4FD47F!important;color:#10331F!important}
 .prog span.now{background:var(--pink);outline:3px solid #fff}
 .prog span.bad{background:var(--coral);outline:3px dashed #fff}
+.prog .gap{position:relative;width:13px;height:32px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.prog .gap::before{content:'+';width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.16);color:rgba(255,255,255,.75);font:700 11px/12px var(--display);text-align:center}
+.prog .gap:hover::before{background:var(--accent);color:var(--ink);transform:scale(1.35)}
+.prog .gap.on::before{content:'';width:4px;height:30px;border-radius:2px;background:#FFE066;box-shadow:0 0 8px #FFE066;animation:caret 1s steps(2,start) infinite}
+@keyframes caret{50%{opacity:.15}}
+.tip .plus{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--accent);color:var(--ink);text-align:center;font:700 13px/16px var(--display)}
 .prog em{font-size:14px;color:var(--ink-soft);padding:4px}
-.board-wrap{position:relative;width:calc(var(--cell)*18);height:calc(var(--cell)*14)}
-#board{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(14,1fr);width:100%;height:100%;border-radius:0;overflow:hidden;touch-action:none;background:transparent;user-select:none;position:relative;z-index:1}
+.board-wrap{position:relative;width:calc(var(--cell)*var(--cols));height:calc(var(--cell)*var(--rows))}
+#board{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);width:100%;height:100%;border-radius:0;overflow:hidden;touch-action:none;background:transparent;user-select:none;position:relative;z-index:1}
 #terrain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .board-wrap{border-radius:10px;overflow:hidden}
 .snow{--g:var(--snow);--gl:transparent}
@@ -350,7 +370,7 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 #sleigh.shake{animation:shake .3s}
 @keyframes shake{25%{translate:-5px 0}50%{translate:5px 0}75%{translate:-3px 0}}
 @media (max-width:900px){body{overflow:auto}main{grid-template-columns:minmax(0,1fr);justify-items:center}
- :root{--cell:calc((100vw - 32px)/18)}.btitle{font-size:16px;white-space:normal;text-align:center}.panel{width:100%;max-height:none}header{flex-wrap:wrap;height:auto;padding:10px 16px}:root{--hdr:0px}}
+ :root{--cell:calc((100vw - 32px)/var(--cols))}.btitle{font-size:16px;white-space:normal;text-align:center}.panel{width:100%;max-height:none}header{flex-wrap:wrap;height:auto;padding:10px 16px}:root{--hdr:0px}}
 </style>
 <main>
  <aside class="panel" id="left"></aside>
@@ -457,8 +477,25 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 <div id="confetti"></div>
 
 <script>
+/* =====================================================================
+   ⏱ DEVELOPER TIMER: minutes the developer gets to build AND test.
+   Change this number to give more or less time (for example 10 or 15).
+   ===================================================================== */
+const DEV_MINUTES = 12;
+
+/* =====================================================================
+   🧩 MAZE LEVELS: board size in squares (columns x rows).
+   To turn on the Hard level later, change  locked:true  to  locked:false
+   ===================================================================== */
+const LEVELS = {
+  easy: { name:'Easy', cols:12, rows:10, locked:false },
+  hard: { name:'Hard', cols:18, rows:14, locked:true }
+};
 {
-const COLS=18,ROWS=14,N=COLS*ROWS,MAXP=5,START=6*COLS,KEY='santaSleighMaze.v4';
+const LKEY='santaSleighMaze.level';
+let LEVEL='easy';try{const l=localStorage.getItem(LKEY);if(LEVELS[l]&&!LEVELS[l].locked)LEVEL=l}catch(_){}
+const COLS=LEVELS[LEVEL].cols,ROWS=LEVELS[LEVEL].rows,N=COLS*ROWS,MAXP=5,START=Math.floor(ROWS*.43)*COLS,KEY='santaSleighMaze.v4'+(LEVEL==='hard'?'':'.'+LEVEL);
+document.documentElement.style.setProperty('--cols',COLS);document.documentElement.style.setProperty('--rows',ROWS);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blank=()=>({grid:Array(N).fill('').map((x,i)=>i===START?'S':x),road:Array(N).fill('').map((x,i)=>i===START?'R0':x),wt:Array(N).fill(''),theme:'snow',name:'',creator:'',msg:'',guess:'',tested:false,shared:false,reviews:[]});
@@ -472,7 +509,7 @@ st.road[st.grid.indexOf('S')]||(st.road[st.grid.indexOf('S')]='R0');st.theme='sn
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
 
 let mode='build',tool='R0',lastRoad='R0',sound=true,form={},execIdx=0;
-let pos=-1,face=1,dirNow='right',selIdx=-1,got=new Set(),moves=0,coal=0,t0=0,tEnd=0,tick=null,done=false,running=false,runTimer=null,prog=[];
+let pos=-1,face=1,dirNow='right',selIdx=-1,insIdx=-1,got=new Set(),moves=0,coal=0,t0=0,tEnd=0,tick=null,done=false,running=false,runTimer=null,prog=[];
 
 /* ---------- sound effects (no voice) ---------- */
 let ac=null;
@@ -552,6 +589,20 @@ const DIRS={up:[0,-1,270],down:[0,1,90],left:[-1,0,180],right:[1,0,0]};
 const cmdIcon=d=>d==='pick'?'<b>P</b>':d==='jump'?'<b>J</b>':arr(d);
 const arr=(d,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}" style="transform:rotate(${DIRS[d][2]}deg)" aria-hidden="true"><use href="#s-arr"/></svg>`;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* ---------- developer countdown (build + test). Green at 3:00 left, red + ticking at 1:00 left ---------- */
+let devTick=null,devLast=-1;
+function devStart(){if(st.shared)return;if(!st.devEnd){st.devEnd=Date.now()+DEV_MINUTES*60000;save()}clearInterval(devTick);devLast=-1;devTick=setInterval(devUpdate,250);devUpdate()}
+function devUpdate(){const el=$('#devTimer');if(!el)return;
+ const show=!!st.devEnd&&!st.shared&&mode!=='play';el.hidden=!show;if(!show)return;
+ const left=Math.max(0,Math.ceil((st.devEnd-Date.now())/1000));
+ el.querySelector('b').textContent=fmt(left);
+ el.classList.toggle('g',left<=180&&left>60);el.classList.toggle('r',left<=60);
+ if(left!==devLast){
+  if(devLast!==-1&&left<=60&&left>0){if(left<=10)tone(1320,.1,0,'square',.07);else tone(880,.06,0,'square',.05)}
+  if(devLast>0&&left===0){tone(660,.3,0,'triangle',.15);tone(440,.5,.28,'triangle',.15);toast("⏰ Time's up! Test your maze and share it.")}
+  devLast=left}
+}
+window.addEventListener('gateopen',devStart);
 
 /* ---------- board ---------- */
 const board=$('#board'),wrap=$('#wrap'),sl=$('#sleigh');
@@ -678,7 +729,8 @@ function drawSide(){
   const sel=TOOLS.find(t=>t.k===tool);
   const catH=c=>`<div class="cat"><h3>${c.name}</h3><div class="row">${c.tools.map(t=>`<button type="button" class="ibtn" data-act="tool" data-k="${t.k}" aria-pressed="${tool===t.k}" aria-label="${t.n}" title="${t.n}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#${sym(t.k)}"/></svg>${t.k==='P'?`<b class="n${count('P')>=MAXP?' z':''}">${MAXP-count('P')}</b>`:''}</button>`).join('')}</div></div>`;
   let tl='';for(let k=0;k<CATS.length;k++){const c=CATS[k];if(c.half&&CATS[k+1]&&CATS[k+1].half){tl+=`<div class="pair">${catH(c)}${catH(CATS[k+1])}</div>`;k++}else tl+=catH(c)}
-  L.innerHTML=`<h2>Build tools</h2>${tl}
+  const lv=`<div class="lvl">${Object.entries(LEVELS).map(([k,v])=>`<button type="button" data-act="level" data-v="${k}" aria-pressed="${k===LEVEL}" ${v.locked?'disabled title="Coming soon"':''}>${v.locked?'🔒 ':''}${v.name} <small>${v.cols}×${v.rows}</small></button>`).join('')}</div>`;
+  L.innerHTML=`<h2>Build tools</h2>${lv}${tl}
    <div class="pick"><b>${sel.n}</b><br>${sel.t}</div>`;
   const nO=count('O');
   const s=[['s-road',roads()>2,'Road',`${roads()} squares`],['s-gift0',count('P')>=MAXP,'Presents',`Hide ${count('P')} of ${MAXP}`],['s-chim',count('G')>0,'Goal','Put the chimney'],['s-bear',nO>0,'Obstacles',`${nO} placed`],['s-sleigh',st.tested,'Test it','Beat your own maze']];
@@ -697,7 +749,7 @@ function drawSide(){
    ${play?`<button type="button" class="big" data-act="stuck">I'm stuck: rate it</button>`:`<button type="button" class="big" data-act="mode" data-v="build">✏️ Back to building</button>`}`;
   const pad=(act,cls='')=>`<div class="dpad ${cls}">${['up','left','right','down'].map(d=>`<button type="button" class="${d[0]}" data-act="${act}" data-d="${d}" aria-label="${d}">${arr(d)}</button>`).join('')}${act==='add'?`<button type="button" class="pk" data-act="${act}" data-d="pick" aria-label="Pick up a present" title="Pick up (P)">P<small>pick up</small></button>`:''}<button type="button" class="jp" data-act="${act}" data-d="jump" aria-label="Jump" title="Jump (J)">J<small>jump</small></button></div>`;
   R.innerHTML=mode==='test'?`<h2>Test with arrows</h2>${pad('move')}<p class="tip">Keyboard: arrow keys move. Presents are picked up automatically. J jumps over an obstacle or into the chimney.</p>`
-   :`<h2>Code Santa's path</h2><p class="tip">Tap a step to change it, or its × to delete it.</p><div class="prog" id="prog"></div>
+   :`<h2>Code Santa's path</h2><p class="tip">Tap a <b class="plus">+</b> between steps to add there. Tap a step to change it, × deletes it.</p><div class="prog" id="prog"></div>
      <div class="row"><button type="button" data-act="undo">⌫ Delete</button><button type="button" data-act="clear">Clear all</button></div>
      ${pad('add','small')}
      <div class="row"><button type="button" class="big stepb" data-act="stepOne">Step ▸</button><button type="button" class="big runb" data-act="run">▶ Run</button></div>`;
@@ -708,8 +760,10 @@ function drawSide(){
 }
 function drawProg(now=-1,bad=false){
  const p=$('#prog');if(!p)return;
- p.innerHTML=prog.length?prog.map((d,i)=>`<span class="chip ${d==='pick'?'cp':d==='jump'?'cj':''} ${i===now?(bad?'bad':'now'):i<execIdx?'done':''} ${i===selIdx?'sel':''}" data-act="chipSel" data-i="${i}" title="Step ${i+1}">${cmdIcon(d)}<i class="x" data-act="chipDel" data-i="${i}" aria-label="Delete step ${i+1}">×</i></span>`).join(''):'<em>Your steps show up here.</em>';
- const n=p.children[now];if(n)n.scrollIntoView({block:'nearest'});
+ const ins=insIdx<0||insIdx>prog.length?prog.length:insIdx;
+ const gap=k=>`<i class="gap ${k===ins&&selIdx<0?'on':''}" data-act="gapSel" data-i="${k}" title="Add a step here" aria-label="Add a step here"></i>`;
+ p.innerHTML=prog.map((d,i)=>gap(i)+`<span class="chip ${d==='pick'?'cp':d==='jump'?'cj':''} ${i===now?(bad?'bad':'now'):i<execIdx?'done':''} ${i===selIdx?'sel':''}" data-act="chipSel" data-i="${i}" title="Step ${i+1}">${cmdIcon(d)}<i class="x" data-act="chipDel" data-i="${i}" aria-label="Delete step ${i+1}">×</i></span>`).join('')+gap(prog.length)+(prog.length?'':'<em>Your steps show up here.</em>');
+ const n=now>=0?p.querySelector(`.chip[data-i="${now}"]`):p.querySelector('.gap.on');if(n)n.scrollIntoView({block:'nearest'});
 }
 function stats(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
@@ -771,15 +825,18 @@ function stepOne(){
  execIdx++;drawProg(execIdx<prog.length?execIdx:-1)}
 function addStep(d){if(running)return;
  if(selIdx>=0&&selIdx<prog.length){const i=selIdx;prog[i]=d;selIdx=-1;sfx.place();if(i<execIdx)resetRun();else drawProg();return}
- if(prog.length>=60){toast('60 steps is the most!');return}prog.push(d);sfx.place();drawProg();const pp=$('#prog');if(pp)pp.scrollTop=pp.scrollHeight}
+ if(insIdx>=0&&insIdx<prog.length){const i=insIdx;prog.splice(i,0,d);insIdx++;sfx.place();if(i<execIdx)resetRun();else drawProg();return}   // add in between
+ insIdx=-1;prog.push(d);sfx.place();drawProg()}   // add at the end (no limit)
 function run(){
  if(running)return;if(!prog.length){toast('Add some steps first!');return}
- resetRun();running=true;let i=0;
+ if(done||execIdx>=prog.length)resetRun();   // finished, or no new steps: start from the beginning
+ running=true;let i=execIdx;                 // otherwise keep going from where Santa is now
  const next=()=>{
   if(i>=prog.length){running=false;execIdx=prog.length;drawProg();if(!done)toast('Out of steps! Add more and press Step or Run.');return}
   drawProg(i);const r=step(prog[i]);i++;execIdx=i;
   if(r==='win'){running=false;return}
-  if(r==='bump'||r==='miss'){running=false;execIdx=i-1;drawProg(i-1,true);return}
+  if(r==='miss'){running=false;execIdx=i-1;drawProg(i-1,true);return}
+  if(r==='bump'){running=false;const bi=i-1;drawProg(bi,true);setTimeout(()=>{if(running)return;resetRun();drawProg(bi,true)},650);return}   // hit an obstacle or wall: back to the start
   if(r==='coal'){running=false;execIdx=0;drawProg(i-1,true);toast(`Arrow ${i} meets the fox! Back to the start.`);return}
   runTimer=setTimeout(next,227)};
  runTimer=setTimeout(next,133);
@@ -845,7 +902,7 @@ function setMode(m){
   if(miss.length){toast('First add '+miss.join(', ')+'.');return}}
  if(m!=='build'&&!pathOK())return;
  if(m==='play'&&!st.shared){toast('Test and share your maze first. Then a friend can play!');return}
- mode=m;if(m==='play'){prog=[];selIdx=-1}startRun();drawSide();
+ mode=m;if(m==='play'){prog=[];selIdx=-1;insIdx=-1}startRun();drawSide();devUpdate();
 }
 
 /* ---------- pop-ups ---------- */
@@ -910,7 +967,7 @@ const acts={
  pick:b=>{form[b.dataset.q]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx.place()},
  star:b=>{form.stars=+b.dataset.v;card.querySelectorAll('.stars button').forEach((x,i)=>{x.classList.toggle('on',i<form.stars);x.setAttribute('aria-pressed',i<form.stars)});tone(600+form.stars*120,.1,0,'triangle',.1)},
  doShare:()=>{const c=val('fCreator');if(!c)return err('Type your name, developer!');
-  Object.assign(st,{name:c+"'s maze",creator:c,msg:'',guess:'',shared:true});save();sfx.collect();openModal('handoff')},
+  Object.assign(st,{name:c+"'s maze",creator:c,msg:'',guess:'',shared:true});save();clearInterval(devTick);devUpdate();sfx.collect();openModal('handoff')},
  beginPlay:()=>{closeModal();setMode('play')},
  stuck:()=>{if(running){clearTimeout(runTimer);running=false}openModal('review',{finished:false})},
  send:()=>{const p=val('fPlayer');if(!p)return err('Type your name, player!');if(!form.stars)return err('Pick 1 to 5 stars.');if(!form.q1||!form.q2||!form.q3)return err('Answer all 3 questions.');
@@ -925,11 +982,13 @@ const acts={
  tilePick:b=>{const t=TILES[+b.dataset.t],c=b.dataset.c;if(c===t.base)delete tSaved[t.k];else tSaved[t.k]=c;saveTiles();applyTile(t);sfx.place();openModal('colors')},
  tileReset:()=>{const ch=TILES.filter(t=>tSaved[t.k]);tSaved={};saveTiles();ch.forEach(t=>applyTile(t));openModal('colors');toast('Map colors are back to the original')},
  reset:()=>{if(mode==='build')openModal('reset');else{startRun();toast('Back to the start!')}},
- doReset:()=>{st=blank();save();prog=[];closeModal();mode='build';startRun();drawSide()},
+ doReset:()=>{st=blank();save();prog=[];closeModal();mode='build';startRun();drawSide();devStart()},
  move:b=>move(b.dataset.d), add:b=>addStep(b.dataset.d),
- undo:()=>{if(running||!prog.length)return;acts.chipDel({dataset:{i:selIdx>=0?selIdx:prog.length-1}})}, clear:()=>{if(!running){prog=[];selIdx=-1;resetRun()}},
+ undo:()=>{if(running||!prog.length)return;const k=selIdx>=0?selIdx:insIdx>0?insIdx-1:insIdx===0?-1:prog.length-1;if(k<0)return;acts.chipDel({dataset:{i:k}})}, clear:()=>{if(!running){prog=[];selIdx=-1;insIdx=-1;resetRun()}},
+ level:b=>{const k=b.dataset.v;if(k===LEVEL||!LEVELS[k]||LEVELS[k].locked)return;try{localStorage.setItem(LKEY,k)}catch(_){}location.reload()},
  chipSel:b=>{if(running)return;const i=+b.dataset.i;selIdx=selIdx===i?-1:i;drawProg()},
- chipDel:b=>{if(running)return;const i=+b.dataset.i;prog.splice(i,1);if(selIdx===i)selIdx=-1;else if(selIdx>i)selIdx--;sfx.erase();if(i<execIdx)resetRun();else drawProg()}, run, stepOne,
+ gapSel:b=>{if(running)return;const k=+b.dataset.i;selIdx=-1;insIdx=k>=prog.length?-1:k;sfx.move();drawProg()},
+ chipDel:b=>{if(running)return;const i=+b.dataset.i;prog.splice(i,1);if(selIdx===i)selIdx=-1;else if(selIdx>i)selIdx--;if(insIdx>i)insIdx--;if(insIdx>=prog.length)insIdx=-1;sfx.erase();if(i<execIdx)resetRun();else drawProg()}, run, stepOne,
  sound:b=>{sound=!sound;b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}}
 };
 document.addEventListener('click',e=>{if(!e.target.closest('.ddw'))card.querySelectorAll('.ddl').forEach(x=>x.hidden=true);const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=acts[b.dataset.act];if(f)f(b)});
@@ -967,12 +1026,10 @@ rasterize().then(()=>{tPrev.length=0;drawTerrain()});
  inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'')});
  document.getElementById('gateF').addEventListener('submit',e=>{
   e.preventDefault();if(!inp.value)return;
-  if(+inp.value===a*b){msg.textContent='Correct! Have fun! 🎄';setTimeout(()=>g.hidden=true,500)}
+  if(+inp.value===a*b){msg.textContent='Correct! Have fun! 🎄';setTimeout(()=>{g.hidden=true;window.dispatchEvent(new Event('gateopen'))},500)}
   else{g.classList.add('bad');msg.textContent='Oops! Back to the home page…';inp.disabled=true;setTimeout(()=>location.href='../index.html',1200)}
  });
 })();
 </script>
-     <script src="../class-timer.js"></script>
-
 </body>
 </html>
