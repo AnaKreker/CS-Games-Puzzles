@@ -46,6 +46,50 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 #gate .gmsg{min-height:24px;margin-top:12px;font-size:18px;color:#FFE066}
 #gate.bad .gbox{animation:gshake .4s}
 @keyframes gshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+
+/* tool button: chimney sparkles */
+.tspk{position:absolute;inset:-7px;pointer-events:none}
+.tspk svg{position:absolute;width:13px;height:13px;animation:twk 1.6s ease-in-out infinite}
+.tspk svg:nth-child(1){top:-2px;right:-3px}
+.tspk svg:nth-child(2){bottom:0;left:-3px;width:10px;height:10px;animation-delay:.5s}
+.tspk svg:nth-child(3){top:2px;left:-4px;width:8px;height:8px;animation-delay:1s}
+@keyframes twk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+/* handoff pop-up: big and centered */
+.card.center{text-align:center;align-items:center;gap:12px}
+.card.center h2{font-size:34px}
+.card.center .bhead{font-size:28px;line-height:1.2}
+.card.center p{font-size:19px;margin:0}
+.card.center .actions{justify-content:center}
+.card.center .actions button{font-size:20px;padding:12px 26px}
+/* review letter: ruled paper that unfolds */
+.card.letter{width:min(800px,96vw);border:0;border-radius:8px 8px 18px 18px;color:#2B2350;padding:16px 30px 14px 70px;gap:7px;
+ background-color:#FFFDF4;background-attachment:local;
+ background-image:linear-gradient(90deg,transparent 52px,#F28B9B 52px,#F28B9B 54px,transparent 54px),repeating-linear-gradient(transparent 0 35px,#BCD6F2 35px 36px);
+ box-shadow:0 12px 30px rgba(0,0,0,.45);transform-origin:top center;animation:unfold .95s cubic-bezier(.25,.8,.25,1) both}
+.card.letter::before{content:'';position:sticky;top:-16px;display:block;height:8px;margin:-16px -30px 0 -70px;background:repeating-linear-gradient(45deg,#E6333F 0 12px,#fff 12px 24px);flex:none;z-index:1}
+@keyframes unfold{0%{transform:perspective(1200px) rotateX(-88deg) scaleY(.2);opacity:0}
+ 45%{transform:perspective(1200px) rotateX(14deg) scaleY(1);opacity:1}70%{transform:perspective(1200px) rotateX(-6deg)}88%{transform:perspective(1200px) rotateX(2deg)}100%{transform:none}}
+.card.letter h2{font-size:32px;color:#C62839}
+.card.letter .q{gap:8px}.card.letter .chips button{padding:5px 15px!important}
+.card.letter .sub,.card.letter .statline{font-size:18px;color:#4A3F7A}
+.card.letter label{font-size:19px;color:#2B2350}
+.card.letter .q>b{font-size:19px;color:#2B2350;min-width:250px}
+.card.letter input,.card.letter textarea{font-size:19px;background:#fff;border-color:#8F86C2}
+.card.letter .chips button{font-size:17px;padding:6px 15px}
+.card.letter .stars button{width:50px;height:50px}.card.letter .stars svg{width:46px;height:46px}
+.card.letter .two{align-items:end}
+.card.letter .two .q{flex-direction:column;align-items:flex-start;gap:2px}.card.letter .two .q>b{min-width:0}
+.card.letter .err{font-size:17px}
+.card.letter .actions button{font-size:19px;padding:11px 22px}
+.card.letter .rev{background:rgba(255,255,255,.6);color:#2B2350;font-size:18px}
+/* bonk: little explosion when Santa hits an obstacle */
+.boom{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%)}
+.boom.flash{border-radius:50%;background:radial-gradient(closest-side,#fff,#FFE066 45%,rgba(255,140,40,.6) 70%,rgba(255,140,40,0));animation:boomF .45s ease-out forwards}
+@keyframes boomF{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}60%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.boom.bit{animation:boomB .55s ease-out forwards}
+.boom.bit svg{width:100%;height:100%;display:block}
+.boom.dot{border-radius:50%}
+@keyframes boomB{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(160deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -527,7 +571,7 @@ const sfx={
 
 /* ---------- tools & sprites ---------- */
 /* present colors: box, lid, ribbon */
-const GIFTS=[['Red','#E6333F','#EC6670','#FFE066'],['Blue','#2F8FE8','#5AAEFF','#FFFFFF'],['Green','#22B35B','#4FD47F','#FFE066'],['Purple','#9B4DDB','#B977F0','#FFFFFF'],['Gold','#FFB21E','#FFCB4F','#E8333F']];
+const GIFTS=[['Orange','#F5761A','#FF9A4D','#FFFFFF'],['Blue','#2F8FE8','#5AAEFF','#FFFFFF'],['Green','#22B35B','#4FD47F','#FFE066'],['Purple','#9B4DDB','#B977F0','#FFFFFF'],['Gold','#FFB21E','#FFCB4F','#E8333F']];
 const giftSym=([n,b,l,r],i)=>`<symbol id="s-gift${i}" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#1f3740" opacity=".2"/><rect x="12" y="26" width="40" height="30" rx="4" fill="${b}" stroke="#1f3740" stroke-width="2.2"/><path d="M40 27.2v27.6h7.5a3.2 3.2 0 0 0 3.3-3.2V27.2z" fill="#1f3740" opacity=".2"/><rect x="9" y="19" width="46" height="10" rx="3.5" fill="${l}" stroke="#1f3740" stroke-width="2.2"/><rect x="28.5" y="19" width="7" height="37" fill="${r}" stroke="#1f3740" stroke-width="1.8"/><path d="M32 19c-4-9-15-9-13-2 1 3 7 3 13 2zM32 19c4-9 15-9 13-2-1 3-7 3-13 2z" fill="${r}" stroke="#1f3740" stroke-width="2" stroke-linejoin="round"/><path d="M13 22h12M15 31v10" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/></symbol>`;
 $('#sprites').insertAdjacentHTML('beforeend',GIFTS.map(giftSym).join(''));
 const GIFT0=GIFTS.map(g=>g.slice());
@@ -562,11 +606,11 @@ const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()
 const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const CATS=[
  {name:'Road',tools:[{k:'R0',n:'Road',t:'Drag to make the road through the forest. Santa can only fly on the road!'}]},
- {name:'Walls',tools:[{k:'W0',n:'Forest',t:'Paint snowy trees. Santa can not fly through them.'},{k:'W2',n:'Rocks',t:'Paint big rocks. Santa can not fly through them.'},{k:'W1',n:'Water',t:'Paint water. Santa can not fly over it.'}]},
+ {name:'Goal',tools:[{k:'G',n:'Chimney',t:'A big chimney (4 squares). The sleigh must fly into it. You get one.'}]},
  {name:'Presents',tools:[{k:'P',n:'Present',t:`Hide all ${MAXP} presents. Each one gets its own color. Santa collects them all, then the chimney opens.`}]},
  {name:'Obstacles',tools:[{k:'O0',n:'Old tree',t:'Blocks the way. Make sure Santa can still get to every present and the chimney.'},{k:'O1',n:'Fox',t:'Chases Santa back to the start! Make sure there is a way around it.'},{k:'O2',n:'Brown bear',t:'Will not let you pass. Grrr! Make sure there is a way around it.'}]},
- {name:'Erase',tools:[{k:'E',n:'Eraser',t:'Click to erase a thing. Click again to erase the road under it. Drag the sleigh to move the start.'}]},
- {name:'Goal',tools:[{k:'G',n:'Chimney',t:'A big chimney (4 squares). The sleigh must fly into it. You get one.'}]}
+ {name:'Walls',tools:[{k:'W0',n:'Forest',t:'Paint snowy trees. Santa can not fly through them.'},{k:'W2',n:'Rocks',t:'Paint big rocks. Santa can not fly through them.'},{k:'W1',n:'Water',t:'Paint water. Santa can not fly over it.'}]},
+ {name:'Erase',tools:[{k:'E',n:'Eraser',t:'Click to erase a thing. Click again to erase the road under it. Drag the sleigh to move the start.'}]}
 ];
 const TOOLS=CATS.flatMap(c=>c.tools);
 const SYM={R0:'s-road',W0:'s-forest',W1:'a-18',W2:'a-02',W3:'a-05',S:'s-sleigh',G:'s-chim',O0:'s-tree',O1:'s-moose',O2:'s-bear',E:'s-eraser'};
@@ -587,6 +631,7 @@ function reach(skip=-1,noObs=false,open=-1){const s0=st.grid.indexOf('S'),seen=n
  return seen}
 /* would an obstacle on square i cut off part of the road? */
 function blocks(i){const a=reach(),b=reach(i);for(const c of a)if(c!==i&&!b.has(c))return true;return false}
+const STAR_SVG='<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11Q1.8-1.8 11 0Q1.8 1.8 0 11Q-1.8 1.8-11 0Q-1.8-1.8 0-11z" fill="#FFE066" stroke="#fff" stroke-width="1.2"/></svg>';
 const DIRS={up:[0,-1,270],down:[0,1,90],left:[-1,0,180],right:[1,0,0]};
 const cmdIcon=d=>d==='pick'?'<b>P</b>':d==='jump'?'<b>J</b>':arr(d);
 const arr=(d,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}" style="transform:rotate(${DIRS[d][2]}deg)" aria-hidden="true"><use href="#s-arr"/></svg>`;
@@ -729,7 +774,7 @@ function drawSide(){
  const L=$('#left'),R=$('#right');
  if(mode==='build'){
   const sel=TOOLS.find(t=>t.k===tool);
-  const catH=c=>`<div class="cat"><h3>${c.name}</h3><div class="row">${c.tools.map(t=>`<button type="button" class="ibtn" data-act="tool" data-k="${t.k}" aria-pressed="${tool===t.k}" aria-label="${t.n}" title="${t.n}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#${sym(t.k)}"/></svg>${t.k==='P'?`<b class="n${count('P')>=MAXP?' z':''}">${MAXP-count('P')}</b>`:''}</button>`).join('')}</div></div>`;
+  const catH=c=>`<div class="cat"><h3>${c.name}</h3><div class="row">${c.tools.map(t=>`<button type="button" class="ibtn" data-act="tool" data-k="${t.k}" aria-pressed="${tool===t.k}" aria-label="${t.n}" title="${t.n}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#${sym(t.k)}"/></svg>${t.k==='G'?`<span class="tspk" aria-hidden="true">${STAR_SVG.repeat(3)}</span>`:''}${t.k==='P'?`<b class="n${count('P')>=MAXP?' z':''}">${MAXP-count('P')}</b>`:''}</button>`).join('')}</div></div>`;
   let tl='';for(let k=0;k<CATS.length;k++){const c=CATS[k];if(c.half&&CATS[k+1]&&CATS[k+1].half){tl+=`<div class="pair">${catH(c)}${catH(CATS[k+1])}</div>`;k++}else tl+=catH(c)}
   const lv=`<div class="lvl">${Object.entries(LEVELS).map(([k,v])=>`<button type="button" data-act="level" data-v="${k}" aria-pressed="${k===LEVEL}" ${v.locked?'disabled title="Coming soon"':''}>${v.locked?'🔒 ':''}${v.name} <small>${v.cols}×${v.rows}</small></button>`).join('')}</div>`;
   L.innerHTML=`<h2>Build tools</h2>${lv}${tl}
@@ -778,6 +823,20 @@ function stats(){
 /* ---------- playing ---------- */
 function resetRun(){execIdx=0;dirNow='right';sl.querySelector('use').setAttribute('href','#s-sleigh');clearTimeout(runTimer);running=false;pos=st.grid.indexOf('S');face=1;got=new Set();moves=0;done=false;drawBoard();placeSleigh(pos,true);stats();drawProg()}
 function startRun(){clearInterval(tick);tick=null;t0=0;tEnd=0;coal=0;resetRun()}
+/* little explosion + the obstacle leans toward Santa */
+function bonk(n,dx,dy,lean=true){
+ const W=wrap.clientWidth/COLS,H=wrap.clientHeight/ROWS,x=(n%COLS+.5)*W-dx*W*.5,y=(Math.floor(n/COLS)+.5)*H-dy*H*.5;
+ const add=(cls,w,html='',v)=>{const e=document.createElement('div');e.className='boom '+cls;e.innerHTML=html;Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:w+'px'});
+  if(v){e.style.setProperty('--dx',v[0]+'px');e.style.setProperty('--dy',v[1]+'px');Object.assign(e.style,v[2]||{})}wrap.appendChild(e);setTimeout(()=>e.remove(),650)};
+ add('flash',W*1.3);
+ for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.3,r=W*(.6+.25*(k%2));
+  if(k%2)add('bit',W*.32,STAR_SVG,[Math.cos(a)*r,Math.sin(a)*r]);else add('bit dot',W*.2,'',[Math.cos(a)*r,Math.sin(a)*r,{background:['#FF8A1E','#FFE066','#fff','#E6333F'][k/2]}])}
+ tone(180,.12,0,'square',.08);tone(90,.2,.03,'sawtooth',.07);
+ if(!lean)return;const sv=cells[n]&&cells[n].querySelector('svg');if(!sv)return;
+ const kf=dx?[{transform:'none'},{transform:`rotate(${dx>0?-22:22}deg)`,offset:.25},{transform:`rotate(${dx>0?8:-8}deg)`,offset:.6},{transform:'none'}]
+            :[{transform:'none'},{transform:`translateY(${dy>0?-14:10}%) scaleY(${dy>0?.85:1.1}) skewX(8deg)`,offset:.25},{transform:'translateY(0) skewX(-4deg)',offset:.6},{transform:'none'}];
+ sv.style.transformOrigin='50% 90%';sv.animate(kf,{duration:600,easing:'ease-out'});
+}
 function step(d){
  if(done||pos<0)return 'stop';
  const tp=count('P'),isCh=n=>st.grid[n]==='G'||st.grid[n]==='g',x0=pos%COLS,y0=Math.floor(pos/COLS),inB=(x,y)=>x>=0&&y>=0&&x<COLS&&y<ROWS;
@@ -805,10 +864,10 @@ function step(d){
  const [dx,dy]=DIRS[d];dirNow=d;if(dx)face=dx;
  const x=x0+dx,y=y0+dy,n=y*COLS+x;
  if(inB(x,y)&&isCh(n)){sfx.bump();placeSleigh();shake();toast(got.size>=tp?'Press J to jump into the chimney!':`Pick up all the presents first! (${got.size} of ${tp})`);return 'bump'}
- if(!inB(x,y)||!st.road[n]||st.grid[n]==='O0'||st.grid[n]==='O2'){const hitObs=inB(x,y)&&st.road[n]&&(st.grid[n]==='O0'||st.grid[n]==='O2');if(inB(x,y)&&st.grid[n]==='O2'){sfx.growl();toast(mode==='play'?'The brown bear growls! Back to the start. Try J to jump over.':'The brown bear blocks the way. Grrr! Try J to jump over.')}else if(inB(x,y)&&st.grid[n]==='O0'){sfx.bump();toast(mode==='play'?'Bonk! A tree! Back to the start. Try J to jump over.':'A tree is in the way. Try J to jump over.')}else sfx.bump();placeSleigh();shake();return hitObs?'block':'bump'}
+ if(!inB(x,y)||!st.road[n]||st.grid[n]==='O0'||st.grid[n]==='O2'){const hitObs=inB(x,y)&&st.road[n]&&(st.grid[n]==='O0'||st.grid[n]==='O2');if(inB(x,y)&&st.grid[n]==='O2'){sfx.growl();toast(mode==='play'?'The brown bear growls! Back to the start. Try J to jump over.':'The brown bear blocks the way. Grrr! Try J to jump over.')}else if(inB(x,y)&&st.grid[n]==='O0'){sfx.bump();toast(mode==='play'?'Bonk! A tree! Back to the start. Try J to jump over.':'A tree is in the way. Try J to jump over.')}else sfx.bump();if(hitObs)bonk(n,dx,dy);placeSleigh();shake();return hitObs?'block':'bump'}
  pos=n;moves++;
  const k=st.grid[n];let r='ok';
- if(k==='O1'){coal++;sfx.coal();toast('A sly fox! It chased Santa back to the start.');r='coal'}
+ if(k==='O1'){coal++;bonk(n,0,0,false);sfx.coal();toast('A sly fox! It chased Santa back to the start.');r='coal'}
  else if(k[0]==='P'&&!got.has(n)){if(mode==='test'){got.add(n);sfx.collect();drawBoard();if(got.size===tp){setTimeout(sfx.open,280);toast('All presents! Now go next to the chimney and press J to jump in!')}}else{sfx.move();toast('A present! Press P to pick it up.')}}
  else sfx.move();
  placeSleigh(n);stats();
@@ -847,7 +906,6 @@ function run(){
 }
 /* Santa hops out of the sleigh and drops into the chimney */
 const SANTA_FULL="<svg class=\"santafull\" viewBox=\"4 -3 40 66\" aria-hidden=\"true\"> <g class=\"lg lg1\"><path d=\"M17.5 42v11\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><path d=\"M17.5 42v11\" stroke=\"#C9252F\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><path d=\"M13 53.5q0-3.5 4.5-3.5h1.5q2 0 2 3v2.5h-8z\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.88\" stroke-linejoin=\"round\"/><path d=\"M14 51.8h6\" stroke=\"#f2fffd\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g> <g class=\"lg lg2\"><path d=\"M26.5 42v11\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><path d=\"M26.5 42v11\" stroke=\"#C9252F\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><path d=\"M31 53.5q0-3.5-4.5-3.5H25q-2 0-2 3v2.5h8z\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.88\" stroke-linejoin=\"round\"/><path d=\"M30 51.8h-6\" stroke=\"#f2fffd\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g> <path d=\"M12.5 26q1-6 9.5-6t9.5 6l2.5 16q-12 3.5-24 0z\" fill=\"#E8333F\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <path d=\"M10 41.2q12 3.5 24 0l.4 2.6q-12.4 3.6-24.8 0z\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.83\" stroke-linejoin=\"round\"/> <path d=\"M22 27v14\" stroke=\"#f2fffd\" stroke-width=\"2.6\"/> <path d=\"M11.5 33.5h21\" stroke=\"#2B2D42\" stroke-width=\"3.2\"/><rect x=\"19.6\" y=\"31.5\" width=\"4.8\" height=\"4\" rx=\".8\" fill=\"#FFC83D\" stroke=\"#fff\" stroke-width=\"0.61\"/> <path d=\"M29 24q3 4 2.6 16\" fill=\"none\" stroke=\"#B81E2A\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".7\"/> <g class=\"ar ar1\"><path d=\"M14 26l-5 9\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M14 26l-5 9\" stroke=\"#E8333F\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"M7.4 33.2l3.6 1.9\" stroke=\"#f2fffd\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"8.2\" cy=\"37\" r=\"2.6\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.72\"/></g> <g class=\"ar ar2\"><path d=\"M30 26l5 9\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M30 26l5 9\" stroke=\"#E8333F\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"M36.6 33.2l-3.6 1.9\" stroke=\"#f2fffd\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"35.8\" cy=\"37\" r=\"2.6\" fill=\"#2B2D42\" stroke=\"#fff\" stroke-width=\"0.72\"/></g> <circle cx=\"22\" cy=\"14.5\" r=\"7.5\" fill=\"#FFC3A0\" stroke=\"#fff\" stroke-width=\"0.99\"/> <path d=\"M14.5 15c0 7.5 3.5 12 7.5 12s7.5-4.5 7.5-12c-2 2-4.3 3-7.5 3s-5.5-1-7.5-3z\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <path d=\"M19 21.5q3 1.6 6 0\" fill=\"none\" stroke=\"#1f3740\" stroke-width=\"1.3\" stroke-linecap=\"round\"/> <path d=\"M14 10.5h16l7-6Q25-2.5 14 10.5z\" fill=\"#E8333F\" stroke=\"#fff\" stroke-width=\"0.99\" stroke-linejoin=\"round\"/> <circle cx=\"37\" cy=\"5\" r=\"3\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.88\"/> <rect x=\"13\" y=\"8.5\" width=\"18\" height=\"4.5\" rx=\"2.2\" fill=\"#f2fffd\" stroke=\"#fff\" stroke-width=\"0.88\"/> <circle cx=\"19.4\" cy=\"15.2\" r=\"1.3\" fill=\"#1f3740\"/><circle cx=\"24.6\" cy=\"15.2\" r=\"1.3\" fill=\"#1f3740\"/><circle cx=\"22\" cy=\"18\" r=\"1.5\" fill=\"#e89a8a\"/> </svg>";
-const STAR_SVG='<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11Q1.8-1.8 11 0Q1.8 1.8 0 11Q-1.8 1.8-11 0Q-1.8-1.8 0-11z" fill="#FFE066" stroke="#fff" stroke-width="1.2"/></svg>';
 function chimShine(cx,cy,W){
  const g=document.createElement('div');g.className='cglow';Object.assign(g.style,{left:cx+'px',top:cy+'px',width:W*1.75+'px',height:W*.9+'px'});wrap.appendChild(g);setTimeout(()=>g.remove(),1100);
  [[-58,-30,22],[52,-40,26],[-30,-62,16],[30,-66,18],[-70,8,14],[66,4,15],[0,-78,20]].forEach(([dx,dy,z],i)=>{const k=W/70;
@@ -931,8 +989,8 @@ function openModal(kind,o={}){
  else if(kind==='review')h=`<h2>${o.finished?'You saved Christmas! 🎄':'Good try! 🎄'}</h2>
    <p class="sub"><span class="who p">Step 2 · Player</span>Rate ${esc(st.creator)}'s maze</p>
    ${o.finished?`<p class="statline">${moves} moves · ${fmt(Math.floor((tEnd-t0)/1000))} · ${coal} fox scares</p>`:''}
-   <label>Your name<input id="fPlayer" maxlength="20" autocomplete="off"></label>
-   <div class="q"><b>Your stars</b><div class="stars" role="group" aria-label="Stars">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-v="${n}" aria-label="${n} star${n>1?'s':''}">${starSvg}</button>`).join('')}</div></div>
+   <div class="two"><label>Your name<input id="fPlayer" maxlength="20" autocomplete="off"></label>
+   <div class="q"><b>Your stars</b><div class="stars" role="group" aria-label="Stars">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-v="${n}" aria-label="${n} star${n>1?'s':''}">${starSvg}</button>`).join('')}</div></div></div>
    <div class="q"><b>1. How hard was it?</b>${chips('q1',['Too easy','Just right','Too hard'])}</div>
    <div class="q"><b>2. What was the best part?</b>${chips('q2',['The maze path','Collecting presents','The obstacles','How it looks'])}</div>
    <div class="q"><b>3. Would you play it again?</b>${chips('q3',['Yes!','Maybe','Not really'])}</div>
@@ -955,11 +1013,13 @@ function openModal(kind,o={}){
    <div class="actions"><button type="button" class="primary" data-act="close">Fix my maze</button></div>`;
  else if(kind==='reset')h=`<h2>Start a new maze?</h2><p>This clears your board and its reviews.</p>
    <div class="actions"><button type="button" data-act="close">Cancel</button><button type="button" class="primary" data-act="doReset">Yes, start fresh</button></div>`;
+ card.className='card'+(kind==='review'||kind==='newrev'?' letter':'')+(kind==='handoff'?' center':'');
  card.innerHTML=h;scrim.hidden=false;
+ if(kind==='review'||kind==='newrev'){tone(300,.12,0,'triangle',.05);tone(420,.12,.12,'triangle',.05);tone(560,.16,.24,'triangle',.05)}   // paper unfolding
  if(kind==='share')$('#fCreator').value=st.creator;
  const f=card.querySelector('input,.primary');if(f)f.focus();
 }
-function closeModal(){scrim.hidden=true;card.innerHTML='';if(flashLater)flashBlocked()}
+function closeModal(){scrim.hidden=true;card.innerHTML='';card.className='card';if(flashLater)flashBlocked()}
 const val=id=>($('#'+id)?.value||'').trim();
 const err=t=>{$('#err').textContent=t;sfx.bump()};
 
