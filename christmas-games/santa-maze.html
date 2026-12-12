@@ -580,11 +580,11 @@ const mix=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-t
 /* map colors: kids pick a color for each part of the map; the light and dark shades follow on their own */
 const root=document.documentElement,TKEY='santaSleighMaze.tiles';
 const TILES=[
- {k:'road',n:'Road',v:'--road',base:'#122624',opts:[['Night teal','#122624'],['Midnight blue','#141C3A'],['Deep purple','#24123A'],['Charcoal','#1E1E24'],['Dark green','#0F2A1A'],['Chocolate','#2A1A12'],['Wine','#3A121E'],['Black','#0A0A0F']]},
- {k:'snow',n:'Snowy ground',v:'--snow',base:'#E4F4F7',opts:[['Snow','#E4F4F7'],['Ice blue','#D3EEF7'],['Cream','#FFF6E5'],['Pink snow','#FBE6EE'],['Lavender','#ECE6FA'],['Mint','#E2F7EE'],['Sand','#F3E3C3'],['White','#FFFFFF']]},
- {k:'water',n:'Water',v:'--water',ids:['18'],base:'#2BC6CC',opts:[['Turquoise','#2BC6CC'],['Blue','#2F8FE8'],['Deep blue','#1F5FBF'],['Teal','#1FA39A'],['Purple','#8E6BE0'],['Pink','#E66FAE'],['Green','#3CB878'],['Lava orange','#F07A2E']]},
- {k:'trees',n:'Trees',ids:['03','11'],base:'#437570',opts:[['Snowy teal','#437570'],['Green','#2E8B4A'],['Blue','#3B6FA8'],['Purple','#6B4C9A'],['Pink','#B05A8A'],['Autumn orange','#C2702E'],['Gold','#B89B2E'],['Red','#B23A3A']]},
- {k:'rocks',n:'Rocks',ids:['02'],base:'#AEDFEB',opts:[['Ice','#AEDFEB'],['Gray','#B8BEC6'],['Sand','#E3CFA0'],['Pink','#F2C4D6'],['Lavender','#CFC4F0'],['Mint','#BFE8D2'],['Peach','#F6CBA8'],['Dark stone','#6E7681']]}];
+ {k:'snow',n:'Snowy ground',v:'--snow',base:'#E4F4F7',opts:[['Snow','#E4F4F7'],['Ice blue','#D3EEF7'],['Lavender','#ECE6FA'],['Cream','#FFF6E5'],['Neon lime 😜','#CCFF33'],['Neon pink 🤪','#FF7AD9']]},
+ {k:'water',n:'Water',v:'--water',ids:['18'],base:'#2BC6CC',opts:[['Turquoise','#2BC6CC'],['Blue','#2F8FE8'],['Deep blue','#1F5FBF'],['Purple','#8E6BE0'],['Lava orange','#F07A2E'],['Slime green 🤢','#66FF33']]},
+ {k:'trees',n:'Trees',ids:['03','11'],base:'#437570',opts:[['Snowy teal','#437570'],['Green','#2E8B4A'],['Blue','#3B6FA8'],['Purple','#6B4C9A'],['Pink','#B05A8A'],['Autumn orange','#C2702E']]},
+ {k:'rocks',n:'Rocks',ids:['02'],base:'#AEDFEB',opts:[['Ice','#AEDFEB'],['Gray','#B8BEC6'],['Sand','#E3CFA0'],['Pink','#F2C4D6'],['Lavender','#CFC4F0'],['Dark stone','#6E7681']]},
+ {k:'road',n:'Road',v:'--road',base:'#122624',opts:[['Night teal','#122624'],['Midnight blue','#141C3A'],['Deep purple','#24123A']]}];
 let tSaved={};try{tSaved=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(_){}
 const saveTiles=()=>{try{localStorage.setItem(TKEY,JSON.stringify(tSaved))}catch(_){}};
 const hex2hsl=x=>{const r=parseInt(x.substr(1,2),16)/255,g=parseInt(x.substr(3,2),16)/255,b=parseInt(x.substr(5,2),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);let H=0,S=0;const L=(mx+mn)/2;
