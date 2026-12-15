@@ -864,7 +864,7 @@ function step(d){
  const [dx,dy]=DIRS[d];dirNow=d;if(dx)face=dx;
  const x=x0+dx,y=y0+dy,n=y*COLS+x;
  if(inB(x,y)&&isCh(n)){sfx.bump();placeSleigh();shake();toast(got.size>=tp?'Press J to jump into the chimney!':`Pick up all the presents first! (${got.size} of ${tp})`);return 'bump'}
- if(!inB(x,y)||!st.road[n]||st.grid[n]==='O0'||st.grid[n]==='O2'){const hitObs=inB(x,y)&&st.road[n]&&(st.grid[n]==='O0'||st.grid[n]==='O2');if(inB(x,y)&&st.grid[n]==='O2'){sfx.growl();toast(mode==='play'?'The brown bear growls! Back to the start. Try J to jump over.':'The brown bear blocks the way. Grrr! Try J to jump over.')}else if(inB(x,y)&&st.grid[n]==='O0'){sfx.bump();toast(mode==='play'?'Bonk! A tree! Back to the start. Try J to jump over.':'A tree is in the way. Try J to jump over.')}else sfx.bump();if(hitObs)bonk(n,dx,dy);placeSleigh();shake();return hitObs?'block':'bump'}
+ if(!inB(x,y)||!st.road[n]||st.grid[n]==='O0'||st.grid[n]==='O2'){const hitObs=inB(x,y)&&st.road[n]&&(st.grid[n]==='O0'||st.grid[n]==='O2');if(inB(x,y)&&st.grid[n]==='O2'){sfx.growl();toast('The brown bear growls! Back to the start. Try J to jump over.')}else if(inB(x,y)&&st.grid[n]==='O0'){sfx.bump();toast('Bonk! A tree! Back to the start. Try J to jump over.')}else sfx.bump();if(hitObs)bonk(n,dx,dy);placeSleigh();shake();return hitObs?'block':'bump'}
  pos=n;moves++;
  const k=st.grid[n];let r='ok';
  if(k==='O1'){coal++;bonk(n,0,0,false);sfx.coal();toast('A sly fox! It chased Santa back to the start.');r='coal'}
@@ -874,7 +874,8 @@ function step(d){
  if(r==='coal'){pos=st.grid.indexOf('S');setTimeout(()=>placeSleigh(),280)}
  return r;
 }
-function move(d){if(!running&&mode!=='build')step(d)}
+function move(d){if(running||mode==='build')return;const r=step(d);
+ if(r==='block'){running=true;setTimeout(()=>{pos=st.grid.indexOf('S');face=1;dirNow='right';placeSleigh();running=false},650)}}   // tree or bear: back to the start
 /* Step runs the next arrow from where Santa is now; adding arrows never moves Santa back */
 const caretAfter=k=>{selIdx=-1;insIdx=k+1<prog.length?k+1:-1};   // yellow cursor goes right after the step Santa just did
 function stepOne(){
@@ -883,7 +884,7 @@ function stepOne(){
  const cur=execIdx;caretAfter(cur);drawProg(cur);const r=step(prog[cur]);
  if(r==='bump'||r==='miss'){drawProg(execIdx,true);return}
  if(r==='block'){const bi=execIdx;drawProg(bi,true);setTimeout(()=>{if(running)return;resetRun();drawProg(bi,true)},650);return}   // obstacle: back to the start
- if(r==='coal'){execIdx=0;drawProg(cur,true);return}
+ if(r==='coal'){setTimeout(()=>{if(running)return;resetRun();drawProg(cur,true)},650);return}
  if(r==='win')return;
  execIdx++;drawProg(execIdx<prog.length?execIdx:-1)}
 function addStep(d){if(running)return;
@@ -900,7 +901,7 @@ function run(){
   if(r==='win'){running=false;return}
   if(r==='miss'||r==='bump'){running=false;execIdx=i-1;drawProg(i-1,true);return}   // wall: stop here, fix the step, Run goes on from here
   if(r==='block'){running=false;const bi=i-1;drawProg(bi,true);setTimeout(()=>{if(running)return;resetRun();drawProg(bi,true)},650);return}   // obstacle (tree, bear): back to the start
-  if(r==='coal'){running=false;execIdx=0;drawProg(i-1,true);toast(`Arrow ${i} meets the fox! Back to the start.`);return}
+  if(r==='coal'){running=false;const bi=i-1;drawProg(bi,true);toast(`Step ${i} meets the fox! Back to the start.`);setTimeout(()=>{if(running)return;resetRun();drawProg(bi,true)},650);return}
   runTimer=setTimeout(next,227)};
  runTimer=setTimeout(next,133);
 }
