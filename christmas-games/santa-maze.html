@@ -108,6 +108,7 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 .boom.dot{border-radius:50%}
 @keyframes boomB{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(160deg);opacity:0}}
 </style>
+<script src="../class-timer.js"></script>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
@@ -562,6 +563,11 @@ const LEVELS = {
 };
 {
 const LKEY='santaSleighMaze.level';
+/* 🔄 NEW CLASS = FRESH GAME: when a new class period starts (times come from class-timer.js),
+   the saved maze, reviews, map colors and builder timer from the last class are wiped.
+   The board size setting is kept. */
+try{if(typeof periodStart==='function'){const P=String(periodStart()),PK='santaSleighMaze.period';
+ if(localStorage.getItem(PK)!==P){Object.keys(localStorage).filter(k=>k.startsWith('santaSleighMaze.')&&k!==LKEY&&k!==PK).forEach(k=>localStorage.removeItem(k));localStorage.setItem(PK,P)}}}catch(_){}
 let LEVEL='easy';try{const l=localStorage.getItem(LKEY);if(LEVELS[l]&&!LEVELS[l].locked)LEVEL=l}catch(_){}
 const COLS=LEVELS[LEVEL].cols,ROWS=LEVELS[LEVEL].rows,N=COLS*ROWS,MAXP=5,START=Math.floor(ROWS*.43)*COLS,KEY='santaSleighMaze.v4'+(LEVEL==='hard'?'':'.'+LEVEL);
 document.documentElement.style.setProperty('--cols',COLS);document.documentElement.style.setProperty('--rows',ROWS);
@@ -1121,6 +1127,5 @@ rasterize().then(()=>{tPrev.length=0;drawTerrain()});
  });
 })();
 </script>
-   <script src="../class-timer.js"></script>
 </body>
 </html>
