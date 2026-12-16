@@ -98,7 +98,7 @@ function lastClassStart() {
       box.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(43,45,66,.92);" +
         "display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;";
       box.innerHTML =
-        '<div style="background:#FFEA56;color:#2B2D42;border:5px solid #fff;border-radius:28px;' +
+        '<div style="background:#DCC8FF;color:#2B1B4F;border:5px solid #fff;border-radius:28px;' +
         'box-shadow:0 8px 0 rgba(0,0,0,.35);padding:22px 30px 18px;max-width:540px;text-align:center;' +
         "font-family:'Fredoka',Arial,sans-serif;\">" +
         '<div style="font-size:34px;font-weight:700;line-height:1.1;">' + MESSAGE_TITLE + '</div>' +
