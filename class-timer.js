@@ -3,7 +3,7 @@
 const CLASS_STARTS = ["12:15", "18:20", "19:00"];
 const CLASS_MINUTES = 38;       // the "Time is Over!" pop-up appears this many minutes after each class starts
 const LAST_CLASS_MINUTES = 33;  // ...but this many minutes after the LAST class of the day starts
-const MESSAGE_MINUTES = 15;     // the pop-up stays up this long at most (it also goes away when the next class starts)
+const MESSAGE_MINUTES = 2;     // the pop-up stays up this long at most (it also goes away when the next class starts)
 const COUNTDOWN_MINUTES = 3;    // a small countdown clock shows this many minutes before the pop-up
 const MESSAGE_TITLE = "Time is Over!";
 const MESSAGE_BIG = "CLOSE ALL TABS";
