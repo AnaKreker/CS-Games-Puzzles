@@ -279,9 +279,11 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:0 3px 0
 .devtimer[hidden]{display:none}
 .devtimer svg{width:24px;height:24px}
 .devtimer b{font-weight:400;min-width:2.6em;text-align:right;letter-spacing:1px}
-.devtimer.g{color:#39FF14;border-color:#39FF14;text-shadow:0 0 8px rgba(57,255,20,.85);box-shadow:0 0 12px rgba(57,255,20,.55),inset 0 0 10px rgba(57,255,20,.2)}
-.devtimer.r{color:#FF2D55;border-color:#FF2D55;text-shadow:0 0 8px rgba(255,45,85,.9);box-shadow:0 0 14px rgba(255,45,85,.6),inset 0 0 10px rgba(255,45,85,.25);animation:devPulse 1s ease-in-out infinite}
-@keyframes devPulse{50%{transform:scale(1.08)}}
+/* 3 minutes left: yellow */
+.devtimer.g{color:#2B1B4F;background:#FFEA56;border-color:#fff;text-shadow:none;box-shadow:0 0 14px rgba(255,234,86,.7)}
+/* last minute: neon orange, blinking */
+.devtimer.r{color:#2B1B4F;background:#FF9D00;border-color:#fff;text-shadow:none;box-shadow:0 0 18px rgba(255,157,0,.85);animation:devBlink .5s steps(2,start) infinite}
+@keyframes devBlink{50%{background:#FFE0A3;box-shadow:none}}
 .count{font-family:var(--display);font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .tool{display:inline-flex;align-items:center;gap:7px;border-radius:14px}
 .tool.restart{background:var(--violet);color:#fff;border-color:#fff;box-shadow:0 3px 0 var(--sh)}
@@ -550,6 +552,7 @@ main{display:grid;grid-template-columns:258px auto 236px;justify-content:center;
 /* =====================================================================
    ⏱ DEVELOPER TIMER: minutes the developer gets to build AND test.
    Change this number to give more or less time (for example 10 or 15).
+   The timer turns yellow with 3 minutes left and blinking neon orange in the last minute.
    ===================================================================== */
 const DEV_MINUTES = 12;
 
