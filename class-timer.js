@@ -1,6 +1,6 @@
 // ⏰ Ms. Ana's class timer — used by the games page AND every game.
 // Change your class times HERE only (24-hour time: 1 PM = 13:00).
-const CLASS_STARTS = ["12:15", "18:30", "19:15"];
+const CLASS_STARTS = ["12:15", "12:55", "13:35"];
 const CLASS_MINUTES = 38;       // the "Time is Over!" pop-up appears this many minutes after each class starts
 const LAST_CLASS_MINUTES = 33;  // ...but this many minutes after the LAST class of the day starts
 const MESSAGE_MINUTES = 2;     // the pop-up stays up this long at most (it also goes away when the next class starts)
@@ -52,6 +52,17 @@ function lastClassStart() {
     const secs = Math.ceil(msLeft / 1000);
     const time = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
     clock.innerHTML = '<div style="font-size:15px;font-weight:500;">Time left</div>⏰ ' + time;
+    // colors: light purple -> yellow in the last minute -> blinking neon orange in the last 15 seconds
+    if (!document.getElementById("ct-clock-style")) {
+      const cs = document.createElement("style");
+      cs.id = "ct-clock-style";
+      cs.textContent = "@keyframes ctBlink{50%{background:#FFE0A3}}";
+      document.head.appendChild(cs);
+    }
+    const color = secs <= 15 ? "#FF9D00" : secs <= 60 ? "#FFEA56" : "#DCC8FF";
+    clock.style.background = color;
+    clock.style.color = "#2B1B4F";
+    clock.style.animation = secs <= 15 ? "ctBlink .5s steps(2,start) infinite" : "none";
   }
 
   const STYLE =
