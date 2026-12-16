@@ -200,6 +200,6 @@ $('#level').onclick=()=>{nChoices=nChoices===3?4:3;$('#level').textContent=nChoi
 $('#sound').onclick=()=>{sound=!sound;$('#sound').setAttribute('aria-pressed',sound);$('#sound').textContent=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}};
 startRound();
 </script>
-
+  <script src="../class-timer.js"></script>
 </body>
 </html>
