@@ -228,6 +228,6 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 img.onload=()=>{layout();build();scatter();draw();};
 </script>
-
+<script src="../class-timer.js"></script>
 </body>
 </html>
