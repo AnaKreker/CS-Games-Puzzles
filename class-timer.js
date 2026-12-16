@@ -44,7 +44,7 @@ function lastClassStart() {
       clock = document.createElement("div");
       clock.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483646;pointer-events:none;" +
         "width:160px;box-sizing:border-box;font-variant-numeric:tabular-nums;" +
-        "background:#0C06F7;color:#fff;border:4px solid #fff;border-radius:20px;padding:8px 0;" +
+        "background:#DCC8FF;color:#2B1B4F;border:4px solid #fff;border-radius:20px;padding:8px 0;" +
         "box-shadow:0 4px 0 rgba(0,0,0,.3);font-family:'Fredoka',Arial,sans-serif;font-weight:700;" +
         "font-size:30px;line-height:1.1;text-align:center;";
       document.body.appendChild(clock);
@@ -52,10 +52,6 @@ function lastClassStart() {
     const secs = Math.ceil(msLeft / 1000);
     const time = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
     clock.innerHTML = '<div style="font-size:15px;font-weight:500;">Time left</div>⏰ ' + time;
-    // last minute: turns yellow so it stands out
-    const lastMinute = secs <= 60;
-    clock.style.background = lastMinute ? "#F0F606" : "#0C06F7";
-    clock.style.color = lastMinute ? "#2B2D42" : "#fff";
   }
 
   const STYLE =
