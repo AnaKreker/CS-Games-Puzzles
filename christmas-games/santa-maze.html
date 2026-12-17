@@ -277,6 +277,11 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:0 3px 0
 .tools{display:flex;align-items:center;gap:10px;margin-left:auto}
 .devtimer{display:inline-flex;align-items:center;gap:8px;font:400 30px/1 "Arial Rounded MT Bold","Arial Rounded MT","Varela Round",var(--display);color:#E2B6FF;background:#1B1240;border:3px solid #B266FF;border-radius:16px;padding:6px 16px 5px;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 8px rgba(178,102,255,.9);box-shadow:0 0 12px rgba(178,102,255,.55),inset 0 0 10px rgba(178,102,255,.25)}
 .devtimer[hidden]{display:none}
+.devname{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--display);color:#2B1B4F;background:#DCC8FF;border:3px solid #fff;border-radius:16px;padding:3px 18px 5px;white-space:nowrap;box-shadow:0 3px 0 var(--sh);line-height:1}
+.devname small{font:600 12px var(--display);letter-spacing:.5px;opacity:.8}
+.devname b{font:700 27px/1.05 var(--display);max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.count[hidden]{display:none}
+.devname[hidden]{display:none}
 .devtimer svg{width:24px;height:24px}
 .devtimer b{font-weight:400;min-width:2.6em;text-align:right;letter-spacing:1px}
 /* 3 minutes left: yellow */
@@ -311,6 +316,7 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:0 3px 0
  </div>
  <div class="tools">
   <span class="devtimer" id="devTimer" hidden title="Time left to build and test"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 9.5v4.3l2.8 2M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>12:00</b></span>
+  <span class="devname" id="devName" hidden></span>
   <span class="count" id="count" aria-live="polite"></span>
   <button type="button" class="tool mail xmas" id="mailBtn" data-act="mail" aria-label="Christmas mailbox: reviews" title="Christmas mailbox"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="overflow:visible"><g class="letter" style="transform-origin:15px 8px"><rect x="9.5" y="1.5" width="12" height="9" rx="1.2" fill="#E6333F" stroke="#fff" stroke-width="1.4" transform="rotate(-10 15.5 6)"/><path d="M10.8 3.6l5 3.2 5-3.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" transform="rotate(-10 15.5 6)"/></g><path d="M5 15a7 7 0 0 1 14 0v11H5z" fill="#A9BFF0" stroke="#fff" stroke-width="1.8"/><path d="M12 8h10a7 7 0 0 1 7 7v11H19V15a7 7 0 0 0-7-7z" fill="#6E8CD6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13.5h8" stroke="#16205A" stroke-width="2" stroke-linecap="round"/><path d="M8 26v4M15 26v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M24 6v8" stroke="#FFC83D" stroke-width="2" stroke-linecap="round"/><path d="M24 6h4.5l-1.4 1.8 1.4 1.8H24" fill="#FFC83D"/></svg>Mailbox<span class="sr" id="mailN">0</span></button>
   <button type="button" class="tool mail" data-act="colors" aria-label="Map colors" title="Map colors"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.4-1.3-1.6-1.3-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.6" fill="#E8333F"/><circle cx="10" cy="7" r="1.6" fill="#FFB21E"/><circle cx="14.5" cy="7" r="1.6" fill="#22B35B"/><circle cx="17" cy="10.5" r="1.6" fill="#2F8FE8"/></svg>Colors</button>
@@ -676,8 +682,9 @@ const arr=(d,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}" style="transform:
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 /* ---------- developer countdown (build + test). Green at 3:00 left, red + ticking at 1:00 left ---------- */
 let devTick=null,devLast=-1;
-function devStart(){if(st.shared)return;if(!st.devEnd){st.devEnd=Date.now()+DEV_MINUTES*60000;save()}clearInterval(devTick);devLast=-1;devTick=setInterval(devUpdate,250);devUpdate()}
-function devUpdate(){const el=$('#devTimer');if(!el)return;
+function devStart(){if(st.shared){devUpdate();return}if(!st.devEnd){st.devEnd=Date.now()+DEV_MINUTES*60000;save()}clearInterval(devTick);devLast=-1;devTick=setInterval(devUpdate,250);devUpdate()}
+function devUpdate(){const nm=$('#devName');if(nm){const on=!!(st.shared&&st.creator);nm.hidden=!on;if(on)nm.innerHTML=`<small>🎨 Maze by</small><b>${esc(st.creator)}</b>`;const ct=$('#count');if(ct)ct.hidden=on}   // developer's name in the top bar
+ const el=$('#devTimer');if(!el)return;
  const show=!!st.devEnd&&!st.shared&&mode!=='play';el.hidden=!show;if(!show)return;
  const left=Math.max(0,Math.ceil((st.devEnd-Date.now())/1000));
  el.querySelector('b').textContent=fmt(left);
