@@ -107,6 +107,38 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 .boom.bit svg{width:100%;height:100%;display:block}
 .boom.dot{border-radius:50%}
 @keyframes boomB{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(160deg);opacity:0}}
+
+/* 🔔 Jingle Bells puzzle: a simple music timeline */
+.card.melody{width:min(880px,97vw);text-align:center;gap:10px}
+.card.melody h2{font-size:30px}
+.card.melody .sub{font-size:16px;line-height:1.4}
+.mtray{display:flex;justify-content:center;gap:10px;min-height:78px;align-items:center;background:var(--card);border-radius:18px;padding:10px;flex-wrap:wrap}
+.mtray em,.mtrack em{color:var(--ink-soft);font-size:15px}
+.mclip{position:relative;height:56px;flex:none;border-radius:12px;background:var(--c);border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:grab;touch-action:none;display:flex;align-items:center;overflow:hidden;box-sizing:border-box}
+.mclip svg{width:44px;height:44px;flex:none;margin-left:2px;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3));position:relative;z-index:1}
+.mclip .mnotes{position:absolute;inset:0;pointer-events:none}
+.mclip .mnotes i{position:absolute;height:5px;border-radius:3px;background:rgba(255,255,255,.85)}
+.mclip:hover{filter:brightness(1.1)}
+.mclip.on{outline:4px solid #FFE066;outline-offset:1px;filter:brightness(1.18)}
+.mclip.dragging{opacity:.3}
+.mclip.ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);opacity:.95}
+.mclip.good{outline:4px solid #39D98A;outline-offset:1px}
+.mclip.bad{outline:4px dashed #FF9D00;outline-offset:1px}
+.mline{background:#1A1F4A;border-radius:18px;padding:6px 14px 12px;overflow-x:auto;display:flex;flex-direction:column;align-items:center}
+.mruler{position:relative;height:22px;margin-left:8px}
+.mruler span{position:absolute;top:0;height:22px;border-left:2px solid rgba(255,255,255,.35);padding-left:5px;font:600 14px/22px var(--display);color:#DCC8FF}
+.mtrack{position:relative;display:flex;align-items:center;gap:0;min-height:76px;padding:0 8px;box-sizing:content-box;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 88px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),#252B63;background-position:8px 0;border-radius:12px}
+.mtrack em{position:absolute;left:24px}
+.mcaret{position:absolute;top:6px;bottom:6px;width:6px;border-radius:3px;background:#FFE066;box-shadow:0 0 10px #FFE066}
+.mhead{position:absolute;top:-26px;bottom:-4px;width:3px;background:#FF9D00;box-shadow:0 0 8px #FF9D00;left:8px;pointer-events:none;z-index:3}
+.mhead::before{content:'';position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:10px solid #FF9D00}
+.mcaret[hidden],.mhead[hidden]{display:none}
+.mmsg{min-height:26px;margin:0;font:600 18px var(--display);color:var(--text)}
+.mmsg.warn{color:#FFE066}
+.mmsg.win{color:#7CFFB2;font-size:22px}
+.card.melody .actions{justify-content:center}
+.card.melody .actions button{font-size:18px}
 </style>
 <script src="../class-timer.js"></script>
 </head>
@@ -572,6 +604,12 @@ const GROWNUP_CHECK = false;
    🧩 MAZE LEVELS: board size in squares (columns x rows).
    The board size switch is hidden in Colors > Settings. To hide a level, set  locked:true
    ===================================================================== */
+/* =====================================================================
+   🗺 STARTING BOARD SIZE: 'hard' = big 18×14 map, 'easy' = small 12×10 map
+   Every new class starts with this size. (It can still be switched in Colors > ⚙️ Settings.)
+   ===================================================================== */
+const DEFAULT_LEVEL = 'hard';
+
 const LEVELS = {
   easy: { name:'Easy', cols:12, rows:10, locked:false },
   hard: { name:'Hard', cols:18, rows:14, locked:false }
@@ -580,10 +618,10 @@ const LEVELS = {
 const LKEY='santaSleighMaze.level';
 /* 🔄 NEW CLASS = FRESH GAME: when a new class period starts (times come from class-timer.js),
    the saved maze, reviews, map colors and builder timer from the last class are wiped.
-   The board size setting is kept. */
+   The board size also goes back to DEFAULT_LEVEL. */
 try{if(typeof periodStart==='function'){const P=String(periodStart()),PK='santaSleighMaze.period';
- if(localStorage.getItem(PK)!==P){Object.keys(localStorage).filter(k=>k.startsWith('santaSleighMaze.')&&k!==LKEY&&k!==PK).forEach(k=>localStorage.removeItem(k));localStorage.setItem(PK,P)}}}catch(_){}
-let LEVEL='easy';try{const l=localStorage.getItem(LKEY);if(LEVELS[l]&&!LEVELS[l].locked)LEVEL=l}catch(_){}
+ if(localStorage.getItem(PK)!==P){Object.keys(localStorage).filter(k=>k.startsWith('santaSleighMaze.')&&k!==PK).forEach(k=>localStorage.removeItem(k));localStorage.setItem(PK,P)}}}catch(_){}
+let LEVEL=LEVELS[DEFAULT_LEVEL]&&!LEVELS[DEFAULT_LEVEL].locked?DEFAULT_LEVEL:'easy';try{const l=localStorage.getItem(LKEY);if(LEVELS[l]&&!LEVELS[l].locked)LEVEL=l}catch(_){}
 const COLS=LEVELS[LEVEL].cols,ROWS=LEVELS[LEVEL].rows,N=COLS*ROWS,MAXP=5,START=Math.floor(ROWS*.43)*COLS,KEY='santaSleighMaze.v4'+(LEVEL==='hard'?'':'.'+LEVEL);
 document.documentElement.style.setProperty('--cols',COLS);document.documentElement.style.setProperty('--rows',ROWS);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -695,6 +733,8 @@ function devUpdate(){const nm=$('#devName');if(nm){const on=!!(st.shared&&st.cre
   devLast=left}
 }
 window.addEventListener('gateopen',devStart);
+/* 🔔 TEST SHORTCUT: open the page with ?song at the end of the address to jump straight to the Jingle Bells puzzle */
+if(/[?&]song\b/.test(location.search))window.addEventListener('gateopen',()=>setTimeout(()=>openModal('melody'),300));
 
 /* ---------- board ---------- */
 const board=$('#board'),wrap=$('#wrap'),sl=$('#sleigh');
@@ -980,11 +1020,87 @@ function santaJump(cb){
   el.animate([{transform:`translate(${x1}px,${y1}px)`},{transform:`translate(${x1}px,${y1-H*.12}px)`,offset:.2},{transform:`translate(${x1}px,${y1+eh*1.02}px)`}],{duration:620,easing:'ease-in',fill:'forwards'})
    .onfinish=()=>{el.remove();setTimeout(cb,450)}};
 }
+/* =====================================================================
+   🔔 JINGLE BELLS PUZZLE — after the player wins, each present holds a piece of the chorus.
+   Put the 5 presents in order on the timeline to play the song. (Melody from 1857, free to use.)
+   ===================================================================== */
+const NOTE={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99}, BEAT=.3;
+const SONG=[
+ [['E',1],['E',1],['E',2],['E',1],['E',1],['E',2]],              // Jingle bells, jingle bells
+ [['E',1],['G',1],['C',1.5],['D',.5],['E',3]],                    // jingle all the way!
+ [['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1]],    // Oh what fun it is to ride
+ [['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1]],             // in a one-horse open
+ [['D',2],['G',2.5]]                                              // sleigh, hey!
+];
+let mSeq=[],mColor=[],mTrayOrder=[],mWrong=0,mBusy=false,mTimers=[],mRaf=0,mChecked=false;
+const BW=22;   // timeline: pixels per beat (4 beats = 1 measure)
+function bell(f,t,d){   // a soft bell sound (plays even if the sound button is off: the song is the puzzle)
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const t0=ac.currentTime+t,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.22,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+Math.max(d,.25)+.35);
+  [[f,'triangle',1],[f*2,'sine',.35],[f*3,'sine',.12]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=fr;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t0);o.stop(t0+Math.max(d,.25)+.4)})}catch(_){}}
+const partBeats=p=>SONG[p].reduce((a,[,b])=>a+b,0);
+const TOTAL_BEATS=[0,1,2,3,4].reduce((a,p)=>a+partBeats(p),0);
+function playPart(p,t=0){let x=t;SONG[p].forEach(([n,b])=>{bell(NOTE[n],x,b*BEAT*.9);x+=b*BEAT});return x}
+function mStop(){mTimers.forEach(clearTimeout);mTimers=[];cancelAnimationFrame(mRaf);mBusy=false;const ph=$('#mHead');if(ph)ph.hidden=true;card.querySelectorAll('.mclip.on').forEach(e=>e.classList.remove('on'))}
+function mInit(){mStop();mSeq=[];mWrong=0;mChecked=false;
+ mColor=[0,1,2,3,4].sort(()=>Math.random()-.5);              // which present color holds which piece
+ do{mTrayOrder=[0,1,2,3,4].sort(()=>Math.random()-.5)}while(mTrayOrder.every((p,i)=>p===i))}
+/* a sound clip: present-colored bar, as long as its piece of the song, with little note dashes (higher note = higher dash) */
+function mClip(p,where){const g=GIFTS[mColor[p]];let x=0;
+ const notes=SONG[p].map(([n,b])=>{const d=`<i style="left:${x*BW+2}px;width:${Math.max(b*BW-4,6)}px;bottom:${6+'CDEFG'.indexOf(n)*6}px"></i>`;x+=b;return d}).join('');
+ const ok=mChecked&&where==='line'?(mSeq.indexOf(p)===p?' good':' bad'):'';
+ return `<div class="mclip${ok}" data-p="${p}" style="width:${partBeats(p)*BW}px;--c:${g[1]}" role="button" tabindex="0" aria-label="${g[0]} present sound"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-gift${mColor[p]}"/></svg><span class="mnotes">${notes}</span></div>`}
+function mDraw(){
+ const tray=$('#mTray'),line=$('#mLine');if(!tray)return;
+ tray.innerHTML=mTrayOrder.filter(p=>!mSeq.includes(p)).map(p=>mClip(p,'tray')).join('')||'<em>All presents are on the timeline!</em>';
+ const meas=Math.ceil(TOTAL_BEATS/4);
+ line.innerHTML=`<div class="mruler" style="width:${meas*4*BW}px">${Array.from({length:meas},(_,i)=>`<span style="left:${i*4*BW}px">${i+1}</span>`).join('')}</div>
+  <div class="mtrack" id="mTrack" style="width:${meas*4*BW}px">${mSeq.map(p=>mClip(p,'line')).join('')}${mSeq.length?'':'<em>Drag the presents here ➜ in order</em>'}<b class="mcaret" id="mCaret" hidden></b><b class="mhead" id="mHead" hidden></b></div>`;
+ card.querySelectorAll('.mclip').forEach(b=>b.addEventListener('pointerdown',mDown));
+}
+function mMsg(t,cls=''){const m=$('#mMsg');if(m){m.textContent=t;m.className='mmsg '+cls}}
+function mHearClip(p){if(mBusy)return;mStop();const el=card.querySelector(`.mclip[data-p="${p}"]`);el&&el.classList.add('on');const d=playPart(p);mTimers.push(setTimeout(()=>el&&el.classList.remove('on'),d*1000))}
+function mInsertAt(x){   // where in the timeline order a drop at screen x goes
+ const cl=[...card.querySelectorAll('#mTrack .mclip:not(.dragging)')];let k=0;cl.forEach(c=>{const r=c.getBoundingClientRect();if(x>r.left+r.width/2)k++});return k}
+function mDown(e){if(mBusy)return;const b=e.currentTarget,p=+b.dataset.p,x0=e.clientX,y0=e.clientY;let ghost=null;e.preventDefault();
+ const caret=$('#mCaret'),track=$('#mTrack');
+ const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>6){ghost=b.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);b.classList.add('dragging')}
+  if(!ghost)return;ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+  const over=document.elementFromPoint(ev.clientX,ev.clientY);const onLine=over&&over.closest('#mLine');
+  if(onLine){const k=mInsertAt(ev.clientX),cl=[...track.querySelectorAll('.mclip:not(.dragging)')];
+   const tr=track.getBoundingClientRect();let cx=k<cl.length?cl[k].getBoundingClientRect().left:(cl.length?cl[cl.length-1].getBoundingClientRect().right:tr.left+8);
+   caret.hidden=false;caret.style.left=(cx-tr.left-3)+'px'}else caret.hidden=true};
+ const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);caret&&(caret.hidden=true);
+  if(!ghost){mHearClip(p);return}   // a tap: hear it
+  ghost.remove();b.classList.remove('dragging');const over=document.elementFromPoint(ev.clientX,ev.clientY);
+  if(over&&over.closest('#mLine')){const k=mInsertAt(ev.clientX);const was=mSeq.indexOf(p);if(was>=0)mSeq.splice(was,1);mSeq.splice(k,0,p);sfx.place()}
+  else if(over&&over.closest('#mTray')&&mSeq.includes(p)){mSeq.splice(mSeq.indexOf(p),1);sfx.erase()}
+  mChecked=false;mMsg('');mDraw()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+function mPlaySeq(seq,done){mStop();mBusy=true;let t=0;const starts=[];
+ seq.forEach(p=>{starts.push(t);t=playPart(p,t)});
+ const head=$('#mHead'),total=t,t0=performance.now(),px=seq.reduce((a,p)=>a+partBeats(p),0)*BW;
+ if(head){head.hidden=false}
+ const step=()=>{const el=(performance.now()-t0)/1000,f=Math.min(el/total,1);if(head)head.style.left=(8+f*px)+'px';
+  const cur=starts.filter(x=>x<=el).length-1;card.querySelectorAll('#mTrack .mclip').forEach((c,i)=>c.classList.toggle('on',i===cur&&f<1));
+  if(f<1)mRaf=requestAnimationFrame(step)};
+ mRaf=requestAnimationFrame(step);
+ mTimers.push(setTimeout(()=>{mStop();done&&done()},total*1000+250))}
+const mActs=({
+ mHear:()=>{if(mBusy)return;mMsg('🎧 This is how the song goes…');mStop();mBusy=true;let t=0;[0,1,2,3,4].forEach(p=>t=playPart(p,t));mTimers.push(setTimeout(()=>{mBusy=false;mMsg('')},t*1000+200))},
+ mPlay:()=>{if(mBusy)return;if(mSeq.length<5){mMsg('Put all 5 presents on the timeline first!','warn');sfx.bump();return}
+  mMsg('▶ Playing your song…');mPlaySeq(mSeq,()=>{
+   const ok=mSeq.every((p,i)=>p===i);mChecked=true;mDraw();
+   if(ok){mMsg('🎄 You unlocked Jingle Bells! Ho ho ho!','win');confetti();sfx.open();$('#mPlayBtn').hidden=true;$('#mSkip').hidden=true;$('#mDone').hidden=false}
+   else{mWrong++;mMsg('Hmm… not quite the song yet. The green presents are in the right spot. Move the others and try again!','warn');if(mWrong>=3)$('#mSkip').hidden=false}})},
+ mSkip:()=>{mStop();openModal('review',{finished:true})},
+ mDone:()=>{mStop();openModal('review',{finished:true})}
+});
 function win(){
  done=true;tEnd=Date.now();clearInterval(tick);stats();
  setTimeout(()=>santaJump(()=>{sfx.win();confetti();
   if(mode==='test'){st.tested=true;save();drawSide();setTimeout(()=>openModal('passed'),700)}
-  else setTimeout(()=>openModal('review',{finished:true}),1000)}),180);
+  else setTimeout(()=>openModal('melody'),1000)}),180);   // 🔔 song puzzle, then the review
 }
 /* before testing: every present and the chimney must be reachable; obstacles count as closed */
 let flashLater=null;
@@ -1029,6 +1145,12 @@ function openModal(kind,o={}){
  else if(kind==='share')h=`<h2>🎁 Share your maze</h2><p class="sub"><span class="who">Step 1 · Builder</span>Fill this in, then swap laptops with a friend.</p>
    <label>Your name (developer)<input id="fCreator" maxlength="20" autocomplete="off"></label>
    <p class="err" id="err"></p><div class="actions"><button type="button" data-act="close">Cancel</button><button type="button" class="primary" data-act="doShare">Share it!</button></div>`;
+ else if(kind==='melody'){mInit();h=`<h2>🔔 Unlock the Christmas song!</h2>
+   <p class="sub">Each present hides a piece of a song. Tap a present to hear it. Drag the presents onto the timeline in the right order, then press <b>▶ Play song</b>.</p>
+   <div class="mtray" id="mTray" aria-label="Presents"></div>
+   <div class="mline" id="mLine"></div>
+   <p class="mmsg" id="mMsg" aria-live="polite"></p>
+   <div class="actions"><button type="button" data-act="mHear">🎧 Hear the real song</button><button type="button" data-act="mSkip" id="mSkip" hidden>Skip</button><button type="button" class="primary" data-act="mPlay" id="mPlayBtn">▶ Play song</button><button type="button" class="primary" data-act="mDone" id="mDone" hidden>Continue ▶</button></div>`}
  else if(kind==='handoff')h=`<h2 class="swaph">SWAP LAPTOPS</h2>
    <p class="swapm">Let your partner use your laptop.</p>
    <div class="actions"><button type="button" class="primary" data-act="beginPlay">I'm the player. Let's go!</button></div>`;
@@ -1060,8 +1182,9 @@ function openModal(kind,o={}){
    <div class="actions"><button type="button" class="primary" data-act="close">Fix my maze</button></div>`;
  else if(kind==='reset')h=`<h2>Start a new maze?</h2><p>This clears your board and its reviews.</p>
    <div class="actions"><button type="button" data-act="close">Cancel</button><button type="button" class="primary" data-act="doReset">Yes, start fresh</button></div>`;
- card.className='card'+(kind==='review'||kind==='newrev'||kind==='mail'?' letter':'')+(kind==='newrev'||kind==='mail'?' bigread':'')+(kind==='handoff'?' center':'');
+ card.className='card'+(kind==='melody'?' melody':'')+(kind==='review'||kind==='newrev'||kind==='mail'?' letter':'')+(kind==='newrev'||kind==='mail'?' bigread':'')+(kind==='handoff'?' center':'');
  card.innerHTML=h;scrim.hidden=false;
+ if(kind==='melody')mDraw();
  if(kind==='review'||kind==='newrev'){tone(300,.12,0,'triangle',.05);tone(420,.12,.12,'triangle',.05);tone(560,.16,.24,'triangle',.05)}   // paper unfolding
  if(kind==='share')$('#fCreator').value=st.creator;
  const f=card.querySelector('input,.primary');if(f)f.focus({preventScroll:true});
@@ -1103,9 +1226,10 @@ const acts={
  chipDel:b=>{if(running)return;const i=+b.dataset.i;prog.splice(i,1);if(selIdx===i)selIdx=-1;else if(selIdx>i)selIdx--;if(insIdx>i)insIdx--;if(insIdx>=prog.length)insIdx=-1;sfx.erase();if(i<execIdx)resetRun();else drawProg()}, run, stepOne,
  sound:b=>{sound=!sound;b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound)try{speechSynthesis.cancel()}catch(_){}}
 };
+Object.assign(acts,mActs);   // Jingle Bells puzzle buttons
 document.addEventListener('click',e=>{if(!e.target.closest('.ddw'))card.querySelectorAll('.ddl').forEach(x=>x.hidden=true);const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=acts[b.dataset.act];if(f)f(b)});
 document.addEventListener('keydown',e=>{
- if(!scrim.hidden){if(e.key==='Escape'&&!['handoff','review'].includes(form.kind))closeModal();return}
+ if(!scrim.hidden){if(e.key==='Escape'&&!['handoff','review','melody'].includes(form.kind))closeModal();return}
  if(mode==='build'||e.target.matches('input,textarea'))return;
  const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
  const pj={p:'pick',P:'pick',j:'jump',J:'jump'}[e.key];
