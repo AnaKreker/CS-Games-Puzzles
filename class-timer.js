@@ -2,7 +2,7 @@
 // Change your class times HERE only (24-hour time: 1 PM = 13:00).
 const CLASS_STARTS = ["11:35", "12:45", "13:30"];
 const CLASS_MINUTES = 39;       // the "Time is Over!" pop-up appears this many minutes after each class starts
-const LAST_CLASS_MINUTES = 35;  // ...but this many minutes after the LAST class of the day starts
+const LAST_CLASS_MINUTES = 38;  // ...but this many minutes after the LAST class of the day starts
 const MESSAGE_MINUTES = 2;     // the pop-up stays up this long at most (it also goes away when the next class starts)
 const COUNTDOWN_MINUTES = 3;    // a small countdown clock shows this many minutes before the pop-up
 const MESSAGE_TITLE = "Time is Over!";
