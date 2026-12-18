@@ -139,6 +139,95 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 .mmsg.win{color:#7CFFB2;font-size:22px}
 .card.melody .actions{justify-content:center}
 .card.melody .actions button{font-size:18px}
+/* 🎸 Santa's band: celebration after the Jingle Bells puzzle */
+.card.party{width:min(740px,96vw);text-align:center;gap:8px}
+.card.party h2{font-size:32px;color:#FFE066}
+.card.party p.pmsg{margin:2px 0;font-size:19px}
+.card.party .actions{justify-content:center}
+@keyframes ptpop{from{transform:scale(.6);opacity:0}}
+.party .stage{position:relative;height:330px;border-radius:18px;overflow:hidden;background:linear-gradient(#0F1440 0%,#25307A 60%,#3B4BB0 100%)}
+.party .bg{position:absolute;inset:0;width:100%;height:100%}
+.party .tstar{transform-box:fill-box;transform-origin:center;animation:pttw 1.6s ease-in-out infinite}
+.party .ground{position:absolute;left:-5%;right:-5%;bottom:-40px;height:110px;background:#F2FBFF;border-radius:50% 50% 0 0/60px 60px 0 0;box-shadow:0 -6px 0 #D3ECF5 inset}
+.party .ground2{position:absolute;left:-20%;width:70%;bottom:20px;height:70px;background:#DDF2F9;border-radius:50%}
+.party .ground3{position:absolute;right:-20%;width:65%;bottom:24px;height:64px;background:#E7F6FB;border-radius:50%}
+.party .moon{position:absolute;right:42px;top:28px;width:46px;height:46px;border-radius:50%;background:#FFF4C2;box-shadow:0 0 30px #FFF4C2}
+.party .st{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:pttw 2s ease-in-out infinite}
+@keyframes pttw{50%{opacity:.2;transform:scale(.6)}}
+.party .dancer{position:absolute;transform-origin:50% 100%}
+.party .d-santa{left:50%;margin-left:-60px;bottom:42px;width:120px;height:198px;animation:ptrockbob .6s ease-in-out infinite;z-index:2}
+.party .d-deer1{left:6%;bottom:53px;width:130px;height:173px;animation:ptrockbob .6s ease-in-out infinite .15s;z-index:2}
+.party .d-deer2{right:7%;bottom:70px;width:120px;height:160px;animation:ptrockbob .6s ease-in-out infinite;z-index:1}
+.party .d-kit{right:3%;bottom:38px;width:175px;height:113px;z-index:2}
+@keyframes ptrockbob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(3px)}}
+.party .santafull.rock .ar1{transform:rotate(50deg)}
+.party .santafull.rock .ar2{animation:ptstrumS .3s ease-in-out infinite alternate}
+@keyframes ptstrumS{from{transform:rotate(36deg)}to{transform:rotate(64deg)}}
+.party .santafull.rock .lg2{animation:pttap .6s ease-in-out infinite}
+@keyframes pttap{0%,60%,100%{transform:none}30%{transform:rotate(-10deg)}}
+.party .deer.rock .ar1{transform:rotate(38deg)}
+.party .deer.rock .ar2{animation:ptstrumD .3s ease-in-out infinite alternate}
+@keyframes ptstrumD{from{transform:rotate(62deg)}to{transform:rotate(88deg)}}
+.party .deer.rock .hd,.party .deer.drum .hd{animation:ptheadbang .3s ease-in-out infinite alternate}
+@keyframes ptheadbang{from{transform:rotate(-6deg)}to{transform:rotate(8deg) translateY(1.5px)}}
+.party .deer.rock .lg1{animation:pttap .6s ease-in-out infinite}
+.party .deer.drum .ar1{animation:pthitL .3s ease-in infinite alternate}
+.party .deer.drum .ar2{animation:pthitR .3s ease-in infinite alternate-reverse}
+@keyframes pthitL{from{transform:rotate(-35deg)}to{transform:rotate(25deg)}}
+@keyframes pthitR{from{transform:rotate(35deg)}to{transform:rotate(-25deg)}}
+.party .kit{width:100%;height:100%;overflow:visible}
+.party .kit .bass,.party .kit .cym,.party .kit .snare,.party .kit .tom{transform-box:fill-box;transform-origin:center}
+.party .kit .bass{animation:ptboom .6s ease-out infinite}
+@keyframes ptboom{0%{transform:scale(1.07)}30%,100%{transform:scale(1)}}
+.party .kit .cym{animation:ptcym .6s ease-out infinite .3s}
+@keyframes ptcym{0%{transform:rotate(-12deg)}50%,100%{transform:rotate(0)}}
+.party .kit .snare{animation:ptsn .6s ease-out infinite .3s}
+.party .kit .tom{animation:ptsn .6s ease-out infinite}
+@keyframes ptsn{0%{transform:translateY(2px)}40%,100%{transform:none}}
+.party .d-deer2 svg{transform:scaleX(-1)}
+.party .dancer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+@keyframes ptgroove{0%,100%{transform:rotate(-6deg) scaleY(1)}25%{transform:rotate(0) scaleY(.94)}50%{transform:rotate(6deg) scaleY(1)}75%{transform:rotate(0) scaleY(.94)}}
+@keyframes ptgroove2{0%,100%{transform:rotate(7deg) scaleY(.95)}50%{transform:rotate(-7deg) scaleY(1)}}
+@keyframes ptbounceOld{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(6deg)}}
+@keyframes ptbounce2{0%,100%{transform:translateY(-18px) rotate(8deg)}50%{transform:translateY(0) rotate(-8deg) scaleY(.94)}}
+.party .shadow{z-index:0;position:absolute;bottom:58px;height:12px;border-radius:50%;background:rgba(20,40,90,.25);animation:ptshad .68s ease-in-out infinite}
+@keyframes ptshad{50%{transform:scaleX(.75);opacity:.6}}
+.party .notes{position:absolute;inset:0;pointer-events:none}
+.party .nt{position:absolute;bottom:200px;font-size:26px;color:#FFE066;animation:ptnt 2.4s ease-out infinite;opacity:0}
+@keyframes ptnt{0%{transform:translateY(0) rotate(-10deg);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) rotate(15deg);opacity:0}}
+.party .sn{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:ptfall linear infinite}
+@keyframes ptfall{to{transform:translate(30px,350px)}}
+.party .cf{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:ptcfall linear infinite}
+@keyframes ptcfall{to{transform:translate(-20px,350px) rotate(var(--r))}}
+.party .santafull{overflow:visible}
+.party .santafull .ar,.party .santafull .lg{transform-box:view-box}
+.party .santafull .ar1{transform-origin:14px 26px}
+.party .santafull .ar2{transform-origin:30px 26px}
+.party .santafull .lg1{transform-origin:17.5px 42px}
+.party .santafull .lg2{transform-origin:26.5px 42px}
+.party .santafull.wiggle .ar1{animation:ptsArmL .28s ease-in-out infinite alternate}
+.party .santafull.wiggle .ar2{animation:ptsArmR .28s ease-in-out infinite alternate}
+.party .santafull.wiggle .lg1{animation:ptsLegL .24s ease-in-out infinite alternate}
+.party .santafull.wiggle .lg2{animation:ptsLegR .24s ease-in-out infinite alternate}
+@keyframes ptsArmL{from{transform:rotate(10deg)}to{transform:rotate(125deg)}}
+@keyframes ptsArmR{from{transform:rotate(-10deg)}to{transform:rotate(-125deg)}}
+@keyframes ptsLegL{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
+@keyframes ptsLegR{from{transform:rotate(18deg)}to{transform:rotate(-22deg)}}
+.party .deer{overflow:visible}
+.party .deer .ar,.party .deer .lg,.party .deer .hd{transform-box:view-box}
+.party .deer .ar1{transform-origin:19px 40px}
+.party .deer .ar2{transform-origin:41px 40px}
+.party .deer .lg1{transform-origin:23px 56px}
+.party .deer .lg2{transform-origin:37px 56px}
+.party .deer .hd{transform-origin:30px 32px}
+.party .deer.wiggle .ar1{animation:ptdArmL .34s ease-in-out infinite alternate}
+.party .deer.wiggle .ar2{animation:ptdArmR .34s ease-in-out infinite alternate}
+.party .deer.wiggle .lg1{animation:ptsLegL .34s ease-in-out infinite alternate}
+.party .deer.wiggle .lg2{animation:ptsLegR .34s ease-in-out infinite alternate}
+.party .deer.wiggle .hd{animation:ptdHead .68s ease-in-out infinite alternate}
+@keyframes ptdArmL{from{transform:rotate(20deg)}to{transform:rotate(140deg)}}
+@keyframes ptdArmR{from{transform:rotate(-20deg)}to{transform:rotate(-140deg)}}
+@keyframes ptdHead{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 </style>
 <script src="../class-timer.js"></script>
 </head>
@@ -1091,11 +1180,56 @@ const mActs=({
  mPlay:()=>{if(mBusy)return;if(mSeq.length<5){mMsg('Put all 5 presents on the timeline first!','warn');sfx.bump();return}
   mMsg('▶ Playing your song…');mPlaySeq(mSeq,()=>{
    const ok=mSeq.every((p,i)=>p===i);mChecked=true;mDraw();
-   if(ok){mMsg('🎄 You unlocked Jingle Bells! Ho ho ho!','win');confetti();sfx.open();$('#mPlayBtn').hidden=true;$('#mSkip').hidden=true;$('#mDone').hidden=false}
+   if(ok){mMsg('🎄 You unlocked Jingle Bells! Ho ho ho!','win');sfx.open();$('#mPlayBtn').hidden=true;$('#mSkip').hidden=true;setTimeout(()=>{if(form.kind==='melody')openModal('party')},1300)}
    else{mWrong++;mMsg('Hmm… not quite the song yet. The green presents are in the right spot. Move the others and try again!','warn');if(mWrong>=3)$('#mSkip').hidden=false}})},
  mSkip:()=>{mStop();openModal('review',{finished:true})},
+ partyDone:()=>{partyStop();openModal('review',{finished:true})},
  mDone:()=>{mStop();openModal('review',{finished:true})}
 });
+/* ---- 🎸 Santa's band music (plays when the Jingle Bells puzzle is solved) ---- */
+const P_NOTE={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},P_BEAT=.3;
+const P_SONG=[[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2]],[['E',1],['G',1],['C',1.5],['D',.5],['E',4]],
+ [['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5]],[['E',1],['D',1],['D',1],['E',1],['D',2],['G',2]],
+ [['E',1],['E',1],['E',2],['E',1],['E',1],['E',2]],[['E',1],['G',1],['C',1.5],['D',.5],['E',4]],
+ [['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5]],[['G',1],['G',1],['F',1],['D',1],['C',4]]];
+
+let pShaper,pOut;
+function pRig(){   // guitar amp: distortion + a little echo
+ if(pShaper)return;pShaper=ac.createWaveShaper();const n=1024,c=new Float32Array(n),k=12;for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}pShaper.curve=c;pShaper.oversample='4x';
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;lp.Q.value=.6;const out=ac.createGain();out.gain.value=.42;
+ const dl=ac.createDelay();dl.delayTime.value=.27;const fb=ac.createGain();fb.gain.value=.28;const wet=ac.createGain();wet.gain.value=.35;
+ pShaper.connect(lp);lp.connect(out);out.connect(pOut);out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(pOut)}
+function pGuitar(f,t,d){   // electric guitar note (one octave lower, plucked, with a little vibrato on long notes)
+ pRig();const t0=ac.currentTime+t,g=ac.createGain();g.connect(pShaper);
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.5,t0+.006);g.gain.exponentialRampToValueAtTime(.22,t0+.18);g.gain.setValueAtTime(.22,t0+Math.max(d-.05,.18));g.gain.exponentialRampToValueAtTime(.0001,t0+d+.12);
+ const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.5;vg.gain.value=d>.5?3:0;vib.connect(vg);
+ [[f/4,'sawtooth',1],[f/4*1.004,'sawtooth',.7],[f/2,'triangle',.5]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=fr;vg.connect(o.frequency);gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t0);o.stop(t0+d+.2)});
+ vib.start(t0);vib.stop(t0+d+.2)}
+function pBass(f,t,d){   // plucked bass guitar
+ const t0=ac.currentTime+t,g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t0);lp.frequency.exponentialRampToValueAtTime(250,t0+d);lp.Q.value=4;
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.6,t0+.008);g.gain.exponentialRampToValueAtTime(.12,t0+d*.8);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.05);
+ lp.connect(g);g.connect(pOut);
+ [[f,'sawtooth',.6],[f,'sine',1],[f/2,'sine',.5]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=fr;gg.gain.value=v;o.connect(gg);gg.connect(lp);o.start(t0);o.stop(t0+d+.1)})}
+function pSnare(t){const len=.18,buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);
+ const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.7;g.gain.value=.45;s.connect(bp);bp.connect(g);g.connect(pOut);s.start(ac.currentTime+t);
+ const o=ac.createOscillator(),og=ac.createGain(),t0=ac.currentTime+t;o.type='triangle';o.frequency.setValueAtTime(220,t0);o.frequency.exponentialRampToValueAtTime(140,t0+.1);og.gain.setValueAtTime(.25,t0);og.gain.exponentialRampToValueAtTime(.0001,t0+.12);o.connect(og);og.connect(pOut);o.start(t0);o.stop(t0+.15)}
+function pKick(t){const t0=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.14);
+ g.gain.setValueAtTime(.8,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.32);o.connect(g);g.connect(pOut);o.start(t0);o.stop(t0+.3)}
+const P_BASSN={C:[65.41,98],F:[87.31,130.81],D:[73.42,110],G:[98,146.83]};
+const P_CHORDS='C C C C F C D G C C C C F C G C'.split(' ');   // one chord per bar (4 beats)
+function pJingle(t){const len=.12,buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+ const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;hp.type='highpass';hp.frequency.value=7000;g.gain.value=.1;s.connect(hp);hp.connect(g);g.connect(pOut);s.start(ac.currentTime+t)}
+function pBassOld(f,t,d){const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(pOut);o.start(t0);o.stop(t0+d+.05)}
+
+function partyMusic(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ pOut=ac.createGain();pOut.gain.value=1;pOut.connect(ac.destination);pShaper=null;let t=.15;
+ P_SONG.forEach(part=>part.forEach(([n,b])=>{pGuitar(P_NOTE[n],t,b*P_BEAT*.9);t+=b*P_BEAT}));
+ for(let x=.15;x<t;x+=P_BEAT)pJingle(x);
+ P_CHORDS.forEach((c,bar)=>{const [r,fi]=P_BASSN[c],x=.15+bar*4*P_BEAT;
+  pBass(r,x,P_BEAT*.95);pBass(fi,x+P_BEAT,P_BEAT*.95);pBass(r,x+2*P_BEAT,P_BEAT*.95);pBass(fi,x+3*P_BEAT,P_BEAT*.45);pBass(r,x+3.5*P_BEAT,P_BEAT*.45);
+  pKick(x);pKick(x+1.5*P_BEAT);pKick(x+2*P_BEAT);pSnare(x+P_BEAT);pSnare(x+3*P_BEAT);if(bar%4===3){pSnare(x+3.5*P_BEAT);pKick(x+3.5*P_BEAT)}})}catch(_){}}
+function partyStop(){try{if(pOut){const t=ac.currentTime;pOut.gain.setValueAtTime(pOut.gain.value,t);pOut.gain.linearRampToValueAtTime(0,t+.3);const o=pOut;setTimeout(()=>o.disconnect(),400);pOut=null}}catch(_){}}
+
 function win(){
  done=true;tEnd=Date.now();clearInterval(tick);stats();
  setTimeout(()=>santaJump(()=>{sfx.win();confetti();
@@ -1151,6 +1285,113 @@ function openModal(kind,o={}){
    <div class="mline" id="mLine"></div>
    <p class="mmsg" id="mMsg" aria-live="polite"></p>
    <div class="actions"><button type="button" data-act="mHear">🎧 Hear the real song</button><button type="button" data-act="mSkip" id="mSkip" hidden>Skip</button><button type="button" class="primary" data-act="mPlay" id="mPlayBtn">▶ Play song</button><button type="button" class="primary" data-act="mDone" id="mDone" hidden>Continue ▶</button></div>`}
+ else if(kind==='party'){h=`<h2>Ho ho ho! You played Jingle Bells!</h2>
+   <div class="stage">
+  <b class="st" style="left:65.6%;top:27.8%;animation-delay:-1.9s"></b><b class="st" style="left:80.5%;top:7.0%;animation-delay:-1.9s"></b><b class="st" style="left:34.5%;top:23.9%;animation-delay:-1.1s"></b><b class="st" style="left:66.0%;top:21.8%;animation-delay:-0.1s"></b><b class="st" style="left:30.3%;top:29.9%;animation-delay:-1.5s"></b><b class="st" style="left:64.0%;top:30.0%;animation-delay:-0.3s"></b><b class="st" style="left:37.6%;top:37.0%;animation-delay:-0.9s"></b><b class="st" style="left:12.4%;top:23.7%;animation-delay:-1.8s"></b><b class="st" style="left:63.9%;top:27.0%;animation-delay:-0.8s"></b><b class="st" style="left:30.9%;top:9.9%;animation-delay:-1.0s"></b><b class="st" style="left:77.1%;top:29.1%;animation-delay:-0.2s"></b><b class="st" style="left:19.4%;top:23.5%;animation-delay:-1.2s"></b><b class="st" style="left:39.6%;top:6.7%;animation-delay:-0.5s"></b><b class="st" style="left:7.1%;top:8.1%;animation-delay:-1.0s"></b><div class="moon"></div>
+  <svg class="bg" viewBox="0 0 680 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <path d="M-10 240Q120 205 260 236T520 228T700 236V340H-10Z" fill="#DDF2F9"/>
+ <g opacity="0.85"><rect x="37.6" y="224.4" width="4.8" height="4.8" fill="#5A3A22"/><path d="M40 168.0L50.2 196.8Q40 193.2 29.8 196.8Z" fill="#2C5E5A"/><path d="M40 168.0L44.6 180.1Q40 176.6 35.4 180.1Z" fill="#F2FBFF"/><path d="M40 184.8L54.0 213.6Q40 210.0 26.0 213.6Z" fill="#2C5E5A"/><path d="M40 184.8L46.3 196.9Q40 193.4 33.7 196.9Z" fill="#F2FBFF"/><path d="M40 199.2L58.6 228.0Q40 224.4 21.4 228.0Z" fill="#2C5E5A"/><path d="M40 199.2L48.4 211.3Q40 207.8 31.6 211.3Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="93.1" y="229.1" width="3.8" height="3.8" fill="#5A3A22"/><path d="M95 184.0L103.2 207.0Q95 204.2 86.8 207.0Z" fill="#2C5E5A"/><path d="M95 184.0L98.7 193.7Q95 190.9 91.3 193.7Z" fill="#F2FBFF"/><path d="M95 197.4L106.2 220.5Q95 217.6 83.8 220.5Z" fill="#2C5E5A"/><path d="M95 197.4L100.0 207.1Q95 204.4 90.0 207.1Z" fill="#F2FBFF"/><path d="M95 209.0L109.9 232.0Q95 229.1 80.1 232.0Z" fill="#2C5E5A"/><path d="M95 209.0L101.7 218.6Q95 215.9 88.3 218.6Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="167.4" y="222.0" width="5.3" height="5.3" fill="#5A3A22"/><path d="M170 160.0L181.3 191.7Q170 187.7 158.7 191.7Z" fill="#2C5E5A"/><path d="M170 160.0L175.1 173.3Q170 169.5 164.9 173.3Z" fill="#F2FBFF"/><path d="M170 178.5L185.3 210.2Q170 206.2 154.7 210.2Z" fill="#2C5E5A"/><path d="M170 178.5L176.9 191.8Q170 188.0 163.1 191.8Z" fill="#F2FBFF"/><path d="M170 194.3L190.5 226.0Q170 222.0 149.5 226.0Z" fill="#2C5E5A"/><path d="M170 194.3L179.2 207.6Q170 203.8 160.8 207.6Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="517.5" y="222.3" width="5.0" height="5.0" fill="#5A3A22"/><path d="M520 164.0L530.6 193.8Q520 190.0 509.4 193.8Z" fill="#2C5E5A"/><path d="M520 164.0L524.8 176.5Q520 172.9 515.2 176.5Z" fill="#F2FBFF"/><path d="M520 181.4L534.4 211.1Q520 207.4 505.6 211.1Z" fill="#2C5E5A"/><path d="M520 181.4L526.5 193.9Q520 190.3 513.5 193.9Z" fill="#F2FBFF"/><path d="M520 196.2L539.2 226.0Q520 222.3 500.8 226.0Z" fill="#2C5E5A"/><path d="M520 196.2L528.6 208.7Q520 205.2 511.4 208.7Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="597.9" y="226.9" width="4.2" height="4.2" fill="#5A3A22"/><path d="M600 178.0L608.9 203.0Q600 199.8 591.1 203.0Z" fill="#2C5E5A"/><path d="M600 178.0L604.0 188.5Q600 185.5 596.0 188.5Z" fill="#F2FBFF"/><path d="M600 192.6L612.1 217.5Q600 214.4 587.9 217.5Z" fill="#2C5E5A"/><path d="M600 192.6L605.4 203.0Q600 200.0 594.6 203.0Z" fill="#F2FBFF"/><path d="M600 205.0L616.1 230.0Q600 226.9 583.9 230.0Z" fill="#2C5E5A"/><path d="M600 205.0L607.3 215.5Q600 212.5 592.7 215.5Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="653.2" y="229.4" width="3.5" height="3.5" fill="#5A3A22"/><path d="M655 188.0L662.5 209.1Q655 206.5 647.5 209.1Z" fill="#2C5E5A"/><path d="M655 188.0L658.4 196.9Q655 194.3 651.6 196.9Z" fill="#F2FBFF"/><path d="M655 200.3L665.2 221.4Q655 218.8 644.8 221.4Z" fill="#2C5E5A"/><path d="M655 200.3L659.6 209.2Q655 206.7 650.4 209.2Z" fill="#F2FBFF"/><path d="M655 210.9L668.6 232.0Q655 229.4 641.4 232.0Z" fill="#2C5E5A"/><path d="M655 210.9L661.1 219.8Q655 217.2 648.9 219.8Z" fill="#F2FBFF"/></g><g opacity="0.85"><rect x="248.4" y="227.6" width="3.2" height="3.2" fill="#5A3A22"/><path d="M250 190.0L256.8 209.2Q250 206.8 243.2 209.2Z" fill="#2C5E5A"/><path d="M250 190.0L253.1 198.1Q250 195.8 246.9 198.1Z" fill="#F2FBFF"/><path d="M250 201.2L259.3 220.4Q250 218.0 240.7 220.4Z" fill="#2C5E5A"/><path d="M250 201.2L254.2 209.3Q250 207.0 245.8 209.3Z" fill="#F2FBFF"/><path d="M250 210.8L262.4 230.0Q250 227.6 237.6 230.0Z" fill="#2C5E5A"/><path d="M250 210.8L255.6 218.9Q250 216.6 244.4 218.9Z" fill="#F2FBFF"/></g>
+ <path d="M-10 266Q340 256 690 266V340H-10Z" fill="#F2FBFF"/><path d="M-10 276Q340 266 690 276" stroke="#D3ECF5" stroke-width="3" fill="none"/>
+ <g opacity="1"><rect x="23.6" y="263.4" width="8.8" height="8.8" fill="#5A3A22"/><path d="M28 160.0L46.8 212.8Q28 206.2 9.2 212.8Z" fill="#1F7A5C"/><path d="M28 160.0L36.4 182.2Q28 175.8 19.6 182.2Z" fill="#F2FBFF"/><path d="M28 190.8L53.6 243.6Q28 237.0 2.4 243.6Z" fill="#1F7A5C"/><path d="M28 190.8L39.5 213.0Q28 206.6 16.5 213.0Z" fill="#F2FBFF"/><path d="M28 217.2L62.1 270.0Q28 263.4 -6.1 270.0Z" fill="#1F7A5C"/><path d="M28 217.2L43.3 239.4Q28 233.0 12.7 239.4Z" fill="#F2FBFF"/></g><g opacity="1"><rect x="645.2" y="262.8" width="9.6" height="9.6" fill="#5A3A22"/><path d="M650 150.0L670.5 207.6Q650 200.4 629.5 207.6Z" fill="#1F7A5C"/><path d="M650 150.0L659.2 174.2Q650 167.3 640.8 174.2Z" fill="#F2FBFF"/><path d="M650 183.6L677.9 241.2Q650 234.0 622.1 241.2Z" fill="#1F7A5C"/><path d="M650 183.6L662.6 207.8Q650 200.9 637.4 207.8Z" fill="#F2FBFF"/><path d="M650 212.4L687.2 270.0Q650 262.8 612.8 270.0Z" fill="#1F7A5C"/><path d="M650 212.4L666.7 236.6Q650 229.7 633.3 236.6Z" fill="#F2FBFF"/></g><g transform="translate(-262 0)"><g opacity="1"><rect x="462.0" y="257.0" width="12.0" height="12.0" fill="#5A3A22"/><path d="M468 116.0L493.6 188.0Q468 179.0 442.4 188.0Z" fill="#1E8F5E"/><path d="M468 116.0L479.5 146.2Q468 137.6 456.5 146.2Z" fill="#E9FBFF"/><path d="M468 158.0L502.9 230.0Q468 221.0 433.1 230.0Z" fill="#1E8F5E"/><path d="M468 158.0L483.7 188.2Q468 179.6 452.3 188.2Z" fill="#E9FBFF"/><path d="M468 194.0L514.5 266.0Q468 257.0 421.5 266.0Z" fill="#1E8F5E"/><path d="M468 194.0L488.9 224.2Q468 215.6 447.1 224.2Z" fill="#E9FBFF"/></g><path d="M442 170Q468 182 490 166M428 204Q468 220 506 200" fill="none" stroke="#FFE066" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="454" cy="154" r="5" fill="#E6333F" stroke="#fff" stroke-width="1.2"/><circle cx="452.5" cy="152.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="480" cy="162" r="5" fill="#FFC83D" stroke="#fff" stroke-width="1.2"/><circle cx="478.5" cy="160.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="444" cy="186" r="5" fill="#5AAEFF" stroke="#fff" stroke-width="1.2"/><circle cx="442.5" cy="184.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="470" cy="180" r="5" fill="#C77DFF" stroke="#fff" stroke-width="1.2"/><circle cx="468.5" cy="178.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="492" cy="192" r="5" fill="#FF9D00" stroke="#fff" stroke-width="1.2"/><circle cx="490.5" cy="190.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="436" cy="218" r="5" fill="#F5F5F5" stroke="#fff" stroke-width="1.2"/><circle cx="434.5" cy="216.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="460" cy="210" r="5" fill="#E6333F" stroke="#fff" stroke-width="1.2"/><circle cx="458.5" cy="208.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="484" cy="222" r="5" fill="#FFC83D" stroke="#fff" stroke-width="1.2"/><circle cx="482.5" cy="220.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="504" cy="226" r="5" fill="#5AAEFF" stroke="#fff" stroke-width="1.2"/><circle cx="502.5" cy="224.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="450" cy="236" r="5" fill="#C77DFF" stroke="#fff" stroke-width="1.2"/><circle cx="448.5" cy="234.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="472" cy="236" r="5" fill="#FF9D00" stroke="#fff" stroke-width="1.2"/><circle cx="470.5" cy="234.5" r="1.4" fill="#fff" opacity=".7"/><path d="M468 102l4.5 9 10 1.4-7.3 7 1.8 10-9-4.8-9 4.8 1.8-10-7.3-7 10-1.4z" fill="#FFE066" stroke="#fff" stroke-width="1.4" class="tstar"/><g><rect x="422" y="248" width="22" height="18" rx="2.5" fill="#E6333F" stroke="#fff" stroke-width="1.2"/><rect x="431.0" y="248" width="4" height="18" fill="#FFE066"/><rect x="421" y="248" width="24" height="4.5" rx="2" fill="#E6333F" stroke="#fff" stroke-width="1"/><path d="M433.0 248c-3-6-10-5-8-1 1 2 5 2 8 1zM433.0 248c3-6 10-5 8-1-1 2-5 2-8 1z" fill="#FFE066"/></g><g><rect x="448" y="240" width="26" height="26" rx="2.5" fill="#2F8FE8" stroke="#fff" stroke-width="1.2"/><rect x="459.0" y="240" width="4" height="26" fill="#fff"/><rect x="447" y="240" width="28" height="6.5" rx="2" fill="#2F8FE8" stroke="#fff" stroke-width="1"/><path d="M461.0 240c-3-6-10-5-8-1 1 2 5 2 8 1zM461.0 240c3-6 10-5 8-1-1 2-5 2-8 1z" fill="#fff"/></g><g><rect x="478" y="250" width="20" height="16" rx="2.5" fill="#9B4DDB" stroke="#fff" stroke-width="1.2"/><rect x="486.0" y="250" width="4" height="16" fill="#fff"/><rect x="477" y="250" width="22" height="4.0" rx="2" fill="#9B4DDB" stroke="#fff" stroke-width="1"/><path d="M488.0 250c-3-6-10-5-8-1 1 2 5 2 8 1zM488.0 250c3-6 10-5 8-1-1 2-5 2-8 1z" fill="#fff"/></g><g><rect x="500" y="246" width="22" height="20" rx="2.5" fill="#22B35B" stroke="#fff" stroke-width="1.2"/><rect x="509.0" y="246" width="4" height="20" fill="#FFE066"/><rect x="499" y="246" width="24" height="5.0" rx="2" fill="#22B35B" stroke="#fff" stroke-width="1"/><path d="M511.0 246c-3-6-10-5-8-1 1 2 5 2 8 1zM511.0 246c3-6 10-5 8-1-1 2-5 2-8 1z" fill="#FFE066"/></g>
+</g></svg>
+  <div class="shadow" style="left:calc(6% + 25px);width:80px"></div><div class="shadow" style="right:calc(5% + 30px);width:110px"></div>
+  <div class="shadow" style="left:calc(50% - 45px);width:90px"></div>
+  <div class="dancer d-deer1"><svg class="deer rock" viewBox="0 0 60 80" aria-hidden="true">
+ <g class="lg lg1"><path d="M23 56v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M23 56v14" stroke="#8A5530" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="22.5" cy="72" rx="4.4" ry="2.8" fill="#3A2418" stroke="#fff" stroke-width="1"/></g>
+ <g class="lg lg2"><path d="M37 56v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M37 56v14" stroke="#8A5530" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="37.5" cy="72" rx="4.4" ry="2.8" fill="#3A2418" stroke="#fff" stroke-width="1"/></g>
+ <ellipse cx="30" cy="46" rx="13" ry="14" fill="#A0663A" stroke="#fff" stroke-width="1.2"/>
+ <ellipse cx="30" cy="49" rx="7.5" ry="9" fill="#F1D9B5"/>
+ <g class="ar ar1"><path d="M19 40l-7 7" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M19 40l-7 7" stroke="#A0663A" stroke-width="4.2" stroke-linecap="round"/><circle cx="11" cy="48" r="2.6" fill="#3A2418" stroke="#fff" stroke-width=".9"/></g><g transform="translate(33 51) rotate(-154.3) scale(1.1)">
+ <rect x="2" y="-1.3" width="28.0" height="2.6" rx="1" fill="#6B4226" stroke="#fff" stroke-width=".6"/>
+ <rect x="29.0" y="-2.4" width="5" height="4.8" rx="1.2" fill="#2B2D42" stroke="#fff" stroke-width=".6"/>
+ <path d="M-7-6.5Q-1-8.5 3-4.5Q7-3 7 0Q7 3 3 4.5Q-1 8.5-7 6.5Q-11 4-11 0Q-11-4-7-6.5Z" fill="#2F8FE8" stroke="#fff" stroke-width=".9"/>
+ <rect x="-5.5" y="-2.6" width="2.4" height="5.2" rx=".6" fill="#2B2D42"/><rect x="-1.5" y="-2.6" width="2.4" height="5.2" rx=".6" fill="#2B2D42"/>
+ <circle cx="-7.5" cy="4" r=".9" fill="#fff"/><circle cx="-5" cy="5" r=".9" fill="#fff"/>
+ <path d="M-6 -.8H33.0M-6 .8H33.0" stroke="#E8E8E8" stroke-width=".25"/>
+</g>
+ <g class="ar ar2"><path d="M41 40l7 7" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M41 40l7 7" stroke="#A0663A" stroke-width="4.2" stroke-linecap="round"/><circle cx="49" cy="48" r="2.6" fill="#3A2418" stroke="#fff" stroke-width=".9"/></g>
+ <path d="M19.5 34.5q10.5 5 21 0l-.5 4q-10 4.5-20 0z" fill="#22B35B" stroke="#fff" stroke-width="1"/>
+ <circle cx="30" cy="40" r="3.2" fill="#FFC83D" stroke="#fff" stroke-width=".9"/><path d="M28.6 40.6h2.8" stroke="#8A5A00" stroke-width=".8" stroke-linecap="round"/>
+ <g class="hd">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path id="ant" d="M22 13q-5-6-4-12M19.5 7l-5-3M21 3.5l-3-3M38 13q5-6 4-12M40.5 7l5-3M39 3.5l3-3"/>
+   <use href="#ant" stroke="#fff" stroke-width="4.2"/><use href="#ant" stroke="#C9A06A" stroke-width="2.4"/>
+  </g>
+  <path d="M17.5 17q-7-1-8.5-6 6-1 10 3z" fill="#A0663A" stroke="#fff" stroke-width="1"/><path d="M42.5 17q7-1 8.5-6-6-1-10 3z" fill="#A0663A" stroke="#fff" stroke-width="1"/>
+  <path d="M15.5 13q3.5 1.6 5 3.4" stroke="#F4B8C4" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44.5 13q-3.5 1.6-5 3.4" stroke="#F4B8C4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="30" cy="22" rx="11" ry="11.5" fill="#A0663A" stroke="#fff" stroke-width="1.2"/>
+  <ellipse cx="30" cy="28" rx="7" ry="5.4" fill="#F1D9B5"/>
+  <ellipse cx="30" cy="25.6" rx="3.2" ry="2.4" fill="#3A2418"/><ellipse cx="29" cy="24.9" rx="1" ry=".6" fill="#fff" opacity=".7"/>
+  <path d="M27.5 30q2.5 2 5 0" stroke="#3A2418" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <circle cx="25.4" cy="19.6" r="1.6" fill="#1f3740"/><circle cx="34.6" cy="19.6" r="1.6" fill="#1f3740"/><circle cx="25.9" cy="19.1" r=".5" fill="#fff"/><circle cx="35.1" cy="19.1" r=".5" fill="#fff"/>
+  <circle cx="22" cy="24.5" r="1.8" fill="#F4A6B5" opacity=".8"/><circle cx="38" cy="24.5" r="1.8" fill="#F4A6B5" opacity=".8"/>
+ </g>
+</svg></div>
+  <div class="dancer d-santa"><svg class="santafull rock" viewBox="4 -3 40 66" aria-hidden="true">
+ <g class="lg lg1"><path d="M17.5 42v11" stroke="#fff" stroke-width="5.4" stroke-linecap="round"/><path d="M17.5 42v11" stroke="#C9252F" stroke-width="4.2" stroke-linecap="round"/><path d="M13 53.5q0-3.5 4.5-3.5h1.5q2 0 2 3v2.5h-8z" fill="#2B2D42" stroke="#fff" stroke-width="0.88" stroke-linejoin="round"/><path d="M14 51.8h6" stroke="#f2fffd" stroke-width="1.6" stroke-linecap="round"/></g>
+ <g class="lg lg2"><path d="M26.5 42v11" stroke="#fff" stroke-width="5.4" stroke-linecap="round"/><path d="M26.5 42v11" stroke="#C9252F" stroke-width="4.2" stroke-linecap="round"/><path d="M31 53.5q0-3.5-4.5-3.5H25q-2 0-2 3v2.5h8z" fill="#2B2D42" stroke="#fff" stroke-width="0.88" stroke-linejoin="round"/><path d="M30 51.8h-6" stroke="#f2fffd" stroke-width="1.6" stroke-linecap="round"/></g>
+ <path d="M12.5 26q1-6 9.5-6t9.5 6l2.5 16q-12 3.5-24 0z" fill="#E8333F" stroke="#fff" stroke-width="0.99" stroke-linejoin="round"/>
+ <path d="M10 41.2q12 3.5 24 0l.4 2.6q-12.4 3.6-24.8 0z" fill="#f2fffd" stroke="#fff" stroke-width="0.83" stroke-linejoin="round"/>
+ <path d="M22 27v14" stroke="#f2fffd" stroke-width="2.6"/>
+ <path d="M11.5 33.5h21" stroke="#2B2D42" stroke-width="3.2"/><rect x="19.6" y="31.5" width="4.8" height="4" rx=".8" fill="#FFC83D" stroke="#fff" stroke-width="0.61"/>
+ <path d="M29 24q3 4 2.6 16" fill="none" stroke="#B81E2A" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+ <g class="ar ar1"><path d="M14 26l-5 9" stroke="#fff" stroke-width="5.1" stroke-linecap="round"/><path d="M14 26l-5 9" stroke="#E8333F" stroke-width="3.8" stroke-linecap="round"/><path d="M7.4 33.2l3.6 1.9" stroke="#f2fffd" stroke-width="2.4" stroke-linecap="round"/><circle cx="8.2" cy="37" r="2.6" fill="#2B2D42" stroke="#fff" stroke-width="0.72"/></g><g transform="translate(25 37) rotate(-147.5) scale(1)">
+ <rect x="2" y="-1.3" width="24.1" height="2.6" rx="1" fill="#6B4226" stroke="#fff" stroke-width=".6"/>
+ <rect x="25.1" y="-2.4" width="5" height="4.8" rx="1.2" fill="#2B2D42" stroke="#fff" stroke-width=".6"/>
+ <path d="M-7-6.5Q-1-8.5 3-4.5Q7-3 7 0Q7 3 3 4.5Q-1 8.5-7 6.5Q-11 4-11 0Q-11-4-7-6.5Z" fill="#FFC83D" stroke="#fff" stroke-width=".9"/>
+ <rect x="-5.5" y="-2.6" width="2.4" height="5.2" rx=".6" fill="#2B2D42"/><rect x="-1.5" y="-2.6" width="2.4" height="5.2" rx=".6" fill="#2B2D42"/>
+ <circle cx="-7.5" cy="4" r=".9" fill="#fff"/><circle cx="-5" cy="5" r=".9" fill="#fff"/>
+ <path d="M-6 -.8H29.1M-6 .8H29.1" stroke="#E8E8E8" stroke-width=".25"/>
+</g>
+ <g class="ar ar2"><path d="M30 26l5 9" stroke="#fff" stroke-width="5.1" stroke-linecap="round"/><path d="M30 26l5 9" stroke="#E8333F" stroke-width="3.8" stroke-linecap="round"/><path d="M36.6 33.2l-3.6 1.9" stroke="#f2fffd" stroke-width="2.4" stroke-linecap="round"/><circle cx="35.8" cy="37" r="2.6" fill="#2B2D42" stroke="#fff" stroke-width="0.72"/></g>
+ <circle cx="22" cy="14.5" r="7.5" fill="#FFC3A0" stroke="#fff" stroke-width="0.99"/>
+ <path d="M14.5 15c0 7.5 3.5 12 7.5 12s7.5-4.5 7.5-12c-2 2-4.3 3-7.5 3s-5.5-1-7.5-3z" fill="#f2fffd" stroke="#fff" stroke-width="0.99" stroke-linejoin="round"/>
+ <path d="M19 21.5q3 1.6 6 0" fill="none" stroke="#1f3740" stroke-width="1.3" stroke-linecap="round"/>
+ <path d="M14 10.5h16l7-6Q25-2.5 14 10.5z" fill="#E8333F" stroke="#fff" stroke-width="0.99" stroke-linejoin="round"/>
+ <circle cx="37" cy="5" r="3" fill="#f2fffd" stroke="#fff" stroke-width="0.88"/>
+ <rect x="13" y="8.5" width="18" height="4.5" rx="2.2" fill="#f2fffd" stroke="#fff" stroke-width="0.88"/>
+ <circle cx="19.4" cy="15.2" r="1.3" fill="#1f3740"/><circle cx="24.6" cy="15.2" r="1.3" fill="#1f3740"/><circle cx="22" cy="18" r="1.5" fill="#e89a8a"/>
+</svg></div>
+  <div class="dancer d-deer2"><svg class="deer drum" viewBox="0 0 60 80" aria-hidden="true">
+ <g class="lg lg1"><path d="M23 56v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M23 56v14" stroke="#8A5530" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="22.5" cy="72" rx="4.4" ry="2.8" fill="#3A2418" stroke="#fff" stroke-width="1"/></g>
+ <g class="lg lg2"><path d="M37 56v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M37 56v14" stroke="#8A5530" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="37.5" cy="72" rx="4.4" ry="2.8" fill="#3A2418" stroke="#fff" stroke-width="1"/></g>
+ <ellipse cx="30" cy="46" rx="13" ry="14" fill="#A0663A" stroke="#fff" stroke-width="1.2"/>
+ <ellipse cx="30" cy="49" rx="7.5" ry="9" fill="#F1D9B5"/>
+ <g class="ar ar1"><path d="M19 40l-7 7" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M19 40l-7 7" stroke="#A0663A" stroke-width="4.2" stroke-linecap="round"/><path d="M11 48l-9 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M11 48l-9 6" stroke="#C9A06A" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="48" r="2.6" fill="#3A2418" stroke="#fff" stroke-width=".9"/></g>
+ <g class="ar ar2"><path d="M41 40l7 7" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M41 40l7 7" stroke="#A0663A" stroke-width="4.2" stroke-linecap="round"/><path d="M49 48l9 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M49 48l9 6" stroke="#C9A06A" stroke-width="1.8" stroke-linecap="round"/><circle cx="49" cy="48" r="2.6" fill="#3A2418" stroke="#fff" stroke-width=".9"/></g>
+ <path d="M19.5 34.5q10.5 5 21 0l-.5 4q-10 4.5-20 0z" fill="#22B35B" stroke="#fff" stroke-width="1"/>
+ <circle cx="30" cy="40" r="3.2" fill="#FFC83D" stroke="#fff" stroke-width=".9"/><path d="M28.6 40.6h2.8" stroke="#8A5A00" stroke-width=".8" stroke-linecap="round"/>
+ <g class="hd">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path id="ant2" d="M22 13q-5-6-4-12M19.5 7l-5-3M21 3.5l-3-3M38 13q5-6 4-12M40.5 7l5-3M39 3.5l3-3"/>
+   <use href="#ant2" stroke="#fff" stroke-width="4.2"/><use href="#ant2" stroke="#C9A06A" stroke-width="2.4"/>
+  </g>
+  <path d="M17.5 17q-7-1-8.5-6 6-1 10 3z" fill="#A0663A" stroke="#fff" stroke-width="1"/><path d="M42.5 17q7-1 8.5-6-6-1-10 3z" fill="#A0663A" stroke="#fff" stroke-width="1"/>
+  <path d="M15.5 13q3.5 1.6 5 3.4" stroke="#F4B8C4" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44.5 13q-3.5 1.6-5 3.4" stroke="#F4B8C4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="30" cy="22" rx="11" ry="11.5" fill="#A0663A" stroke="#fff" stroke-width="1.2"/>
+  <ellipse cx="30" cy="28" rx="7" ry="5.4" fill="#F1D9B5"/>
+  <ellipse cx="30" cy="25.6" rx="3.2" ry="2.4" fill="#3A2418"/><ellipse cx="29" cy="24.9" rx="1" ry=".6" fill="#fff" opacity=".7"/>
+  <path d="M27.5 30q2.5 2 5 0" stroke="#3A2418" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <circle cx="25.4" cy="19.6" r="1.6" fill="#1f3740"/><circle cx="34.6" cy="19.6" r="1.6" fill="#1f3740"/><circle cx="25.9" cy="19.1" r=".5" fill="#fff"/><circle cx="35.1" cy="19.1" r=".5" fill="#fff"/>
+  <circle cx="22" cy="24.5" r="1.8" fill="#F4A6B5" opacity=".8"/><circle cx="38" cy="24.5" r="1.8" fill="#F4A6B5" opacity=".8"/>
+ </g>
+</svg></div>
+  <div class="dancer d-kit"><svg class="kit" viewBox="0 0 170 110" aria-hidden="true">
+ <path d="M146 18v74M140 92h12" stroke="#B8BEC6" stroke-width="2.4" stroke-linecap="round"/>
+ <ellipse class="cym" cx="146" cy="18" rx="22" ry="5" fill="#FFC83D" stroke="#fff" stroke-width="1.6"/>
+ <path d="M24 62v32M18 94h12" stroke="#B8BEC6" stroke-width="2.4" stroke-linecap="round"/>
+ <g class="snare"><ellipse cx="24" cy="56" rx="20" ry="6" fill="#F2FBFF" stroke="#fff" stroke-width="1.4"/><path d="M4 56v9q20 8 40 0v-9" fill="#E6333F" stroke="#fff" stroke-width="1.4"/></g>
+ <g class="bass"><circle cx="85" cy="68" r="34" fill="#2B2D42" stroke="#fff" stroke-width="2.4"/><circle cx="85" cy="68" r="27" fill="#DCC8FF" stroke="#E6333F" stroke-width="4"/>
+  <path d="M85 52l4.2 8.6 9.4 1.3-6.8 6.6 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.3z" fill="#FFC83D" stroke="#fff" stroke-width="1"/></g>
+ <g class="tom"><ellipse cx="118" cy="44" rx="15" ry="5" fill="#F2FBFF" stroke="#fff" stroke-width="1.4"/><path d="M103 44v10q15 6 30 0v-10" fill="#2F8FE8" stroke="#fff" stroke-width="1.4"/></g>
+</svg></div>
+  
+  <div class="notes"><b class="nt" style="left:30%">♪</b><b class="nt" style="left:62%;animation-delay:.8s">♫</b><b class="nt" style="left:46%;animation-delay:1.6s">♪</b></div>
+  <i class="sn" style="left:23.8%;width:5.7px;height:5.7px;animation-duration:5.8s;animation-delay:-5.4s;opacity:0.85"></i><i class="sn" style="left:6.6%;width:3.1px;height:3.1px;animation-duration:8.2s;animation-delay:-2.3s;opacity:0.69"></i><i class="sn" style="left:99.6%;width:5.4px;height:5.4px;animation-duration:8.2s;animation-delay:-4.3s;opacity:0.86"></i><i class="sn" style="left:15.1%;width:6.2px;height:6.2px;animation-duration:8.3s;animation-delay:-4.7s;opacity:0.90"></i><i class="sn" style="left:67.1%;width:3.3px;height:3.3px;animation-duration:7.8s;animation-delay:-5.3s;opacity:0.72"></i><i class="sn" style="left:3.1%;width:7.3px;height:7.3px;animation-duration:6.4s;animation-delay:-6.5s;opacity:0.95"></i><i class="sn" style="left:71.4%;width:7.6px;height:7.6px;animation-duration:6.0s;animation-delay:-7.2s;opacity:0.78"></i><i class="sn" style="left:93.6%;width:7.4px;height:7.4px;animation-duration:4.5s;animation-delay:-1.2s;opacity:0.69"></i><i class="sn" style="left:96.5%;width:5.2px;height:5.2px;animation-duration:7.1s;animation-delay:-2.7s;opacity:0.80"></i><i class="sn" style="left:38.6%;width:4.8px;height:4.8px;animation-duration:6.9s;animation-delay:-5.3s;opacity:0.96"></i><i class="sn" style="left:68.2%;width:7.6px;height:7.6px;animation-duration:8.3s;animation-delay:-8.9s;opacity:0.87"></i><i class="sn" style="left:16.3%;width:7.3px;height:7.3px;animation-duration:8.8s;animation-delay:-8.1s;opacity:0.83"></i><i class="sn" style="left:71.4%;width:4.1px;height:4.1px;animation-duration:8.2s;animation-delay:-5.2s;opacity:0.71"></i><i class="sn" style="left:6.3%;width:7.3px;height:7.3px;animation-duration:8.9s;animation-delay:-0.8s;opacity:0.92"></i><i class="sn" style="left:41.0%;width:3.8px;height:3.8px;animation-duration:5.5s;animation-delay:-6.9s;opacity:0.95"></i><i class="sn" style="left:4.4%;width:6.1px;height:6.1px;animation-duration:4.2s;animation-delay:-6.5s;opacity:0.73"></i><i class="sn" style="left:88.1%;width:7.9px;height:7.9px;animation-duration:6.5s;animation-delay:-9.0s;opacity:0.72"></i><i class="sn" style="left:7.7%;width:6.0px;height:6.0px;animation-duration:4.2s;animation-delay:-1.8s;opacity:0.76"></i><i class="sn" style="left:61.0%;width:3.8px;height:3.8px;animation-duration:4.2s;animation-delay:-7.8s;opacity:0.73"></i><i class="sn" style="left:95.9%;width:7.5px;height:7.5px;animation-duration:5.9s;animation-delay:-4.1s;opacity:0.81"></i><i class="sn" style="left:64.4%;width:6.0px;height:6.0px;animation-duration:6.8s;animation-delay:-5.6s;opacity:0.98"></i><i class="sn" style="left:50.7%;width:5.2px;height:5.2px;animation-duration:7.6s;animation-delay:-2.1s;opacity:0.72"></i><i class="sn" style="left:97.8%;width:5.6px;height:5.6px;animation-duration:6.7s;animation-delay:-0.1s;opacity:0.77"></i><i class="sn" style="left:58.0%;width:3.1px;height:3.1px;animation-duration:7.1s;animation-delay:-5.7s;opacity:0.62"></i><i class="sn" style="left:62.7%;width:5.3px;height:5.3px;animation-duration:7.4s;animation-delay:-3.2s;opacity:0.88"></i><i class="sn" style="left:73.8%;width:3.1px;height:3.1px;animation-duration:4.3s;animation-delay:-6.1s;opacity:0.99"></i><i class="sn" style="left:25.1%;width:5.3px;height:5.3px;animation-duration:7.0s;animation-delay:-2.9s;opacity:0.75"></i><i class="sn" style="left:31.3%;width:4.8px;height:4.8px;animation-duration:7.0s;animation-delay:-2.7s;opacity:0.75"></i><i class="sn" style="left:77.2%;width:3.1px;height:3.1px;animation-duration:6.8s;animation-delay:-6.6s;opacity:0.72"></i><i class="sn" style="left:22.3%;width:7.0px;height:7.0px;animation-duration:5.2s;animation-delay:-1.7s;opacity:0.77"></i><i class="sn" style="left:69.8%;width:3.5px;height:3.5px;animation-duration:5.6s;animation-delay:-3.0s;opacity:0.93"></i><i class="sn" style="left:43.8%;width:7.3px;height:7.3px;animation-duration:4.8s;animation-delay:-3.0s;opacity:0.86"></i><i class="sn" style="left:88.5%;width:5.3px;height:5.3px;animation-duration:5.1s;animation-delay:-1.1s;opacity:0.81"></i><i class="sn" style="left:19.1%;width:7.0px;height:7.0px;animation-duration:8.2s;animation-delay:-1.7s;opacity:0.71"></i><i class="sn" style="left:80.7%;width:6.2px;height:6.2px;animation-duration:8.0s;animation-delay:-3.1s;opacity:0.65"></i><i class="sn" style="left:29.2%;width:7.0px;height:7.0px;animation-duration:5.4s;animation-delay:-3.1s;opacity:0.77"></i><i class="sn" style="left:42.0%;width:5.0px;height:5.0px;animation-duration:8.6s;animation-delay:-1.4s;opacity:0.60"></i><i class="sn" style="left:94.3%;width:7.4px;height:7.4px;animation-duration:8.9s;animation-delay:-3.9s;opacity:0.98"></i><i class="sn" style="left:92.7%;width:4.1px;height:4.1px;animation-duration:7.7s;animation-delay:-7.5s;opacity:0.87"></i><i class="sn" style="left:51.9%;width:4.4px;height:4.4px;animation-duration:5.7s;animation-delay:-2.0s;opacity:0.63"></i><i class="sn" style="left:58.9%;width:4.4px;height:4.4px;animation-duration:8.1s;animation-delay:-0.4s;opacity:0.96"></i><i class="sn" style="left:69.4%;width:7.6px;height:7.6px;animation-duration:8.5s;animation-delay:-8.1s;opacity:0.83"></i><i class="sn" style="left:1.3%;width:6.7px;height:6.7px;animation-duration:4.9s;animation-delay:-2.7s;opacity:0.87"></i><i class="sn" style="left:52.5%;width:5.1px;height:5.1px;animation-duration:8.7s;animation-delay:-5.5s;opacity:0.74"></i><i class="sn" style="left:25.2%;width:7.3px;height:7.3px;animation-duration:6.4s;animation-delay:-7.0s;opacity:0.74"></i><i class="cf" style="left:19.7%;background:#E6333F;animation-duration:4.7s;animation-delay:-0.6s;--r:-480deg"></i><i class="cf" style="left:92.2%;background:#fff;animation-duration:2.9s;animation-delay:-4.6s;--r:609deg"></i><i class="cf" style="left:5.0%;background:#39D98A;animation-duration:3.2s;animation-delay:-3.1s;--r:252deg"></i><i class="cf" style="left:47.3%;background:#fff;animation-duration:4.6s;animation-delay:-4.3s;--r:-247deg"></i><i class="cf" style="left:12.5%;background:#FF9D00;animation-duration:3.8s;animation-delay:-0.2s;--r:-714deg"></i><i class="cf" style="left:49.0%;background:#FFE066;animation-duration:3.4s;animation-delay:-1.8s;--r:511deg"></i><i class="cf" style="left:36.1%;background:#FFE066;animation-duration:5.0s;animation-delay:-2.1s;--r:-203deg"></i><i class="cf" style="left:71.6%;background:#DCC8FF;animation-duration:4.5s;animation-delay:-2.8s;--r:-582deg"></i><i class="cf" style="left:46.1%;background:#5AAEFF;animation-duration:4.5s;animation-delay:-1.9s;--r:-641deg"></i><i class="cf" style="left:5.3%;background:#5AAEFF;animation-duration:3.8s;animation-delay:-3.5s;--r:628deg"></i><i class="cf" style="left:46.1%;background:#FFE066;animation-duration:3.1s;animation-delay:-1.4s;--r:-635deg"></i><i class="cf" style="left:22.4%;background:#FFE066;animation-duration:4.7s;animation-delay:-4.7s;--r:468deg"></i><i class="cf" style="left:12.1%;background:#5AAEFF;animation-duration:2.9s;animation-delay:-4.1s;--r:311deg"></i><i class="cf" style="left:73.4%;background:#E6333F;animation-duration:3.9s;animation-delay:-4.1s;--r:-684deg"></i><i class="cf" style="left:14.4%;background:#fff;animation-duration:3.5s;animation-delay:-2.6s;--r:-584deg"></i><i class="cf" style="left:17.9%;background:#FF9D00;animation-duration:3.4s;animation-delay:-4.3s;--r:-317deg"></i><i class="cf" style="left:67.4%;background:#fff;animation-duration:4.3s;animation-delay:-1.4s;--r:290deg"></i><i class="cf" style="left:3.6%;background:#fff;animation-duration:4.0s;animation-delay:-2.6s;--r:-309deg"></i><i class="cf" style="left:55.4%;background:#FF9D00;animation-duration:4.8s;animation-delay:-0.3s;--r:384deg"></i><i class="cf" style="left:82.8%;background:#FFE066;animation-duration:5.0s;animation-delay:-3.2s;--r:603deg"></i><i class="cf" style="left:25.3%;background:#E6333F;animation-duration:3.6s;animation-delay:-1.8s;--r:285deg"></i><i class="cf" style="left:37.5%;background:#FFE066;animation-duration:4.9s;animation-delay:-2.1s;--r:-625deg"></i><i class="cf" style="left:69.1%;background:#fff;animation-duration:4.0s;animation-delay:-4.6s;--r:359deg"></i><i class="cf" style="left:64.3%;background:#FFE066;animation-duration:3.0s;animation-delay:-2.5s;--r:653deg"></i><i class="cf" style="left:58.6%;background:#fff;animation-duration:3.0s;animation-delay:-1.3s;--r:-350deg"></i><i class="cf" style="left:58.6%;background:#39D98A;animation-duration:4.8s;animation-delay:-4.3s;--r:623deg"></i><i class="cf" style="left:59.5%;background:#E6333F;animation-duration:4.0s;animation-delay:-1.3s;--r:-514deg"></i><i class="cf" style="left:2.3%;background:#DCC8FF;animation-duration:4.5s;animation-delay:-1.0s;--r:444deg"></i><i class="cf" style="left:32.2%;background:#fff;animation-duration:4.7s;animation-delay:-2.1s;--r:410deg"></i><i class="cf" style="left:46.8%;background:#fff;animation-duration:4.8s;animation-delay:-3.3s;--r:-692deg"></i><i class="cf" style="left:99.3%;background:#FF9D00;animation-duration:4.7s;animation-delay:-2.0s;--r:-678deg"></i><i class="cf" style="left:91.1%;background:#FFE066;animation-duration:4.2s;animation-delay:-3.9s;--r:-422deg"></i><i class="cf" style="left:85.4%;background:#FFE066;animation-duration:4.7s;animation-delay:-3.9s;--r:-391deg"></i><i class="cf" style="left:62.2%;background:#5AAEFF;animation-duration:4.7s;animation-delay:-4.5s;--r:373deg"></i><i class="cf" style="left:86.5%;background:#39D98A;animation-duration:3.0s;animation-delay:-0.5s;--r:-320deg"></i><i class="cf" style="left:9.3%;background:#fff;animation-duration:4.8s;animation-delay:-0.2s;--r:544deg"></i><i class="cf" style="left:0.7%;background:#39D98A;animation-duration:3.4s;animation-delay:-1.9s;--r:-415deg"></i><i class="cf" style="left:64.4%;background:#5AAEFF;animation-duration:4.9s;animation-delay:-2.0s;--r:322deg"></i><i class="cf" style="left:88.3%;background:#FF9D00;animation-duration:4.2s;animation-delay:-0.6s;--r:299deg"></i><i class="cf" style="left:52.8%;background:#5AAEFF;animation-duration:3.5s;animation-delay:-3.9s;--r:502deg"></i>
+  
+ </div>
+   <p class="pmsg">Santa and the reindeer are rocking your song! 🎸🥁</p>
+   <div class="actions"><button type="button" class="primary" data-act="partyDone">Continue ▶</button></div>`;setTimeout(partyMusic,250)}
  else if(kind==='handoff')h=`<h2 class="swaph">SWAP LAPTOPS</h2>
    <p class="swapm">Let your partner use your laptop.</p>
    <div class="actions"><button type="button" class="primary" data-act="beginPlay">I'm the player. Let's go!</button></div>`;
@@ -1182,7 +1423,7 @@ function openModal(kind,o={}){
    <div class="actions"><button type="button" class="primary" data-act="close">Fix my maze</button></div>`;
  else if(kind==='reset')h=`<h2>Start a new maze?</h2><p>This clears your board and its reviews.</p>
    <div class="actions"><button type="button" data-act="close">Cancel</button><button type="button" class="primary" data-act="doReset">Yes, start fresh</button></div>`;
- card.className='card'+(kind==='melody'?' melody':'')+(kind==='review'||kind==='newrev'||kind==='mail'?' letter':'')+(kind==='newrev'||kind==='mail'?' bigread':'')+(kind==='handoff'?' center':'');
+ card.className='card'+(kind==='melody'?' melody':'')+(kind==='party'?' party':'')+(kind==='review'||kind==='newrev'||kind==='mail'?' letter':'')+(kind==='newrev'||kind==='mail'?' bigread':'')+(kind==='handoff'?' center':'');
  card.innerHTML=h;scrim.hidden=false;
  if(kind==='melody')mDraw();
  if(kind==='review'||kind==='newrev'){tone(300,.12,0,'triangle',.05);tone(420,.12,.12,'triangle',.05);tone(560,.16,.24,'triangle',.05)}   // paper unfolding
@@ -1229,7 +1470,7 @@ const acts={
 Object.assign(acts,mActs);   // Jingle Bells puzzle buttons
 document.addEventListener('click',e=>{if(!e.target.closest('.ddw'))card.querySelectorAll('.ddl').forEach(x=>x.hidden=true);const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=acts[b.dataset.act];if(f)f(b)});
 document.addEventListener('keydown',e=>{
- if(!scrim.hidden){if(e.key==='Escape'&&!['handoff','review','melody'].includes(form.kind))closeModal();return}
+ if(!scrim.hidden){if(e.key==='Escape'&&!['handoff','review','melody','party'].includes(form.kind))closeModal();return}
  if(mode==='build'||e.target.matches('input,textarea'))return;
  const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
  const pj={p:'pick',P:'pick',j:'jump',J:'jump'}[e.key];
