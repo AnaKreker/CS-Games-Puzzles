@@ -160,7 +160,7 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 .party .d-deer2{right:7%;bottom:70px;width:120px;height:160px;animation:ptrockbob .6s ease-in-out infinite;z-index:1}
 .party .d-kit{right:3%;bottom:38px;width:175px;height:113px;z-index:2}
 @keyframes ptrockbob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(3px)}}
-.party .santafull.rock .ar1{transform:rotate(79deg)}   /* hand on the guitar neck, near the top */
+.party .santafull.rock .ar1{transform:rotate(50deg)}
 .party .santafull.rock .ar2{animation:ptstrumS .3s ease-in-out infinite alternate}
 @keyframes ptstrumS{from{transform:rotate(36deg)}to{transform:rotate(64deg)}}
 .party .santafull.rock .lg2{animation:pttap .6s ease-in-out infinite}
@@ -228,10 +228,6 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 @keyframes ptdArmL{from{transform:rotate(20deg)}to{transform:rotate(140deg)}}
 @keyframes ptdArmR{from{transform:rotate(-20deg)}to{transform:rotate(-140deg)}}
 @keyframes ptdHead{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-.card.letter:not(.bigread){gap:20px}
-.card.letter:not(.bigread) h2{margin-bottom:-8px}
-.card.letter:not(.bigread) .statline{margin-top:-14px}
-.card.letter .actions{position:sticky;bottom:-14px;margin:0 -30px -14px -70px;padding:10px 30px 12px 70px;background:linear-gradient(rgba(255,253,244,0),#FFFDF4 35%);z-index:2}   /* Send button always visible */
 </style>
 <script src="../class-timer.js"></script>
 </head>
@@ -698,14 +694,14 @@ const GROWNUP_CHECK = false;
    The board size switch is hidden in Colors > Settings. To hide a level, set  locked:true
    ===================================================================== */
 /* =====================================================================
-   🗺 STARTING BOARD SIZE: 'hard' = big 18×14 map, 'easy' = small 12×10 map
+   🗺 STARTING BOARD SIZE: 'hard' = big 14×14 map, 'easy' = small 12×10 map
    Every new class starts with this size. (It can still be switched in Colors > ⚙️ Settings.)
    ===================================================================== */
 const DEFAULT_LEVEL = 'hard';
 
 const LEVELS = {
   easy: { name:'Easy', cols:12, rows:10, locked:false },
-  hard: { name:'Hard', cols:18, rows:14, locked:false }
+  hard: { name:'Hard', cols:14, rows:14, locked:false }
 };
 {
 const LKEY='santaSleighMaze.level';
@@ -746,7 +742,7 @@ const sfx={
 
 /* ---------- tools & sprites ---------- */
 /* present colors: box, lid, ribbon */
-const GIFTS=[['Red','#E6333F','#EC6670','#FFE066'],['Blue','#2F8FE8','#5AAEFF','#FFFFFF'],['Green','#22B35B','#4FD47F','#FFE066'],['Purple','#9B4DDB','#B977F0','#FFFFFF'],['Gold','#FFB21E','#FFCB4F','#E8333F']];
+const GIFTS=[['Orange','#F5761A','#FF9A4D','#FFFFFF'],['Blue','#2F8FE8','#5AAEFF','#FFFFFF'],['Green','#22B35B','#4FD47F','#FFE066'],['Purple','#9B4DDB','#B977F0','#FFFFFF'],['Gold','#FFB21E','#FFCB4F','#E8333F']];
 const giftSym=([n,b,l,r],i)=>`<symbol id="s-gift${i}" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#1f3740" opacity=".2"/><rect x="12" y="26" width="40" height="30" rx="4" fill="${b}" stroke="#1f3740" stroke-width="2.2"/><path d="M40 27.2v27.6h7.5a3.2 3.2 0 0 0 3.3-3.2V27.2z" fill="#1f3740" opacity=".2"/><rect x="9" y="19" width="46" height="10" rx="3.5" fill="${l}" stroke="#1f3740" stroke-width="2.2"/><rect x="28.5" y="19" width="7" height="37" fill="${r}" stroke="#1f3740" stroke-width="1.8"/><path d="M32 19c-4-9-15-9-13-2 1 3 7 3 13 2zM32 19c4-9 15-9 13-2-1 3-7 3-13 2z" fill="${r}" stroke="#1f3740" stroke-width="2" stroke-linejoin="round"/><path d="M13 22h12M15 31v10" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/></symbol>`;
 $('#sprites').insertAdjacentHTML('beforeend',GIFTS.map(giftSym).join(''));
 const GIFT0=GIFTS.map(g=>g.slice());
